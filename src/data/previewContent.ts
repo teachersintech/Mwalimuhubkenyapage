@@ -12,11 +12,11 @@ import type {
 } from '../types/database.ts';
 
 export const GENERATED_MEDIA = {
-  heroEducators: '/src/assets/images/hero_kenya_educators_1797014071461.jpg',
-  teacherDev: '/src/assets/images/programme_teacher_dev_1797014071251.jpg',
-  digitalEd: '/src/assets/images/programme_digital_ed_1797014071866.jpg',
-  academicPlatform: '/src/assets/images/platform_academic_preview_1797014071016.jpg',
-  summitNairobi: '/src/assets/images/event_summit_nairobi_1797014072064.jpg',
+  heroEducators: `${import.meta.env.BASE_URL}src/assets/images/hero_kenya_educators_1797014071461.jpg`,
+  teacherDev: `${import.meta.env.BASE_URL}src/assets/images/programme_teacher_dev_1797014071251.jpg`,
+  digitalEd: `${import.meta.env.BASE_URL}src/assets/images/programme_digital_ed_1797014071866.jpg`,
+  academicPlatform: `${import.meta.env.BASE_URL}src/assets/images/platform_academic_preview_1797014071016.jpg`,
+  summitNairobi: `${import.meta.env.BASE_URL}src/assets/images/event_summit_nairobi_1797014072064.jpg`,
 } as const;
 
 export const DEFAULT_SITE_SETTINGS: SiteSettingsPublic = {
