@@ -1,0 +1,19 @@
+export const BRAND_CONFIG = {
+  organisationName: 'Mwalimu Hub Kenya',
+  /**
+   * Drop the supplied official Mwalimu Hub logo file in `/public/assets/`
+   * and update this path, or configure `logoUrl` dynamically in Administration Settings.
+   */
+  configuredLogoAssetPath: import.meta.env.VITE_BRAND_LOGO_URL || '',
+  reservedAssetDirectory: '/public/assets/',
+} as const;
+
+export function resolveBrandLogoUrl(settingsLogoUrl?: string): string | undefined {
+  const fromSettings = settingsLogoUrl?.trim();
+  if (fromSettings) return fromSettings;
+
+  const fromConfig = BRAND_CONFIG.configuredLogoAssetPath.trim();
+  if (fromConfig) return fromConfig;
+
+  return undefined;
+}

@@ -1,0 +1,38 @@
+# Mwalimu Hub Kenya — Supabase Project & Edge Functions Configuration
+# Link your supplied project using: supabase link --project-ref <YOUR_PROJECT_REF>
+
+[functions.create-registration]
+verify_jwt = true
+
+[functions.initiate-payment]
+verify_jwt = true
+
+[functions.reconcile-payment]
+verify_jwt = true
+
+[functions.process-refund]
+verify_jwt = true
+
+[functions.verify-checkin]
+verify_jwt = true
+
+[functions.payment-webhook]
+# Webhooks come from payment gateways (M-Pesa Daraja & Stripe) and authenticate via cryptographic signature/token
+verify_jwt = false
+
+[functions.deliver-ticket-email]
+verify_jwt = true
+
+[functions.newsletter-subscribe]
+# Public newsletter subscription form with explicit consent validation and confirmation email dispatch
+verify_jwt = false
+
+[functions.newsletter-unsubscribe]
+# Public one-click unsubscribe endpoint authenticated via HMAC-SHA256 signed tokens
+verify_jwt = false
+
+[functions.send-newsletter-campaign]
+verify_jwt = true
+
+[functions.send-event-update]
+verify_jwt = true

@@ -1,0 +1,582 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII public/member account metadata linked to Firebase Auth UID (strictly two-state: member or owner admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "sw"] },
+        "newsletterSubscribed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "preferredLanguage", "newsletterSubscribed", "createdAt", "updatedAt"]
+    },
+    "UserPrivatePII": {
+      "title": "UserPrivatePII",
+      "description": "Isolated PII record for member full name, email, and optional telephone number.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorised owner administrator registry record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "SiteSettingsPublic": {
+      "title": "SiteSettingsPublic",
+      "description": "Publicly readable bilingual organisational settings and configurable Mwalimu Hub Tool redirect URL.",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["published"] },
+        "organisationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "taglineEn": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "taglineSw": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "missionEn": { "type": "string", "maxLength": 2000 },
+        "missionSw": { "type": "string", "maxLength": 2000 },
+        "visionEn": { "type": "string", "maxLength": 2000 },
+        "visionSw": { "type": "string", "maxLength": 2000 },
+        "supportMessageEn": { "type": "string", "maxLength": 600 },
+        "supportMessageSw": { "type": "string", "maxLength": 600 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "externalPlatformUrl": { "type": "string", "maxLength": 500 },
+        "externalPlatformOpenNewTab": { "type": "boolean" },
+        "contactEmail": { "type": "string", "maxLength": 254 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "locationEn": { "type": "string", "maxLength": 240 },
+        "locationSw": { "type": "string", "maxLength": 240 },
+        "socialLinks": { "type": "object" },
+        "seoTitleSuffix": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["status", "organisationName", "taglineEn", "taglineSw", "updatedAt"]
+    },
+    "PageContent": {
+      "title": "PageContent",
+      "description": "Bilingual CMS page content entry.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titleSw": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "bodyEn": { "type": "string", "minLength": 1, "maxLength": 15000 },
+        "bodySw": { "type": "string", "minLength": 1, "maxLength": 15000 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "archived"] },
+        "scheduledPublishAt": { "type": "string", "maxLength": 64 },
+        "isPlaceholder": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "titleEn", "titleSw", "bodyEn", "bodySw", "status", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Leadership and team member profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "roleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "roleSw": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "bioEn": { "type": "string", "maxLength": 4000 },
+        "bioSw": { "type": "string", "maxLength": 4000 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "roleEn", "roleSw", "sortOrder", "status", "createdAt", "updatedAt"]
+    },
+    "Programme": {
+      "title": "Programme",
+      "description": "Bilingual educational initiative or programme.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "enum": ["teacher-development", "digital-education", "innovation", "collaboration"] },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleSw": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "summaryEn": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "summarySw": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "descriptionEn": { "type": "string", "maxLength": 10000 },
+        "descriptionSw": { "type": "string", "maxLength": 10000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "archived"] },
+        "scheduledPublishAt": { "type": "string", "maxLength": 64 },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "category", "titleEn", "titleSw", "summaryEn", "summarySw", "status", "createdAt", "updatedAt"]
+    },
+    "Partner": {
+      "title": "Partner",
+      "description": "Verified institutional or organisational partner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "descriptionSw": { "type": "string", "maxLength": 2000 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "websiteUrl": { "type": "string", "maxLength": 500 },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "verified", "status", "sortOrder", "createdAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Bilingual physical, virtual, or hybrid event listing with picture or video media.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "titleSw": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "descriptionEn": { "type": "string", "minLength": 2, "maxLength": 10000 },
+        "descriptionSw": { "type": "string", "minLength": 2, "maxLength": 10000 },
+        "organiserName": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "partnerName": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "format": { "type": "string", "enum": ["physical", "virtual", "hybrid"] },
+        "startAt": { "type": "string", "format": "date-time" },
+        "endAt": { "type": "string", "format": "date-time" },
+        "registrationDeadline": { "type": "string", "format": "date-time" },
+        "venueEn": { "type": "string", "maxLength": 300 },
+        "venueSw": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "agendaEn": { "type": "array", "items": { "type": "string" } },
+        "agendaSw": { "type": "array", "items": { "type": "string" } },
+        "ticketSummaryEn": { "type": "string", "maxLength": 600 },
+        "ticketSummarySw": { "type": "string", "maxLength": 600 },
+        "capacity": { "type": "number" },
+        "registeredCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "archived"] },
+        "scheduledPublishAt": { "type": "string", "maxLength": 64 },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "titleEn", "titleSw", "descriptionEn", "descriptionSw", "organiserName", "category", "format", "startAt", "capacity", "registeredCount", "featured", "status", "createdAt", "updatedAt"]
+    },
+    "TicketType": {
+      "title": "TicketType",
+      "description": "Event ticket tier stored as subcollection under an event.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameSw": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "descriptionSw": { "type": "string", "maxLength": 1000 },
+        "tier": { "type": "string", "enum": ["free", "early-bird", "standard", "vip", "group"] },
+        "priceKes": { "type": "number" },
+        "quantityTotal": { "type": "number" },
+        "quantitySold": { "type": "number" },
+        "minQuantity": { "type": "number" },
+        "maxQuantity": { "type": "number" },
+        "salesEndAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["active", "paused", "sold-out"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "nameEn", "nameSw", "tier", "priceKes", "quantityTotal", "quantitySold", "status", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon managed by administrators.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed_kes"] },
+        "discountValue": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "eventId", "discountType", "discountValue", "maxUses", "usedCount", "active", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Member event registration record.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ticketTypeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "attendeeName": { "type": "string", "maxLength": 160 },
+        "attendeeEmail": { "type": "string", "maxLength": 254 },
+        "attendeePhone": { "type": "string", "maxLength": 32 },
+        "quantity": { "type": "number" },
+        "subtotalKes": { "type": "number" },
+        "discountKes": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "totalAmountKes": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["free", "pending", "paid", "failed", "refunded"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "userId", "ticketTypeId", "quantity", "totalAmountKes", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "Issued digital ticket with unpredictable verification token hash.",
+      "type": "object",
+      "properties": {
+        "registrationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ticketCode": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "tokenHash": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "qrToken": { "type": "string", "maxLength": 256 },
+        "attendeeName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "ticketCategory": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "paymentStatus": { "type": "string", "enum": ["free", "paid", "unpaid", "refunded"] },
+        "checkInStatus": { "type": "string", "enum": ["unused", "checked-in", "cancelled"] },
+        "emailDeliveredAt": { "type": "string", "maxLength": 64 },
+        "qrStoragePath": { "type": "string", "maxLength": 300 },
+        "checkedInAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["registrationId", "eventId", "userId", "ticketCode", "tokenHash", "attendeeName", "ticketCategory", "paymentStatus", "checkInStatus", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction record for M-Pesa, Card, or free bookings.",
+      "type": "object",
+      "properties": {
+        "registrationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "enum": ["mpesa", "card", "free"] },
+        "providerRef": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "payerPhone": { "type": "string", "maxLength": 32 },
+        "gatewayCheckoutId": { "type": "string", "maxLength": 200 },
+        "mpesaReceiptNumber": { "type": "string", "maxLength": 120 },
+        "currency": { "type": "string", "maxLength": 16 },
+        "amountKes": { "type": "number" },
+        "status": { "type": "string", "enum": ["initiated", "confirmed", "failed", "refunded"] },
+        "failureReason": { "type": "string", "maxLength": 500 },
+        "refundAmountKes": { "type": "number" },
+        "refundReference": { "type": "string", "maxLength": 160 },
+        "refundReason": { "type": "string", "maxLength": 500 },
+        "refundedAt": { "type": "string", "maxLength": 64 },
+        "reconciledAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["registrationId", "userId", "provider", "providerRef", "amountKes", "status", "createdAt", "updatedAt"]
+    },
+    "CheckIn": {
+      "title": "CheckIn",
+      "description": "Audit record of ticket QR scan validation.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "operatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "result": { "type": "string", "enum": ["valid", "already-used", "cancelled", "unpaid", "invalid"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketId", "eventId", "operatorUid", "result", "createdAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Bilingual news, notice, or insight article.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "enum": ["news", "notice", "insight", "announcement"] },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "titleSw": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "excerptEn": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "excerptSw": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "bodyEn": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "bodySw": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "archived"] },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "category", "titleEn", "titleSw", "excerptEn", "excerptSw", "bodyEn", "bodySw", "status", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Bilingual educational opportunity, vacancy, scholarship, or call for applications.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "type": { "type": "string", "enum": ["call", "vacancy", "scholarship", "partnership"] },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "titleSw": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "summaryEn": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "summarySw": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "deadline": { "type": "string", "format": "date-time" },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "type", "titleEn", "titleSw", "summaryEn", "summarySw", "deadline", "status", "createdAt", "updatedAt"]
+    },
+    "Resource": {
+      "title": "Resource",
+      "description": "Bilingual downloadable educational publication, report, or guide.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "enum": ["publication", "report", "guide", "learning-material"] },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "titleSw": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "descriptionEn": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "descriptionSw": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "fileUrl": { "type": "string", "maxLength": 500 },
+        "fileType": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "category", "titleEn", "titleSw", "descriptionEn", "descriptionSw", "status", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Community testimonial or success story.",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "authorRoleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "authorRoleSw": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "organisation": { "type": "string", "maxLength": 180 },
+        "quoteEn": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "quoteSw": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "approved": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorName", "authorRoleEn", "authorRoleSw", "quoteEn", "quoteSw", "approved", "status", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact enquiry submission stored for administrative inbox review.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "sw"] },
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "repliedAt": { "type": "string", "maxLength": 64 },
+        "resolvedAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["unread", "read", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription record with explicit consent.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "sw"] },
+        "consentGiven": { "type": "boolean" },
+        "consentSource": { "type": "string", "maxLength": 120 },
+        "consentTimestamp": { "type": "string", "maxLength": 64 },
+        "unsubscribedAt": { "type": "string", "maxLength": 64 },
+        "confirmationSentAt": { "type": "string", "maxLength": 64 },
+        "lastEmailError": { "type": "string", "maxLength": 500 },
+        "unsubscribeToken": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "unsubscribed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "preferredLanguage", "consentGiven", "status", "createdAt"]
+    },
+    "NewsletterCampaign": {
+      "title": "NewsletterCampaign",
+      "description": "Newsletter broadcast campaign created by administrators.",
+      "type": "object",
+      "properties": {
+        "subjectEn": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "subjectSw": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "bodyEn": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "bodySw": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "targetLanguage": { "type": "string", "enum": ["all", "en", "sw"] },
+        "recipientCount": { "type": "number" },
+        "sentCount": { "type": "number" },
+        "failedCount": { "type": "number" },
+        "lastError": { "type": "string", "maxLength": 500 },
+        "sentAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "failed", "sent"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectEn", "subjectSw", "bodyEn", "bodySw", "status", "createdAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Managed media library item.",
+      "type": "object",
+      "properties": {
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["image", "video", "document"] },
+        "altEn": { "type": "string", "maxLength": 300 },
+        "altSw": { "type": "string", "maxLength": 300 },
+        "captionEn": { "type": "string", "maxLength": 500 },
+        "captionSw": { "type": "string", "maxLength": 500 },
+        "storageBucket": { "type": "string", "maxLength": 200 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "isPublic": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fileName", "url", "mediaType", "status", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "entityType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "metadata": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "entityType", "entityId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Non-PII member account metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivatePII" },
+      "description": "Owner/admin isolated member PII (email, full name, phone)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorised owner administrator registry record."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettingsPublic" },
+      "description": "Public bilingual organisational configuration."
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/PageContent" },
+      "description": "Bilingual CMS pages."
+    },
+    "/team_members/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Leadership and team member profiles."
+    },
+    "/programmes/{programmeId}": {
+      "schema": { "$ref": "#/entities/Programme" },
+      "description": "Educational programmes and initiatives."
+    },
+    "/partners/{partnerId}": {
+      "schema": { "$ref": "#/entities/Partner" },
+      "description": "Verified partner profiles."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Published and draft events."
+    },
+    "/events/{eventId}/ticket_types/{ticketTypeId}": {
+      "schema": { "$ref": "#/entities/TicketType" },
+      "description": "Ticket tiers scoped under parent event."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount codes managed by owner admin."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Event registrations owned by authenticated members."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/Ticket" },
+      "description": "Digital tickets issued to registered attendees."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment records associated with registrations."
+    },
+    "/check_ins/{checkInId}": {
+      "schema": { "$ref": "#/entities/CheckIn" },
+      "description": "Ticket QR scan check-in audit trail."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Bilingual news, articles, and organisational notices."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": { "$ref": "#/entities/Opportunity" },
+      "description": "Bilingual opportunities, scholarships, and vacancies."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/Resource" },
+      "description": "Bilingual educational publications and downloadable guides."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Community testimonials and stories."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Inbound public contact messages restricted to admin inbox."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records restricted to admins."
+    },
+    "/newsletter_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/NewsletterCampaign" },
+      "description": "Admin newsletter campaigns."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Admin media library items."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Administrative activity audit logs."
+    }
+  }
+}
