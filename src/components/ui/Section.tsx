@@ -14,9 +14,9 @@ export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const WIDTH_CLASSES = {
-  '5xl': 'max-w-5xl',
-  '6xl': 'max-w-6xl',
-  '7xl': 'max-w-7xl',
+  '5xl': 'max-w-[1320px]',
+  '6xl': 'max-w-[1480px]',
+  '7xl': 'max-w-[1620px]',
 } as const;
 
 export function Section({
@@ -28,7 +28,9 @@ export function Section({
 }: SectionProps) {
   return (
     <section className={`py-14 lg:py-20 ${TONE_CLASSES[tone]} ${className}`} {...rest}>
-      <div className={`${WIDTH_CLASSES[maxWidth]} mx-auto px-4 sm:px-6 lg:px-8`}>{children}</div>
+      <div className={`${WIDTH_CLASSES[maxWidth]} w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10`}>
+        {children}
+      </div>
     </section>
   );
 }
@@ -43,15 +45,15 @@ export function PageContainer({
   children: React.ReactNode;
 }) {
   const widthMap = {
-    '4xl': 'max-w-4xl',
-    '5xl': 'max-w-5xl',
-    '6xl': 'max-w-6xl',
-    '7xl': 'max-w-7xl',
+    '4xl': 'max-w-[1080px]',
+    '5xl': 'max-w-[1320px]',
+    '6xl': 'max-w-[1480px]',
+    '7xl': 'max-w-[1620px]',
   } as const;
 
   return (
     <div className="py-12 lg:py-16">
-      <div className={`${widthMap[maxWidth]} mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>
+      <div className={`${widthMap[maxWidth]} w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 ${className}`}>
         {children}
       </div>
     </div>

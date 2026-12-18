@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
 import { Header } from './Header.tsx';
 import { Footer } from './Footer.tsx';
+import { ScrollProgressRail } from './ScrollProgressRail.tsx';
 import type { SiteSettingsPublic } from '../types/database.ts';
 
 interface LayoutProps {
@@ -40,6 +41,7 @@ export function Layout({ settings, children }: LayoutProps) {
           Skip to main content
         </a>
 
+        {!hidePublicHeader && <ScrollProgressRail />}
         {!hidePublicHeader && <Header settings={settings} />}
 
         <motion.main

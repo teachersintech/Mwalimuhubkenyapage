@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { NewsletterForm } from './NewsletterForm.tsx';
+import { BrandMark } from './BrandMark.tsx';
 import type { SiteSettingsPublic } from '../types/database.ts';
 
 interface FooterProps {
@@ -17,12 +18,10 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer className="bg-[#102B55] text-white border-t border-[#173A72]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+      <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-12 lg:py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/15">
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
-            <h2 className="font-display text-xl font-bold tracking-tight text-white">
-              {settings.organisationName}
-            </h2>
+            <BrandMark logoUrl={settings.logoUrl} tone="dark" />
             <p className="text-sm text-slate-200 leading-relaxed max-w-sm">
               {pickText(
                 settings.supportMessageEn || t.footer.summary,
@@ -167,9 +166,10 @@ export function Footer({ settings }: FooterProps) {
             <button
               type="button"
               onClick={toggleLocale}
-              className="px-2.5 py-1 border border-white/25 rounded text-white hover:bg-white/10 transition-colors"
+              aria-label={locale === 'en' ? 'Switch language to Kiswahili' : 'Badilisha lugha kuwa Kiingereza'}
+              className="px-2 py-1 border border-white/25 rounded text-[11px] font-bold uppercase tracking-wide text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
-              {locale === 'en' ? 'Kiswahili' : 'English'}
+              {locale === 'en' ? 'EN' : 'SW'}
             </button>
           </div>
         </div>

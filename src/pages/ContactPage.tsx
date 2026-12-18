@@ -10,7 +10,7 @@ export function ContactPage({ settings }: { settings: SiteSettingsPublic }) {
 
   return (
     <div className="py-12 lg:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="max-w-[1480px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">

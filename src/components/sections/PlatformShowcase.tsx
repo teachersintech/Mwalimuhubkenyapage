@@ -1,5 +1,7 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Settings } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { isAdminRole } from '../../lib/supabase/auth.ts';
 import { useLanguage } from '../../i18n/LanguageContext.tsx';
@@ -15,21 +17,31 @@ interface PlatformShowcaseProps {
 export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcaseProps) {
   const { locale, t, localizedPath } = useLanguage();
   const { roles } = useAuth();
+  const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const isAdmin = isAdminRole(roles);
   const externalUrl = settings.externalPlatformUrl?.trim();
   const openNewTab = settings.externalPlatformOpenNewTab !== false;
   const isNavy = variant === 'navy';
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const frameY = useTransform(scrollYProgress, [0, 0.5, 1], [36, 0, -28]);
+  const frameScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.95, 1.0, 0.98]);
+
   return (
     <section
+      ref={sectionRef}
       className={
         isNavy
-          ? 'py-16 lg:py-20 bg-[#102B55] text-white'
-          : 'py-16 lg:py-20 bg-white border-y border-slate-200 text-[#172033]'
+          ? 'py-16 lg:py-22 bg-[#102B55] text-white overflow-x-clip'
+          : 'py-16 lg:py-22 bg-white border-y border-slate-200 text-[#172033] overflow-x-clip'
       }
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5 space-y-5">
             <p
               className={`text-xs font-semibold uppercase tracking-wider ${
@@ -39,14 +51,14 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
               {t.nav.platform}
             </p>
             <h2
-              className={`font-display text-2xl sm:text-3xl font-bold text-balance ${
+              className={`font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-balance leading-tight ${
                 isNavy ? 'text-white' : 'text-[#102B55]'
               }`}
             >
               {t.sections.platformHeading}
             </h2>
             <p
-              className={`text-sm sm:text-base leading-relaxed ${
+              className={`text-base leading-relaxed ${
                 isNavy ? 'text-slate-200' : 'text-[#64748B]'
               }`}
             >
@@ -58,7 +70,7 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
                   href={externalUrl}
                   target={openNewTab ? '_blank' : '_self'}
                   rel={openNewTab ? 'noopener noreferrer' : undefined}
-                  className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-lg transition-colors min-h-[44px] ${
+                  className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-lg transition-all hover:-translate-y-0.5 min-h-[46px] ${
                     isNavy
                       ? 'bg-[#06B6D4] text-[#0A1B36] hover:bg-cyan-300'
                       : 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
@@ -70,7 +82,7 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
               ) : (
                 <Link
                   to={localizedPath('/platform')}
-                  className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-lg transition-colors min-h-[44px] ${
+                  className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-lg transition-all hover:-translate-y-0.5 min-h-[46px] ${
                     isNavy
                       ? 'bg-[#06B6D4] text-[#0A1B36] hover:bg-cyan-300'
                       : 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
@@ -83,7 +95,7 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
               {isAdmin && (
                 <Link
                   to="/admin?section=settings"
-                  className={`inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold rounded-lg border min-h-[44px] ${
+                  className={`inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold rounded-lg border min-h-[46px] ${
                     isNavy
                       ? 'border-white/25 text-white hover:bg-white/10'
                       : 'border-slate-300 text-[#102B55] hover:bg-[#F4F7FB]'
@@ -100,17 +112,20 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
           </div>
 
           <div className="lg:col-span-7">
-            <div
-              className={`aspect-[16/9] rounded-2xl overflow-hidden border ${
-                isNavy ? 'border-white/15 bg-[#0A1B36]' : 'border-slate-200 bg-[#F4F7FB]'
+            <motion.div
+              style={shouldReduceMotion ? undefined : { y: frameY, scale: frameScale }}
+              className={`group aspect-[16/9] rounded-2xl overflow-hidden border will-change-transform transition-shadow duration-300 ${
+                isNavy
+                  ? 'border-white/15 bg-[#0A1B36] shadow-2xl shadow-[#050D1A]/40'
+                  : 'border-slate-200 bg-[#F4F7FB] shadow-lg'
               }`}
             >
               <SafeImage
                 src={GENERATED_MEDIA.academicPlatform}
                 alt={t.sections.platformHeading}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

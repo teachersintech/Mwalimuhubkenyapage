@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
 import {
@@ -12,8 +12,7 @@ import {
   fetchPublishedTestimonials,
   fetchVerifiedPartners,
 } from '../lib/public-data.ts';
-import { GENERATED_MEDIA } from '../data/previewContent.ts';
-import { SafeImage } from '../components/SafeImage.tsx';
+import { HeroShowcase } from '../components/HeroMotionReel.tsx';
 import { RevealBlock } from '../components/SectionMotion.tsx';
 import { NewsletterForm } from '../components/NewsletterForm.tsx';
 import { ContactForm } from '../components/ContactForm.tsx';
@@ -39,8 +38,7 @@ interface HomePageProps {
 }
 
 export function HomePage({ settings }: HomePageProps) {
-  const { t, localizedPath, pickText } = useLanguage();
-  const shouldReduceMotion = useReducedMotion();
+  const { locale, t, localizedPath, pickText } = useLanguage();
 
   usePageSeo(t.meta.homeTitle, t.meta.homeDesc);
 
@@ -51,6 +49,7 @@ export function HomePage({ settings }: HomePageProps) {
   const [testimonials, setTestimonials] = useState<TestimonialRecord[]>([]);
   const [partners, setPartners] = useState<PartnerRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activePillar, setActivePillar] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -84,93 +83,82 @@ export function HomePage({ settings }: HomePageProps) {
 
   return (
     <div>
-      {/* Animated Hero Section */}
+      {/* Full-Bleed GPU Auto-Playing Hero (Isolated state: zero lag / zero parent re-renders) */}
+      <HeroShowcase
+        locale={locale}
+        eyebrow={t.hero.eyebrow}
+        headline={pickText(settings.taglineEn, settings.taglineSw)}
+        subtitle={pickText(
+          settings.supportMessageEn || t.hero.subtitle,
+          settings.supportMessageSw || t.hero.subtitle,
+        )}
+        primaryCtaLabel={t.hero.primaryCta}
+        primaryCtaTo={localizedPath('/our-work')}
+        secondaryCtaLabel={t.hero.secondaryCta}
+        secondaryCtaTo={localizedPath('/events')}
+        primaryCaption={t.hero.visualCaption}
+      />
+
+      {/* 4-Column Interactive Ecosystem Strip */}
       <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 min-w-0 flex flex-col justify-center space-y-5 sm:space-y-6"
-            >
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#2563EB]">
-                {t.hero.eyebrow}
-              </p>
-
-              <h1
-                className="font-display font-bold tracking-tight text-[#102B55] text-balance leading-[1.12]"
-                style={{ fontSize: 'clamp(1.75rem, 3.8vw, 3.25rem)' }}
+        <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-7">
+          {t.strips.pillars.map((pillar, idx) => {
+            const isSelected = activePillar === idx;
+            const pillarLinks = ['/our-work', '/events', '/platform', '/partners'];
+            return (
+              <div
+                key={pillar.title}
+                onMouseEnter={() => setActivePillar(idx)}
+                onFocus={() => setActivePillar(idx)}
+                onClick={() => setActivePillar(idx)}
+                className="relative text-left space-y-1.5 min-w-0 pb-4 pt-2 cursor-pointer group rounded-md"
               >
-                {pickText(settings.taglineEn, settings.taglineSw)}
-              </h1>
-
-              <p className="text-sm sm:text-base lg:text-lg text-[#64748B] leading-relaxed max-w-xl">
-                {pickText(
-                  settings.supportMessageEn || t.hero.subtitle,
-                  settings.supportMessageSw || t.hero.subtitle,
-                )}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
-                <Link
-                  to={localizedPath('/our-work')}
-                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 bg-[#2563EB] text-white text-sm font-semibold rounded-lg hover:bg-[#1D4ED8] transition-colors min-h-[44px] whitespace-nowrap shrink-0"
-                >
-                  <span>{t.hero.primaryCta}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to={localizedPath('/events')}
-                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 bg-white text-[#102B55] border border-slate-300 text-sm font-semibold rounded-lg hover:bg-[#F4F7FB] transition-colors min-h-[44px] whitespace-nowrap shrink-0"
-                >
-                  <span>{t.hero.secondaryCta}</span>
-                </Link>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 min-w-0"
-            >
-              <div className="relative h-full min-h-[220px] sm:min-h-[300px] lg:min-h-[400px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
-                <SafeImage
-                  src={GENERATED_MEDIA.heroEducators}
-                  alt={t.hero.visualCaption}
-                  priority
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A1B36]/85 via-[#0A1B36]/40 to-transparent p-4 sm:p-6">
-                  <p className="text-xs sm:text-sm text-white/95 font-medium leading-snug">
-                    {t.hero.visualCaption}
+                <div className="flex items-center justify-between gap-2">
+                  <p
+                    className={`text-xs font-mono font-medium tabular-nums transition-colors ${
+                      isSelected ? 'text-[#2563EB]' : 'text-[#64748B] group-hover:text-[#2563EB]'
+                    }`}
+                  >
+                    0{idx + 1}
                   </p>
+                  <Link
+                    to={localizedPath(pillarLinks[idx] ?? '/our-work')}
+                    aria-label={pillar.title}
+                    className={`text-xs font-semibold inline-flex items-center gap-1 transition-opacity focus-visible:opacity-100 ${
+                      isSelected
+                        ? 'opacity-100 text-[#2563EB]'
+                        : 'opacity-0 group-hover:opacity-100 text-[#2563EB]'
+                    }`}
+                  >
+                    <span>{t.common.learnMore}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* 4-Column Full-Width Ecosystem Strip */}
-          <div className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {t.strips.pillars.map((pillar, idx) => (
-              <RevealBlock key={pillar.title} delay={idx * 0.04} className="space-y-1.5 min-w-0">
-                <p className="text-xs font-mono font-medium text-[#2563EB] tabular-nums">
-                  0{idx + 1}
-                </p>
-                <h2 className="font-display text-base font-semibold text-[#102B55]">
+                <h2 className="font-display text-base sm:text-[1.05rem] font-semibold text-[#102B55]">
                   {pillar.title}
                 </h2>
                 <p className="text-sm text-[#64748B] leading-relaxed">{pillar.detail}</p>
-              </RevealBlock>
-            ))}
-          </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-slate-200"
+                />
+                {isSelected && (
+                  <motion.span
+                    layoutId="activeHeroPillar"
+                    aria-hidden="true"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#2563EB]"
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* Introduction, Mission, Vision & Mwalimu Hub Tool Information */}
       <section className="py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-10">
           <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102B55] text-balance">
@@ -220,7 +208,7 @@ export function HomePage({ settings }: HomePageProps) {
 
       {/* Featured Programmes */}
       <section className="py-16 lg:py-20 bg-white border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-10">
           <SectionHeader
             title={t.sections.programmesHeading}
             subtitle={t.sections.programmesSub}
@@ -251,7 +239,7 @@ export function HomePage({ settings }: HomePageProps) {
 
       {/* Upcoming Events */}
       <section className="py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
           <SectionHeader
             title={t.sections.eventsHeading}
             subtitle={t.sections.eventsSub}
@@ -277,7 +265,7 @@ export function HomePage({ settings }: HomePageProps) {
 
       {/* News & Opportunities Asymmetric Section */}
       <section className="py-16 lg:py-20 bg-white border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-6">
             <SectionHeader
               title={t.sections.newsHeading}
@@ -347,7 +335,7 @@ export function HomePage({ settings }: HomePageProps) {
 
       {/* Testimonials & Verified Partners */}
       <section className="py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-6 space-y-6">
             <SectionHeader
               title={t.sections.communityHeading}
@@ -404,7 +392,7 @@ export function HomePage({ settings }: HomePageProps) {
 
       {/* Newsletter & Contact Section */}
       <section className="py-16 lg:py-20 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-5">
             <h2 className="font-display text-2xl font-bold text-[#102B55]">
               {t.sections.newsletterHeading}

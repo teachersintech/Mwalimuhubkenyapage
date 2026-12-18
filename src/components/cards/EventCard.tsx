@@ -12,7 +12,7 @@ export function EventCard({ event }: { event: EventRecord }) {
   return (
     <Link
       to={localizedPath(`/events/${event.slug}`)}
-      className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-[#2563EB]/60 transition-colors"
+      className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-[#2563EB]/60 hover:-translate-y-1 transition-all duration-300"
     >
       <div className="aspect-[16/9] bg-slate-100 overflow-hidden">
         <EventMedia
@@ -20,7 +20,7 @@ export function EventCard({ event }: { event: EventRecord }) {
           videoUrl={event.videoUrl}
           title={title}
           mode="card"
-          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
         />
       </div>
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">

@@ -59,7 +59,7 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
 
   return (
     <div className="py-12 lg:py-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-12">
         {allowStaffPreview && aboutPage && aboutPage.status !== 'published' && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950">
             <span>

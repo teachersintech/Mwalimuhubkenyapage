@@ -4,7 +4,10 @@ export const BRAND_CONFIG = {
    * Drop the supplied official Mwalimu Hub logo file in `/public/assets/`
    * and update this path, or configure `logoUrl` dynamically in Administration Settings.
    */
-  configuredLogoAssetPath: import.meta.env.VITE_BRAND_LOGO_URL || '',
+  configuredLogoAssetPath:
+    import.meta.env.VITE_BRAND_LOGO_URL || '/assets/mwalimu-hub-logo-horizontal.png',
+  defaultHorizontalLogoPath: '/assets/mwalimu-hub-logo-horizontal.png',
+  defaultHorizontalLogoDarkPath: '/assets/mwalimu-hub-logo-horizontal-dark.png',
   reservedAssetDirectory: '/public/assets/',
 } as const;
 

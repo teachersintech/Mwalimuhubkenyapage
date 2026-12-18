@@ -448,7 +448,7 @@ export function EventDetailPage() {
 
   return (
     <div className="py-12 lg:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
         {allowStaffPreview && event.status !== 'published' && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950">
             <span>

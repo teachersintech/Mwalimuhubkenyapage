@@ -16,15 +16,15 @@ export function ProgrammeCard({ programme, surface = 'white' }: ProgrammeCardPro
 
   return (
     <article
-      className={`${
+      className={`group ${
         surface === 'soft' ? 'bg-[#F4F7FB]' : 'bg-white'
-      } border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-[#2563EB]/50 transition-colors`}
+      } border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-[#2563EB]/60 hover:-translate-y-1 transition-all duration-300`}
     >
       <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
         <SafeImage
           src={programme.imageUrl}
           alt={title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       </div>
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">

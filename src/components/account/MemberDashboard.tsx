@@ -563,7 +563,7 @@ export function MemberDashboard({
           </div>
         </aside>
 
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-5">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1520px] w-full mx-auto space-y-5">
           {/* Clean Workspace Title Strip (below single global Header) */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
             <div className="flex items-center gap-3 min-w-0">

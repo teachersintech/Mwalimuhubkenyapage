@@ -1,16 +1,39 @@
 import { useLanguage } from '../i18n/LanguageContext.tsx';
-import { resolveBrandLogoUrl } from '../config/brand.ts';
+import { BRAND_CONFIG, resolveBrandLogoUrl } from '../config/brand.ts';
 
 interface BrandMarkProps {
   logoUrl?: string;
   compact?: boolean;
+  tone?: 'light' | 'dark';
 }
 
-export function BrandMark({ logoUrl, compact = false }: BrandMarkProps) {
+export function BrandMark({ logoUrl, compact = false, tone = 'light' }: BrandMarkProps) {
   const { t } = useLanguage();
   const resolvedLogoUrl = resolveBrandLogoUrl(logoUrl);
+  const isFullLockup =
+    resolvedLogoUrl === BRAND_CONFIG.defaultHorizontalLogoPath ||
+    Boolean(resolvedLogoUrl?.includes('mwalimu-hub-logo-horizontal'));
 
   if (resolvedLogoUrl) {
+    if (isFullLockup) {
+      const displaySrc =
+        tone === 'dark' ? BRAND_CONFIG.defaultHorizontalLogoDarkPath : resolvedLogoUrl;
+      return (
+        <span className="inline-flex items-center whitespace-nowrap shrink-0">
+          <img
+            src={displaySrc}
+            alt={t.brandName}
+            referrerPolicy="no-referrer"
+            className={
+              compact
+                ? 'h-8 sm:h-9 w-auto max-w-[175px] sm:max-w-[195px] object-contain'
+                : 'h-10 sm:h-12 w-auto max-w-[240px] object-contain'
+            }
+          />
+        </span>
+      );
+    }
+
     return (
       <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0">
         <img

@@ -6,7 +6,6 @@ import {
   CreditCard,
   ExternalLink,
   FileText,
-  Globe,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -100,7 +99,7 @@ export function Header({ settings }: HeaderProps) {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200 transition-colors">
       <div
         ref={navRef}
-        className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6"
+        className="max-w-[1620px] w-full mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6"
       >
         {/* Zone 1: Brand Wordmark */}
         <Link
@@ -295,11 +294,10 @@ export function Header({ settings }: HeaderProps) {
             type="button"
             onClick={toggleLocale}
             aria-label={locale === 'en' ? 'Switch language to Kiswahili' : 'Badilisha lugha kuwa Kiingereza'}
-            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 text-xs font-semibold text-[#102B55] bg-white border border-slate-200 rounded-lg hover:bg-[#F4F7FB] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            title={locale === 'en' ? 'Translate to Kiswahili (SW)' : 'Translate to English (EN)'}
+            className="inline-flex items-center justify-center px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#102B55] bg-transparent border border-slate-300 rounded-md hover:border-[#2563EB] hover:text-[#2563EB] transition-colors whitespace-nowrap shrink-0 h-8 min-w-[38px] cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#2563EB] shrink-0" aria-hidden="true" />
-            <span className="sm:hidden">{locale === 'en' ? 'SW' : 'EN'}</span>
-            <span className="hidden sm:inline">{locale === 'en' ? 'EN · SW' : 'SW · EN'}</span>
+            {locale === 'en' ? 'EN' : 'SW'}
           </button>
 
           {!user ? (

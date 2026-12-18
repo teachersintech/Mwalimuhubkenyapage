@@ -36,7 +36,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsPublic = {
     'A thriving Kenyan education ecosystem where every educator and school leader is equipped to lead modern, learner-centred innovation with confidence.',
   visionSw:
     'Mfumo thabiti wa elimu nchini Kenya ambapo kila mwalimu na kiongozi wa shule anawezeshwa kuongoza ubunifu wa kisasa wa kujifunza kwa ujasiri.',
-  logoUrl: '',
+  logoUrl: '/assets/mwalimu-hub-logo-horizontal.png',
   externalPlatformUrl: getMwalimuHubToolUrl(),
   contactEmail: 'info@mwalimuhub.or.ke',
   contactPhone: '+254 711 482 900',

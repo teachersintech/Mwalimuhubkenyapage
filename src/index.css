@@ -18,6 +18,22 @@
 }
 
 @layer base {
+  html {
+    font-size: 16px;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 16.5px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
   html,
   body {
     scroll-behavior: smooth;
@@ -25,6 +41,15 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     overflow-x: clip;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -56,4 +81,69 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes hero-ken-burns-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-1.8%, -1.2%, 0) scale(1.1);
+  }
+}
+
+@keyframes hero-ken-burns-b {
+  0% {
+    transform: translate3d(-1.4%, 0.8%, 0) scale(1.09);
+  }
+  100% {
+    transform: translate3d(1.2%, -0.8%, 0) scale(1.02);
+  }
+}
+
+@keyframes hero-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-kb-a {
+  animation: hero-ken-burns-a 7.5s linear infinite alternate;
+  will-change: transform;
+}
+
+.hero-kb-b {
+  animation: hero-ken-burns-b 7.5s linear infinite alternate;
+  will-change: transform;
+}
+
+.hero-progress-bar {
+  transform-origin: 0% 50%;
+  animation: hero-progress-fill 6s linear forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kb-a,
+  .hero-kb-b,
+  .hero-progress-bar {
+    animation: none;
+  }
+  .hero-progress-bar {
+    transform: scaleX(1);
+  }
 }
