@@ -26,6 +26,7 @@ export type CmsTableName =
   | 'programmes'
   | 'partners'
   | 'articles'
+  | 'courses'
   | 'opportunities'
   | 'resources'
   | 'testimonials'
@@ -556,9 +557,33 @@ function cmsDocToUiRow(table: CmsTableName, id: string, data: Record<string, unk
         excerpt_sw: data.excerptSw ?? '',
         body_en: data.bodyEn ?? '',
         body_sw: data.bodySw ?? '',
+        author_name: data.authorName ?? '',
         image_url: data.imageUrl ?? '',
         published_at: data.publishedAt ?? null,
         status: data.status ?? 'draft',
+        is_placeholder: Boolean(data.isPlaceholder),
+        created_at: tsToIso(data.createdAt),
+        updated_at: tsToIso(data.updatedAt),
+      };
+    case 'courses':
+      return {
+        id,
+        slug: data.slug ?? id,
+        category: data.category ?? 'english-communication',
+        title_en: data.titleEn ?? '',
+        title_sw: data.titleSw ?? '',
+        summary_en: data.summaryEn ?? '',
+        summary_sw: data.summarySw ?? '',
+        description_en: data.descriptionEn ?? '',
+        description_sw: data.descriptionSw ?? '',
+        instructor_name: data.instructorName ?? '',
+        delivery_method: data.deliveryMethod ?? 'online-live',
+        availability: data.availability ?? 'enquire',
+        duration_label: data.durationLabel ?? '',
+        image_url: data.imageUrl ?? '',
+        enquiry_url: data.enquiryUrl ?? '',
+        status: data.status ?? 'draft',
+        scheduled_publish_at: data.scheduledPublishAt ?? null,
         is_placeholder: Boolean(data.isPlaceholder),
         created_at: tsToIso(data.createdAt),
         updated_at: tsToIso(data.updatedAt),
@@ -729,9 +754,34 @@ function uiPayloadToFirestore(
         excerptSw: String(payload.excerpt_sw ?? payload.excerpt_en ?? '').trim(),
         bodyEn: String(payload.body_en ?? '').trim(),
         bodySw: String(payload.body_sw ?? payload.body_en ?? '').trim(),
+        authorName: String(payload.author_name ?? '').trim() || undefined,
         imageUrl: String(payload.image_url ?? '').trim() || undefined,
         publishedAt: payload.published_at ? new Date(String(payload.published_at)).toISOString() : undefined,
         status: payload.status ?? 'draft',
+        isPlaceholder: Boolean(payload.is_placeholder),
+        updatedAt: serverTimestamp(),
+      };
+      if (isCreate) base.createdAt = serverTimestamp();
+      return sanitizeOptionalFields(base, !isCreate);
+    }
+    case 'courses': {
+      const base: Record<string, unknown> = {
+        slug: slug || `course-${Date.now()}`,
+        category: payload.category ?? 'english-communication',
+        titleEn: String(payload.title_en ?? '').trim(),
+        titleSw: String(payload.title_sw ?? payload.title_en ?? '').trim(),
+        summaryEn: String(payload.summary_en ?? '').trim(),
+        summarySw: String(payload.summary_sw ?? payload.summary_en ?? '').trim(),
+        descriptionEn: String(payload.description_en ?? '').trim() || undefined,
+        descriptionSw: String(payload.description_sw ?? '').trim() || undefined,
+        instructorName: String(payload.instructor_name ?? '').trim() || undefined,
+        deliveryMethod: payload.delivery_method ?? 'online-live',
+        availability: payload.availability ?? 'enquire',
+        durationLabel: String(payload.duration_label ?? '').trim() || undefined,
+        imageUrl: String(payload.image_url ?? '').trim() || undefined,
+        enquiryUrl: String(payload.enquiry_url ?? '').trim() || undefined,
+        status: payload.status ?? 'draft',
+        scheduledPublishAt: payload.scheduled_publish_at || undefined,
         isPlaceholder: Boolean(payload.is_placeholder),
         updatedAt: serverTimestamp(),
       };
@@ -1161,7 +1211,7 @@ export async function updateCmsPublicationStatus(
   if (table === 'articles' && status === 'published') {
     updates.publishedAt = new Date().toISOString();
   }
-  if (['pages', 'programmes', 'events'].includes(table)) {
+  if (['pages', 'programmes', 'events', 'courses'].includes(table)) {
     if (status === 'scheduled') {
       if (!scheduledAt) {
         throw new Error('Please choose a future date and time for scheduled publication.');

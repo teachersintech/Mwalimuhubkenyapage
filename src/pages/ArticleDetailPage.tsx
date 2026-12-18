@@ -43,14 +43,24 @@ export function ArticleDetailPage() {
       headline: pickText(article.titleEn, article.titleSw),
       description: pickText(article.excerptEn, article.excerptSw),
       datePublished: article.publishedAt || undefined,
+      image: article.imageUrl || undefined,
+      author: article.authorName
+        ? {
+            '@type': 'Person',
+            name: article.authorName,
+          }
+        : undefined,
       publisher: {
         '@type': 'Organization',
-        name: 'Mwalimu Hub Kenya',
+        name: 'Hart Technologies',
       },
     };
   }, [article, locale]);
 
-  usePageSeo(`${title} – ${t.brandName}`, excerpt, articleJsonLd);
+  usePageSeo(`${title} – ${t.brandName}`, excerpt, articleJsonLd, {
+    ogType: 'article',
+    ogImage: article?.imageUrl,
+  });
 
   if (loading) {
     return (
@@ -113,6 +123,12 @@ export function ArticleDetailPage() {
           <header className="space-y-3 border-b border-slate-200 pb-6">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
               <span className="capitalize">{article.category}</span>
+              {article.authorName && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.authorName}</span>
+                </>
+              )}
               {article.publishedAt && (
                 <>
                   <span aria-hidden="true">·</span>

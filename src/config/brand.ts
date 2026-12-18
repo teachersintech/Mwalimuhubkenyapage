@@ -1,3 +1,5 @@
+import { buildAssetUrl } from '../lib/ecosystem.ts';
+
 export const BRAND_CONFIG = {
   organisationName: 'Mwalimu Hub Kenya',
   /**
@@ -11,12 +13,18 @@ export const BRAND_CONFIG = {
   reservedAssetDirectory: '/public/assets/',
 } as const;
 
+export function resolveLocalBrandAsset(path: string): string {
+  if (/^https?:\/\//i.test(path) || path.startsWith('data:')) return path;
+  if (path.startsWith('/assets/')) return buildAssetUrl(path);
+  return path;
+}
+
 export function resolveBrandLogoUrl(settingsLogoUrl?: string): string | undefined {
   const fromSettings = settingsLogoUrl?.trim();
-  if (fromSettings) return fromSettings;
+  if (fromSettings) return resolveLocalBrandAsset(fromSettings);
 
   const fromConfig = BRAND_CONFIG.configuredLogoAssetPath.trim();
-  if (fromConfig) return fromConfig;
+  if (fromConfig) return resolveLocalBrandAsset(fromConfig);
 
   return undefined;
 }

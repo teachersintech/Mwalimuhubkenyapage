@@ -96,6 +96,55 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
           </p>
         </section>
 
+        {/* Ecosystem Roles & Ownership Clarity */}
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            {
+              title: 'Hart Technologies',
+              body:
+                locale === 'sw'
+                  ? 'Kampuni mama ya teknolojia iliyo nyuma ya Mwalimu Hub na mwanzilishi wa mpango wa Teachers in Tech.'
+                  : 'The parent technology company behind Mwalimu Hub and a founding organisation of the Teachers in Tech programme.',
+            },
+            {
+              title: 'Mwalimu Hub',
+              body:
+                locale === 'sw'
+                  ? 'Bidhaa kuu ya Hart Technologies: mfumo wa kidijitali wa usimamizi wa shule na kujifunza unaopatikana kupitia jukwaa lake mahususi.'
+                  : 'Flagship product of Hart Technologies: a digital school management and learning platform accessed separately via its configured URL.',
+            },
+            {
+              title: 'Teachers in Tech',
+              body:
+                locale === 'sw'
+                  ? 'Mpango wa teknolojia ya elimu na maendeleo ya walimu unaoendeshwa na Hart Technologies na Sentima Limited.'
+                  : 'A major education technology and teacher professional development programme powered by Hart Technologies and Sentima Limited.',
+            },
+            {
+              title: 'Sentima Limited',
+              body:
+                locale === 'sw'
+                  ? 'Mshirika katika mpango wa Teachers in Tech. Sentima Limited inashirikiana katika programu hii na haimiliki Mwalimu Hub.'
+                  : 'Partner in the Teachers in Tech programme. Sentima Limited collaborates on the programme and does not own Mwalimu Hub.',
+            },
+            {
+              title: 'Sharp Minds Skills & Learning',
+              body:
+                locale === 'sw'
+                  ? 'Huduma ya kujifunza mtandaoni inayotoa kozi na fursa kutoka kwa waelimishaji waliothibitishwa zinazosasishwa kupitia CMS.'
+                  : 'An online-first learning service offering courses delivered by verified educators, published only when confirmed in the CMS.',
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="bg-white border border-slate-200 rounded-xl p-6 space-y-2"
+            >
+              <h3 className="font-display text-lg font-bold text-[#102B55]">{item.title}</h3>
+              <p className="text-sm text-[#64748B] leading-relaxed">{item.body}</p>
+            </div>
+          ))}
+        </section>
+
         {/* Mission & Vision */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-3">

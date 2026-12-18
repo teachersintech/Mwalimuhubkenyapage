@@ -1,9 +1,11 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Check, Settings } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { isAdminRole } from '../lib/supabase/auth.ts';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
+import { trackEvent } from '../lib/analytics.ts';
 import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
 import type { SiteSettingsPublic } from '../types/database.ts';
@@ -12,7 +14,26 @@ export function PlatformPage({ settings }: { settings: SiteSettingsPublic }) {
   const { locale, t, localizedPath } = useLanguage();
   const { roles } = useAuth();
   const isAdmin = isAdminRole(roles);
-  usePageSeo(t.meta.platformTitle, t.sections.platformSub);
+  const softwareJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Mwalimu Hub',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      description: t.sections.platformSub,
+      creator: {
+        '@type': 'Organization',
+        name: 'Hart Technologies',
+      },
+      url: settings.externalPlatformUrl?.trim() || undefined,
+    }),
+    [t.sections.platformSub, settings.externalPlatformUrl],
+  );
+
+  usePageSeo(t.meta.platformTitle, t.sections.platformSub, softwareJsonLd, {
+    ogImage: GENERATED_MEDIA.academicPlatform,
+  });
 
   const externalUrl = settings.externalPlatformUrl?.trim();
   const openNewTab = settings.externalPlatformOpenNewTab !== false;
@@ -20,16 +41,24 @@ export function PlatformPage({ settings }: { settings: SiteSettingsPublic }) {
   const capabilities =
     locale === 'sw'
       ? [
-          'Rekodi kamili za wanafunzi, usajili na maelezo ya walimu',
-          'Ufuatiliaji wa mahudhurio ya kila siku na ratiba za masomo',
-          'Rekodi za tathmini za CBC, alama na ripoti za matokeo ya kitaaluma',
-          'Usimamizi wa rekodi za taasisi na mawasiliano salama ya shule',
+          'Usimamizi wa wanafunzi, uandikishaji na rekodi za shule',
+          'Tathmini za CBC/CBE na usimamizi wa alama',
+          'Kadi za ripoti na uchambuzi wa matokeo ya kitaaluma',
+          'Orodha za ubora (merit lists) na muhtasari wa utendaji wa shule',
+          'Usimamizi wa walimu na shughuli za kiutawala',
+          'Ratiba za masomo na kalenda za kitaaluma',
+          'Mawasiliano ya shule na rasilimali za kidijitali',
+          'Mageuzi ya kidijitali ya uendeshaji wa kila siku shuleni',
         ]
       : [
-          'Comprehensive student, enrolment, and staff records management',
-          'Daily learner and faculty attendance tracking with term timetables',
-          'CBC assessment recording, grading, and institutional report cards',
-          'Dedicated sign-in workspace for school administrators, teachers, and bursars',
+          'Learner management, enrolment, and school records',
+          'CBC/CBE assessment and marks management',
+          'Report cards and academic performance analysis',
+          'Merit lists and school performance summaries',
+          'Teacher and school administration workflows',
+          'Timetables and academic calendars',
+          'School communication and digital resources',
+          'Digital transformation of everyday school administration',
         ];
 
   return (
@@ -60,6 +89,7 @@ export function PlatformPage({ settings }: { settings: SiteSettingsPublic }) {
                   href={externalUrl}
                   target={openNewTab ? '_blank' : '_self'}
                   rel={openNewTab ? 'noopener noreferrer' : undefined}
+                  onClick={() => trackEvent('mwalimu_hub_platform_click', { source: 'platform_page' })}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#2563EB] text-white text-sm font-semibold rounded-lg hover:bg-[#1D4ED8] transition-colors min-h-[44px]"
                 >
                   <span>{t.sections.platformCta}</span>

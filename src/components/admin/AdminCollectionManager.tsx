@@ -28,6 +28,7 @@ export type CollectionModuleKey =
   | 'programmes'
   | 'partners'
   | 'articles'
+  | 'courses'
   | 'opportunities'
   | 'resources'
   | 'testimonials'
@@ -90,6 +91,16 @@ const MODULE_CONFIGS: Record<CollectionModuleKey, ModuleConfig> = {
     table: 'articles',
     title: 'News & Article Publishing',
     subtitle: 'Publish, draft, schedule, and manage bilingual news, insights, and notices.',
+    orderColumn: 'updated_at',
+    orderAsc: false,
+    supportsSchedule: true,
+    supportsArchive: true,
+  },
+  courses: {
+    key: 'courses',
+    table: 'courses',
+    title: 'Sharp Minds Courses',
+    subtitle: 'Manage online courses, verified instructors, delivery methods, and accurate availability.',
     orderColumn: 'updated_at',
     orderAsc: false,
     supportsSchedule: true,
@@ -171,6 +182,7 @@ function resolvePublicPreviewHref(moduleKey: CollectionModuleKey, row: Record<st
   }
   if (moduleKey === 'events' && slug) return `/en/events/${slug}?preview=true`;
   if (moduleKey === 'articles' && slug) return `/en/news/${slug}?preview=true`;
+  if (moduleKey === 'courses') return '/en/learning?preview=true';
   if (moduleKey === 'programmes') return '/en/our-work?preview=true';
   if (moduleKey === 'opportunities') return '/en/opportunities?preview=true';
   if (moduleKey === 'resources') return '/en/resources?preview=true';
@@ -242,6 +254,9 @@ export function AdminCollectionManager({
   const [copiedVerifyId, setCopiedVerifyId] = useState<string | null>(null);
   const [fileType, setFileType] = useState('PDF');
   const [deadlineDate, setDeadlineDate] = useState(toLocalDateValue());
+  const [deliveryMethod, setDeliveryMethod] = useState('online-live');
+  const [availability, setAvailability] = useState('enquire');
+  const [durationLabel, setDurationLabel] = useState('');
 
   const resetForm = () => {
     setEditingId(null);
@@ -274,9 +289,13 @@ export function AdminCollectionManager({
     setEndAt('');
     setRegDeadline('');
     setDeadlineDate(toLocalDateValue());
+    setDeliveryMethod('online-live');
+    setAvailability('enquire');
+    setDurationLabel('');
 
     if (moduleKey === 'programmes') setCategory('teacher-development');
     else if (moduleKey === 'articles') setCategory('news');
+    else if (moduleKey === 'courses') setCategory('english-communication');
     else if (moduleKey === 'opportunities') setCategory('call');
     else if (moduleKey === 'resources') setCategory('guide');
     else if (moduleKey === 'events') setCategory('Symposium');
@@ -359,7 +378,23 @@ export function AdminCollectionManager({
       setSummarySw(String(row.excerpt_sw ?? ''));
       setBodyEn(String(row.body_en ?? ''));
       setBodySw(String(row.body_sw ?? ''));
+      setSecondaryName(String(row.author_name ?? ''));
       setUrlField(String(row.image_url ?? ''));
+    } else if (moduleKey === 'courses') {
+      setSlug(String(row.slug ?? ''));
+      setCategory(String(row.category ?? 'english-communication'));
+      setTitleEn(String(row.title_en ?? ''));
+      setTitleSw(String(row.title_sw ?? ''));
+      setSummaryEn(String(row.summary_en ?? ''));
+      setSummarySw(String(row.summary_sw ?? ''));
+      setBodyEn(String(row.description_en ?? ''));
+      setBodySw(String(row.description_sw ?? ''));
+      setSecondaryName(String(row.instructor_name ?? ''));
+      setDeliveryMethod(String(row.delivery_method ?? 'online-live'));
+      setAvailability(String(row.availability ?? 'enquire'));
+      setDurationLabel(String(row.duration_label ?? ''));
+      setUrlField(String(row.image_url ?? ''));
+      setSecondaryUrl(String(row.enquiry_url ?? ''));
     } else if (moduleKey === 'opportunities') {
       setSlug(String(row.slug ?? ''));
       setCategory(String(row.opportunity_type ?? 'call'));
@@ -504,8 +539,30 @@ export function AdminCollectionManager({
           excerpt_sw: summarySw.trim(),
           body_en: bodyEn.trim(),
           body_sw: bodySw.trim(),
+          author_name: secondaryName.trim() || null,
           image_url: urlField.trim() || null,
           published_at: targetStatus === 'published' ? new Date().toISOString() : null,
+          status: targetStatus,
+          is_placeholder: isPlaceholder,
+          ...scheduleFields,
+        };
+      case 'courses':
+        if (!computedSlug) throw new Error('Course slug is required.');
+        return {
+          slug: computedSlug,
+          category: category || 'english-communication',
+          title_en: titleEn.trim(),
+          title_sw: titleSw.trim(),
+          summary_en: summaryEn.trim(),
+          summary_sw: summarySw.trim(),
+          description_en: bodyEn.trim() || null,
+          description_sw: bodySw.trim() || null,
+          instructor_name: secondaryName.trim() || null,
+          delivery_method: deliveryMethod,
+          availability,
+          duration_label: durationLabel.trim() || null,
+          image_url: urlField.trim() || null,
+          enquiry_url: secondaryUrl.trim() || null,
           status: targetStatus,
           is_placeholder: isPlaceholder,
           ...scheduleFields,
@@ -716,6 +773,8 @@ export function AdminCollectionManager({
       return `${String(row.author_role_en ?? '')} · ${row.approved ? 'Approved' : 'Pending Approval'}`;
     if (moduleKey === 'events')
       return `${String(row.format ?? '')} · ${row.start_at ? new Date(String(row.start_at)).toLocaleDateString() : ''} · Cap ${String(row.capacity ?? 0)}`;
+    if (moduleKey === 'courses')
+      return `${String(row.category ?? '')} · ${String(row.availability ?? 'enquire')} · ${String(row.delivery_method ?? '')}`;
     if (moduleKey === 'opportunities')
       return `${String(row.opportunity_type ?? '')} · Deadline ${String(row.deadline ?? '')}`;
     return String(row.slug ?? row.category ?? '');
@@ -770,7 +829,7 @@ export function AdminCollectionManager({
           </div>
 
           {/* Slug + Category / Type rows */}
-          {['pages', 'programmes', 'articles', 'opportunities', 'resources', 'events'].includes(moduleKey) && (
+          {['pages', 'programmes', 'articles', 'courses', 'opportunities', 'resources', 'events'].includes(moduleKey) && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="cms-slug" className="block text-xs font-semibold text-[#102B55] mb-1">
@@ -821,6 +880,26 @@ export function AdminCollectionManager({
                     <option value="insight">Insight</option>
                     <option value="notice">Notice</option>
                     <option value="announcement">Announcement</option>
+                  </select>
+                </div>
+              )}
+
+              {moduleKey === 'courses' && (
+                <div>
+                  <label htmlFor="cms-course-cat" className="block text-xs font-semibold text-[#102B55] mb-1">
+                    Course Category *
+                  </label>
+                  <select
+                    id="cms-course-cat"
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full min-h-[42px] px-3 text-sm border border-slate-300 rounded-lg bg-white"
+                  >
+                    <option value="english-communication">English &amp; Communication</option>
+                    <option value="academic-writing">Academic &amp; Professional Writing</option>
+                    <option value="digital-ai-skills">Digital Skills &amp; AI Literacy</option>
+                    <option value="career-migration-english">Career &amp; Migration English</option>
+                    <option value="other">Other</option>
                   </select>
                 </div>
               )}
@@ -989,7 +1068,7 @@ export function AdminCollectionManager({
           )}
 
           {/* Bilingual Summary / Excerpt / Ticket Summary */}
-          {['programmes', 'articles', 'opportunities', 'events'].includes(moduleKey) && (
+          {['programmes', 'articles', 'courses', 'opportunities', 'events'].includes(moduleKey) && (
             <BilingualField
               idPrefix="cms-summary"
               label={moduleKey === 'events' ? 'Ticket Summary' : 'Summary / Excerpt'}
@@ -1021,6 +1100,85 @@ export function AdminCollectionManager({
             rows={moduleKey === 'pages' || moduleKey === 'articles' ? 6 : 4}
             required={['pages', 'articles', 'resources', 'testimonials', 'events'].includes(moduleKey)}
           />
+
+          {moduleKey === 'articles' && (
+            <div>
+              <label htmlFor="cms-article-author" className="block text-xs font-semibold text-[#102B55] mb-1">
+                Author Name (Optional)
+              </label>
+              <input
+                id="cms-article-author"
+                type="text"
+                placeholder="e.g. Teachers in Tech Editorial Team"
+                value={secondaryName}
+                onChange={(e) => setSecondaryName(e.target.value)}
+                className="w-full min-h-[42px] px-3 text-sm border border-slate-300 rounded-lg"
+              />
+            </div>
+          )}
+
+          {moduleKey === 'courses' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-slate-100 pt-4">
+              <div>
+                <label htmlFor="course-instructor" className="block text-xs font-semibold text-[#102B55] mb-1">
+                  Verified Instructor
+                </label>
+                <input
+                  id="course-instructor"
+                  type="text"
+                  placeholder="Educator name"
+                  value={secondaryName}
+                  onChange={(e) => setSecondaryName(e.target.value)}
+                  className="w-full min-h-[42px] px-3 text-sm border border-slate-300 rounded-lg"
+                />
+              </div>
+              <div>
+                <label htmlFor="course-delivery" className="block text-xs font-semibold text-[#102B55] mb-1">
+                  Delivery Method *
+                </label>
+                <select
+                  id="course-delivery"
+                  value={deliveryMethod}
+                  onChange={(e) => setDeliveryMethod(e.target.value)}
+                  className="w-full min-h-[42px] px-3 text-sm border border-slate-300 rounded-lg bg-white"
+                >
+                  <option value="online-live">Online (Live Sessions)</option>
+                  <option value="online-self-paced">Online (Self-Paced)</option>
+                  <option value="blended">Blended</option>
+                  <option value="in-person">In-Person</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="course-availability" className="block text-xs font-semibold text-[#102B55] mb-1">
+                  Availability Status *
+                </label>
+                <select
+                  id="course-availability"
+                  value={availability}
+                  onChange={(e) => setAvailability(e.target.value)}
+                  className="w-full min-h-[42px] px-3 text-sm border border-slate-300 rounded-lg bg-white"
+                >
+                  <option value="enquire">Enquire for Schedule</option>
+                  <option value="coming-soon">Coming Soon</option>
+                  <option value="open">Open for Enrolment</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="course-duration" className="block text-xs font-semibold text-[#102B55] mb-1">
+                  Duration Label
+                </label>
+                <input
+                  id="course-duration"
+                  type="text"
+                  placeholder="e.g. 6 Weeks"
+                  value={durationLabel}
+                  onChange={(e) => setDurationLabel(e.target.value)}
+                  className="w-full min-h-[42px] px-3 text-sm border border-slate-300 rounded-lg"
+                />
+              </div>
+            </div>
+          )}
 
           {/* Event Schedule, Venue & Agenda */}
           {moduleKey === 'events' && (
@@ -1165,7 +1323,7 @@ export function AdminCollectionManager({
           )}
 
           {/* URL & Metadata fields */}
-          {['team', 'programmes', 'partners', 'articles', 'resources', 'testimonials', 'events'].includes(
+          {['team', 'programmes', 'partners', 'articles', 'courses', 'resources', 'testimonials', 'events'].includes(
             moduleKey,
           ) && (
             <div className="space-y-4">
@@ -1254,10 +1412,10 @@ export function AdminCollectionManager({
                 />
               )}
 
-              {moduleKey === 'partners' && (
+              {(moduleKey === 'partners' || moduleKey === 'courses') && (
                 <div>
                   <label htmlFor="cms-partner-site" className="block text-xs font-semibold text-[#102B55] mb-1">
-                    Partner Website URL
+                    {moduleKey === 'courses' ? 'External Enquiry / Enrolment URL (Optional)' : 'Partner Website URL'}
                   </label>
                   <input
                     id="cms-partner-site"

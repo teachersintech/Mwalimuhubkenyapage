@@ -95,6 +95,7 @@ export type AdminSectionId =
   | 'programmes'
   | 'partners'
   | 'articles'
+  | 'courses'
   | 'opportunities'
   | 'resources'
   | 'testimonials'
@@ -129,6 +130,7 @@ const ADMIN_NAV_MODULES: NavModuleDef[] = [
   { id: 'programmes', label: 'Programmes', group: 'Organisation', roles: ['admin'], icon: BookOpen, publicPreviewPath: '/en/our-work?preview=true' },
   { id: 'partners', label: 'Partners', group: 'Organisation', roles: ['admin'], icon: Building2, publicPreviewPath: '/en/partners?preview=true' },
   { id: 'articles', label: 'News & Articles', group: 'Publishing', roles: ['admin'], icon: Newspaper, publicPreviewPath: '/en/news?preview=true' },
+  { id: 'courses', label: 'Sharp Minds Courses', group: 'Publishing', roles: ['admin'], icon: BookOpen, publicPreviewPath: '/en/learning?preview=true' },
   { id: 'opportunities', label: 'Opportunities', group: 'Publishing', roles: ['admin'], icon: Briefcase, publicPreviewPath: '/en/opportunities?preview=true' },
   { id: 'resources', label: 'Resources', group: 'Publishing', roles: ['admin'], icon: FolderOpen, publicPreviewPath: '/en/resources?preview=true' },
   { id: 'testimonials', label: 'Testimonials', group: 'Publishing', roles: ['admin'], icon: MessageSquareQuote, publicPreviewPath: '/en/community?preview=true' },
@@ -152,6 +154,7 @@ const COLLECTION_SECTIONS = new Set<CollectionModuleKey>([
   'programmes',
   'partners',
   'articles',
+  'courses',
   'opportunities',
   'resources',
   'testimonials',

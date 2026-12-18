@@ -2,63 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw" />
   </url>
   <url>
-    <loc>/en/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/about" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/about" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/about" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/about" />
   </url>
   <url>
-    <loc>/en/leadership</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/leadership" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/leadership" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/leadership</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/leadership" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/leadership" />
   </url>
   <url>
-    <loc>/en/our-work</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/our-work" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/our-work" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/our-work</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/our-work" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/our-work" />
   </url>
   <url>
-    <loc>/en/platform</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/platform" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/platform" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/platform" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/platform" />
   </url>
   <url>
-    <loc>/en/events</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/events" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/events" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/teachers-in-tech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/teachers-in-tech" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/teachers-in-tech" />
   </url>
   <url>
-    <loc>/en/news</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/news" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/news" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/teachers-with-ideas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/teachers-with-ideas" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/teachers-with-ideas" />
   </url>
   <url>
-    <loc>/en/opportunities</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/opportunities" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/opportunities" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/learning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/learning" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/learning" />
   </url>
   <url>
-    <loc>/en/resources</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/resources" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/resources" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/events</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/events" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/events" />
   </url>
   <url>
-    <loc>/en/partners</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/partners" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/partners" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/news</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/news" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/news" />
   </url>
   <url>
-    <loc>/en/community</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/community" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/community" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/opportunities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/opportunities" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/opportunities" />
   </url>
   <url>
-    <loc>/en/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/contact" />
-    <xhtml:link rel="alternate" hreflang="sw" href="/sw/contact" />
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/resources</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/resources" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/resources" />
+  </url>
+  <url>
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/partners</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/partners" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/partners" />
+  </url>
+  <url>
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/community</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/community" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/community" />
+  </url>
+  <url>
+    <loc>https://teachersintech.github.io/Mwalimuhubkenyapage/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teachersintech.github.io/Mwalimuhubkenyapage/en/contact" />
+    <xhtml:link rel="alternate" hreflang="sw" href="https://teachersintech.github.io/Mwalimuhubkenyapage/sw/contact" />
   </url>
 </urlset>

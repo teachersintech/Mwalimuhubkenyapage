@@ -7,6 +7,7 @@ import { ProtectedMemberRoute } from './components/auth/ProtectedMemberRoute.tsx
 import { Layout } from './components/Layout.tsx';
 import { PageContainer, SkeletonCard } from './components/ui/index.ts';
 import { fetchPublicSettings } from './lib/public-data.ts';
+import { initAnalytics } from './lib/analytics.ts';
 import { DEFAULT_SITE_SETTINGS } from './data/previewContent.ts';
 import type { SiteSettingsPublic } from './types/database.ts';
 import { HomePage } from './pages/HomePage.tsx';
@@ -23,6 +24,15 @@ const OurWorkPage = lazy(() =>
 );
 const PlatformPage = lazy(() =>
   import('./pages/PlatformPage.tsx').then((m) => ({ default: m.PlatformPage })),
+);
+const TeachersInTechPage = lazy(() =>
+  import('./pages/TeachersInTechPage.tsx').then((m) => ({ default: m.TeachersInTechPage })),
+);
+const TeachersWithIdeasPage = lazy(() =>
+  import('./pages/TeachersWithIdeasPage.tsx').then((m) => ({ default: m.TeachersWithIdeasPage })),
+);
+const LearningPage = lazy(() =>
+  import('./pages/LearningPage.tsx').then((m) => ({ default: m.LearningPage })),
 );
 const EventsPage = lazy(() =>
   import('./pages/EventsPage.tsx').then((m) => ({ default: m.EventsPage })),
@@ -122,6 +132,9 @@ function AppRoutes() {
       <Route path="leadership" element={<LeadershipPage />} />
       <Route path="our-work" element={<OurWorkPage />} />
       <Route path="platform" element={<PlatformPage settings={settings} />} />
+      <Route path="teachers-in-tech" element={<TeachersInTechPage />} />
+      <Route path="teachers-with-ideas" element={<TeachersWithIdeasPage />} />
+      <Route path="learning" element={<LearningPage />} />
       <Route path="events" element={<EventsPage />} />
       <Route path="events/:slug" element={<EventDetailPage />} />
       <Route path="news" element={<NewsPage />} />
@@ -177,6 +190,9 @@ function AppRoutes() {
           <Route path="/leadership" element={<LegacyPathRedirect subPath="/leadership" />} />
           <Route path="/our-work" element={<LegacyPathRedirect subPath="/our-work" />} />
           <Route path="/platform" element={<LegacyPathRedirect subPath="/platform" />} />
+          <Route path="/teachers-in-tech" element={<LegacyPathRedirect subPath="/teachers-in-tech" />} />
+          <Route path="/teachers-with-ideas" element={<LegacyPathRedirect subPath="/teachers-with-ideas" />} />
+          <Route path="/learning" element={<LegacyPathRedirect subPath="/learning" />} />
           <Route path="/events" element={<LegacyPathRedirect subPath="/events" />} />
           <Route path="/events/:slug" element={<LegacySlugRedirect basePath="/events" />} />
           <Route path="/news" element={<LegacyPathRedirect subPath="/news" />} />
@@ -212,6 +228,10 @@ function AppRoutes() {
 }
 
 export default function App() {
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
   return (
     <ErrorBoundary>
       <BrowserRouter basename={import.meta.env.BASE_URL}>

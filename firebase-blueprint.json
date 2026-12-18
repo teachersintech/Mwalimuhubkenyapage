@@ -318,6 +318,7 @@
         "excerptSw": { "type": "string", "minLength": 2, "maxLength": 600 },
         "bodyEn": { "type": "string", "minLength": 2, "maxLength": 20000 },
         "bodySw": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "authorName": { "type": "string", "maxLength": 160 },
         "imageUrl": { "type": "string", "maxLength": 500 },
         "publishedAt": { "type": "string", "format": "date-time" },
         "status": { "type": "string", "enum": ["draft", "scheduled", "published", "archived"] },
@@ -326,6 +327,33 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["slug", "category", "titleEn", "titleSw", "excerptEn", "excerptSw", "bodyEn", "bodySw", "status", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Sharp Minds Skills & Learning course record managed in the CMS.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "enum": ["english-communication", "academic-writing", "digital-ai-skills", "career-migration-english", "other"] },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "titleSw": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "summaryEn": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "summarySw": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "descriptionEn": { "type": "string", "maxLength": 10000 },
+        "descriptionSw": { "type": "string", "maxLength": 10000 },
+        "instructorName": { "type": "string", "maxLength": 160 },
+        "deliveryMethod": { "type": "string", "enum": ["online-live", "online-self-paced", "blended", "in-person"] },
+        "availability": { "type": "string", "enum": ["enquire", "coming-soon", "open", "closed"] },
+        "durationLabel": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "enquiryUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "archived"] },
+        "scheduledPublishAt": { "type": "string", "maxLength": 64 },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "category", "titleEn", "titleSw", "summaryEn", "summarySw", "deliveryMethod", "availability", "status", "createdAt", "updatedAt"]
     },
     "Opportunity": {
       "title": "Opportunity",
@@ -545,6 +573,10 @@
     "/articles/{articleId}": {
       "schema": { "$ref": "#/entities/Article" },
       "description": "Bilingual news, articles, and organisational notices."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Sharp Minds Skills & Learning courses managed through the CMS."
     },
     "/opportunities/{opportunityId}": {
       "schema": { "$ref": "#/entities/Opportunity" },

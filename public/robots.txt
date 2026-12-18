@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /account
+Disallow: /dashboard
+Disallow: /verify-tickets
 
-Sitemap: /sitemap.xml
+Sitemap: https://teachersintech.github.io/Mwalimuhubkenyapage/sitemap.xml

@@ -32,6 +32,31 @@ export function PartnersPage() {
     <PageContainer maxWidth="6xl" className="space-y-10">
       <PageHeader title={t.nav.partners} description={t.sections.partnersSub} />
 
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            {locale === 'sw' ? 'Kampuni Mama' : 'Founding Organisation'}
+          </p>
+          <h2 className="font-display text-xl font-bold text-[#102B55]">Hart Technologies</h2>
+          <p className="text-sm text-[#475569] leading-relaxed">
+            {locale === 'sw'
+              ? 'Hart Technologies ni kampuni mama ya teknolojia iliyo nyuma ya Mwalimu Hub na mwanzilishi wa mpango wa Teachers in Tech.'
+              : 'Hart Technologies is the parent technology company behind Mwalimu Hub and a founding organisation of the Teachers in Tech programme.'}
+          </p>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            {locale === 'sw' ? 'Mshirika wa Mpango' : 'Programme Partner'}
+          </p>
+          <h2 className="font-display text-xl font-bold text-[#102B55]">Sentima Limited</h2>
+          <p className="text-sm text-[#475569] leading-relaxed">
+            {locale === 'sw'
+              ? 'Sentima Limited ni mshirika katika mpango wa Teachers in Tech. Sentima Limited inashirikiana katika kukuza mafunzo ya walimu na haimiliki Mwalimu Hub.'
+              : 'Sentima Limited is a partner in the Teachers in Tech programme. Its partnership supports educator development and does not imply ownership of Mwalimu Hub.'}
+          </p>
+        </div>
+      </section>
+
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <SkeletonCard heightClass="h-48" />

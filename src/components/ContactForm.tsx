@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { submitContactMessage } from '../lib/public-data.ts';
+import { trackEvent } from '../lib/analytics.ts';
 import { BLUEPRINT_LIMITS } from '../types/database.ts';
 
 export function ContactForm() {
@@ -36,6 +37,7 @@ export function ContactForm() {
     setErrorMsg('');
     try {
       await submitContactMessage({ name, email, phone, subject, message });
+      trackEvent('contact_click', { source: 'contact_form' });
       setStatus('success');
       setName('');
       setEmail('');

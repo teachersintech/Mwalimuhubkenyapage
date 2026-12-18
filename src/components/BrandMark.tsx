@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext.tsx';
-import { BRAND_CONFIG, resolveBrandLogoUrl } from '../config/brand.ts';
+import { BRAND_CONFIG, resolveBrandLogoUrl, resolveLocalBrandAsset } from '../config/brand.ts';
 
 interface BrandMarkProps {
   logoUrl?: string;
@@ -11,13 +11,14 @@ export function BrandMark({ logoUrl, compact = false, tone = 'light' }: BrandMar
   const { t } = useLanguage();
   const resolvedLogoUrl = resolveBrandLogoUrl(logoUrl);
   const isFullLockup =
-    resolvedLogoUrl === BRAND_CONFIG.defaultHorizontalLogoPath ||
     Boolean(resolvedLogoUrl?.includes('mwalimu-hub-logo-horizontal'));
 
   if (resolvedLogoUrl) {
     if (isFullLockup) {
       const displaySrc =
-        tone === 'dark' ? BRAND_CONFIG.defaultHorizontalLogoDarkPath : resolvedLogoUrl;
+        tone === 'dark'
+          ? resolveLocalBrandAsset(BRAND_CONFIG.defaultHorizontalLogoDarkPath)
+          : resolvedLogoUrl;
       return (
         <span className="inline-flex items-center whitespace-nowrap shrink-0">
           <img

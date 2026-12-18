@@ -3,6 +3,7 @@ import { ArrowRight, ClipboardList, ExternalLink, Settings } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext.tsx';
 import { isAdminRole } from '../../lib/supabase/auth.ts';
 import { useLanguage } from '../../i18n/LanguageContext.tsx';
+import { trackEvent } from '../../lib/analytics.ts';
 import type { SiteSettingsPublic } from '../../types/database.ts';
 
 interface MwalimuHubToolCardProps {
@@ -67,6 +68,7 @@ export function MwalimuHubToolCard({ settings }: MwalimuHubToolCardProps) {
             href={toolUrl}
             target={openNewTab ? '_blank' : '_self'}
             rel={openNewTab ? 'noopener noreferrer' : undefined}
+            onClick={() => trackEvent('mwalimu_hub_platform_click', { source: 'tool_card' })}
             className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#102B55] text-white text-sm font-semibold rounded-lg hover:bg-[#173A72] transition-colors whitespace-nowrap"
           >
             <span>

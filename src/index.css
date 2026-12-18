@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-navy-950: #0a1b36;
   --color-navy-900: #102b55;
   --color-navy-800: #173a72;
   --color-royal-600: #2563eb;
   --color-royal-700: #1d4ed8;
-  --color-violet-600: #7c3aed;
+  --color-gold-500: #d99b16;
+  --color-gold-600: #b8810e;
   --color-cyan-500: #06b6d4;
-  --color-canvas: #f4f7fb;
-  --color-ink: #172033;
-  --color-muted: #64748b;
+  --color-canvas: #f5f7fa;
+  --color-ink: #142136;
+  --color-muted: #52627a;
 }
 
 @layer base {
@@ -30,7 +32,7 @@
 
   @media (min-width: 1440px) {
     html {
-      font-size: 17.5px;
+      font-size: 17px;
     }
   }
 
@@ -73,6 +75,10 @@
     font-family: var(--font-display);
   }
 
+  .font-serif-accent {
+    font-family: var(--font-serif);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-royal-600);
     outline-offset: 2px;
@@ -92,58 +98,4 @@
   display: none;
   width: 0;
   height: 0;
-}
-
-@keyframes hero-ken-burns-a {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1.02);
-  }
-  100% {
-    transform: translate3d(-1.8%, -1.2%, 0) scale(1.1);
-  }
-}
-
-@keyframes hero-ken-burns-b {
-  0% {
-    transform: translate3d(-1.4%, 0.8%, 0) scale(1.09);
-  }
-  100% {
-    transform: translate3d(1.2%, -0.8%, 0) scale(1.02);
-  }
-}
-
-@keyframes hero-progress-fill {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-.hero-kb-a {
-  animation: hero-ken-burns-a 7.5s linear infinite alternate;
-  will-change: transform;
-}
-
-.hero-kb-b {
-  animation: hero-ken-burns-b 7.5s linear infinite alternate;
-  will-change: transform;
-}
-
-.hero-progress-bar {
-  transform-origin: 0% 50%;
-  animation: hero-progress-fill 6s linear forwards;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-kb-a,
-  .hero-kb-b,
-  .hero-progress-bar {
-    animation: none;
-  }
-  .hero-progress-bar {
-    transform: scaleX(1);
-  }
 }

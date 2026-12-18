@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext.tsx';
 import { isAdminRole } from '../../lib/supabase/auth.ts';
 import { useLanguage } from '../../i18n/LanguageContext.tsx';
 import { GENERATED_MEDIA } from '../../data/previewContent.ts';
+import { trackEvent } from '../../lib/analytics.ts';
 import { SafeImage } from '../SafeImage.tsx';
 import type { SiteSettingsPublic } from '../../types/database.ts';
 
@@ -70,6 +71,7 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
                   href={externalUrl}
                   target={openNewTab ? '_blank' : '_self'}
                   rel={openNewTab ? 'noopener noreferrer' : undefined}
+                  onClick={() => trackEvent('mwalimu_hub_platform_click', { source: 'platform_showcase' })}
                   className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-lg transition-all hover:-translate-y-0.5 min-h-[46px] ${
                     isNavy
                       ? 'bg-[#06B6D4] text-[#0A1B36] hover:bg-cyan-300'

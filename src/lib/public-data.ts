@@ -15,6 +15,7 @@ import { getMwalimuHubToolUrl } from './supabase/config.ts';
 import {
   DEFAULT_SITE_SETTINGS,
   PREVIEW_ARTICLES,
+  PREVIEW_COURSES,
   PREVIEW_EVENTS,
   PREVIEW_OPPORTUNITIES,
   PREVIEW_PARTNERS,
@@ -26,6 +27,7 @@ import {
 import {
   BLUEPRINT_LIMITS,
   type ArticleRecord,
+  type CourseRecord,
   type EventRecord,
   type Locale,
   type OpportunityRecord,
@@ -222,6 +224,15 @@ export function fetchPublishedResources(options?: { includeDrafts?: boolean }) {
   }
   return cachedFetch('collection:resources', () =>
     fetchCollectionWithFallback<ResourceRecord>('resources', PREVIEW_RESOURCES),
+  );
+}
+
+export function fetchPublishedCourses(options?: { includeDrafts?: boolean }) {
+  if (options?.includeDrafts) {
+    return fetchCollectionWithFallback<CourseRecord>('courses', PREVIEW_COURSES, options);
+  }
+  return cachedFetch('collection:courses', () =>
+    fetchCollectionWithFallback<CourseRecord>('courses', PREVIEW_COURSES),
   );
 }
 

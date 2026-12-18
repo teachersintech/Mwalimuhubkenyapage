@@ -35,6 +35,7 @@ export interface SiteSettingsPublic {
   externalPlatformUrl?: string;
   externalPlatformOpenNewTab?: boolean;
   contactEmail?: string;
+  supportEmail?: string;
   contactPhone?: string;
   locationEn?: string;
   locationSw?: string;
@@ -104,9 +105,46 @@ export interface ArticleRecord {
   excerptSw: string;
   bodyEn: string;
   bodySw: string;
+  authorName?: string;
   imageUrl?: string;
   publishedAt?: string;
   status: PublishStatus;
+  isPlaceholder?: boolean;
+}
+
+export type CourseCategory =
+  | 'english-communication'
+  | 'academic-writing'
+  | 'digital-ai-skills'
+  | 'career-migration-english'
+  | 'other';
+
+export type CourseDeliveryMethod =
+  | 'online-live'
+  | 'online-self-paced'
+  | 'blended'
+  | 'in-person';
+
+export type CourseAvailability = 'enquire' | 'coming-soon' | 'open' | 'closed';
+
+export interface CourseRecord {
+  id: string;
+  slug: string;
+  category: CourseCategory;
+  titleEn: string;
+  titleSw: string;
+  summaryEn: string;
+  summarySw: string;
+  descriptionEn?: string;
+  descriptionSw?: string;
+  instructorName?: string;
+  deliveryMethod: CourseDeliveryMethod;
+  availability: CourseAvailability;
+  durationLabel?: string;
+  imageUrl?: string;
+  enquiryUrl?: string;
+  status: PublishStatus;
+  scheduledPublishAt?: string;
   isPlaceholder?: boolean;
 }
 

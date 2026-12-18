@@ -18,6 +18,7 @@ import {
 import { useAuth } from '../context/AuthContext.tsx';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
+import { trackEvent } from '../lib/analytics.ts';
 import { fetchPublishedEvents } from '../lib/public-data.ts';
 import { isAdminRole, isValidKenyanOrIntlPhone } from '../lib/supabase/auth.ts';
 import {
@@ -193,7 +194,9 @@ export function EventDetailPage() {
     };
   }, [event, locale]);
 
-  usePageSeo(`${title} – ${t.brandName}`, description, eventJsonLd);
+  usePageSeo(`${title} – ${t.brandName}`, description, eventJsonLd, {
+    ogImage: event?.imageUrl,
+  });
 
   if (loading) {
     return (
@@ -336,6 +339,11 @@ export function EventDetailPage() {
         couponCode: appliedCoupon?.valid ? appliedCoupon.code : undefined,
       });
       setRegSuccess(res);
+      trackEvent(res.totalAmountKes > 0 ? 'ticket_purchase' : 'event_registration', {
+        event_slug: event.slug,
+        amount_kes: res.totalAmountKes,
+        quantity,
+      });
 
       // Refresh capacity counts and active booking state
       void loadEventAndTicketing();

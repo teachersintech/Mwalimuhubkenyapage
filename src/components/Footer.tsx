@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import { Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
+import { OFFICIAL_EMAILS } from '../lib/ecosystem.ts';
+import { trackEvent } from '../lib/analytics.ts';
 import { NewsletterForm } from './NewsletterForm.tsx';
 import { BrandMark } from './BrandMark.tsx';
 import type { SiteSettingsPublic } from '../types/database.ts';
@@ -13,46 +16,38 @@ export function Footer({ settings }: FooterProps) {
   const { locale, t, toggleLocale, localizedPath, pickText } = useLanguage();
   const { user, isCmsOwner } = useAuth();
   const currentYear = new Date().getFullYear();
-  const toolUrl = settings.externalPlatformUrl?.trim();
-  const openToolNewTab = settings.externalPlatformOpenNewTab !== false;
+  const infoEmail = OFFICIAL_EMAILS.info;
+  const supportEmail = OFFICIAL_EMAILS.support;
+  const locationText = pickText(settings.locationEn || '', settings.locationSw || '');
 
   return (
     <footer className="bg-[#102B55] text-white border-t border-[#173A72]">
-      <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-12 lg:py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/15">
-          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+      <div className="max-w-[1620px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-12 lg:py-16">
+        {/* 5-Column Professional Footer */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-white/15">
+          {/* Column 1: Brand */}
+          <div className="sm:col-span-2 lg:col-span-3 space-y-4">
             <BrandMark logoUrl={settings.logoUrl} tone="dark" />
-            <p className="text-sm text-slate-200 leading-relaxed max-w-sm">
-              {pickText(
-                settings.supportMessageEn || t.footer.summary,
-                settings.supportMessageSw || t.footer.summary,
-              )}
+            <p className="text-sm text-slate-200 leading-relaxed max-w-xs">
+              {t.footer.summary}
             </p>
-            <div className="pt-2 space-y-1 text-xs text-slate-300 break-words">
-              <p>{pickText(settings.locationEn || '', settings.locationSw || '')}</p>
-              <p>{settings.contactEmail}</p>
-              <p className="tabular-nums">{settings.contactPhone}</p>
-            </div>
+            {locationText && <p className="text-xs text-slate-300">{locationText}</p>}
           </div>
 
+          {/* Column 2: Explore */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
               {t.footer.exploreHeading}
             </h3>
             <ul className="space-y-2 text-sm text-slate-200">
               <li>
+                <Link to={localizedPath('/')} className="hover:text-white hover:underline">
+                  {t.nav.home}
+                </Link>
+              </li>
+              <li>
                 <Link to={localizedPath('/about')} className="hover:text-white hover:underline">
-                  {t.nav.about}
-                </Link>
-              </li>
-              <li>
-                <Link to={localizedPath('/leadership')} className="hover:text-white hover:underline">
-                  {t.nav.leadership}
-                </Link>
-              </li>
-              <li>
-                <Link to={localizedPath('/our-work')} className="hover:text-white hover:underline">
-                  {t.nav.ourWork}
+                  {locale === 'sw' ? 'Kuhusu' : 'About'}
                 </Link>
               </li>
               <li>
@@ -60,31 +55,30 @@ export function Footer({ settings }: FooterProps) {
                   {t.nav.platform}
                 </Link>
               </li>
-              {toolUrl && (
-                <li>
-                  <a
-                    href={toolUrl}
-                    target={openToolNewTab ? '_blank' : '_self'}
-                    rel={openToolNewTab ? 'noopener noreferrer' : undefined}
-                    className="text-cyan-300 hover:text-white hover:underline"
-                  >
-                    {t.sections.platformCta}
-                  </a>
-                </li>
-              )}
               <li>
-                <Link to={localizedPath('/partners')} className="hover:text-white hover:underline">
-                  {t.nav.partners}
+                <Link to={localizedPath('/teachers-in-tech')} className="hover:text-white hover:underline">
+                  {t.nav.teachersInTech}
+                </Link>
+              </li>
+              <li>
+                <Link to={localizedPath('/teachers-with-ideas')} className="hover:text-white hover:underline">
+                  {t.nav.teachersWithIdeas}
                 </Link>
               </li>
             </ul>
           </div>
 
+          {/* Column 3: Learning & Resources */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
-              {t.footer.ecosystemHeading}
+              {t.footer.learningHeading}
             </h3>
             <ul className="space-y-2 text-sm text-slate-200">
+              <li>
+                <Link to={localizedPath('/learning')} className="hover:text-white hover:underline">
+                  {locale === 'sw' ? 'Kozi' : 'Courses'}
+                </Link>
+              </li>
               <li>
                 <Link to={localizedPath('/events')} className="hover:text-white hover:underline">
                   {t.nav.events}
@@ -96,32 +90,67 @@ export function Footer({ settings }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link to={localizedPath('/opportunities')} className="hover:text-white hover:underline">
-                  {t.nav.opportunities}
-                </Link>
-              </li>
-              <li>
                 <Link to={localizedPath('/resources')} className="hover:text-white hover:underline">
-                  {t.nav.resources}
-                </Link>
-              </li>
-              <li>
-                <Link to={localizedPath('/community')} className="hover:text-white hover:underline">
-                  {t.nav.community}
+                  {locale === 'sw' ? 'Rasilimali za kujifunzia' : 'Learning resources'}
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+          {/* Column 4: Contact */}
+          <div className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
-              {t.sections.newsletterHeading}
+              {t.footer.contactHeading}
             </h3>
+            <ul className="space-y-2.5 text-sm text-slate-200 break-words">
+              <li>
+                <a
+                  href={`mailto:${infoEmail}`}
+                  onClick={() => trackEvent('contact_click', { source: 'footer_info_email' })}
+                  className="inline-flex items-start gap-2 hover:text-white hover:underline text-xs sm:text-[13px]"
+                >
+                  <Mail className="w-3.5 h-3.5 text-cyan-300 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="break-all">{infoEmail}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${supportEmail}`}
+                  onClick={() => trackEvent('contact_click', { source: 'footer_support_email' })}
+                  className="inline-flex items-start gap-2 hover:text-white hover:underline text-xs sm:text-[13px]"
+                >
+                  <Mail className="w-3.5 h-3.5 text-cyan-300 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="break-all">{supportEmail}</span>
+                </a>
+              </li>
+              {settings.contactPhone && (
+                <li className="text-xs text-slate-300 tabular-nums pt-1">
+                  {settings.contactPhone}
+                </li>
+              )}
+              <li>
+                <Link
+                  to={localizedPath('/contact')}
+                  className="text-xs font-semibold text-cyan-300 hover:text-white hover:underline"
+                >
+                  {t.nav.contact}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 5: Newsletter */}
+          <div className="sm:col-span-2 lg:col-span-3 space-y-3">
+            <h3 className="font-display text-sm font-bold text-white">
+              {t.footer.newsletterHeading}
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">{t.footer.newsletterSub}</p>
             <NewsletterForm compact />
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 text-xs text-slate-300">
+        {/* Bottom Legal Bar */}
+        <div className="pt-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 text-xs text-slate-300">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>
               &copy; {currentYear} {t.footer.copyright}
@@ -149,9 +178,6 @@ export function Footer({ settings }: FooterProps) {
               className="hover:text-white hover:underline"
             >
               {user ? (locale === 'sw' ? 'Dashibodi' : 'Dashboard') : t.nav.account}
-            </Link>
-            <Link to={localizedPath('/contact')} className="hover:text-white hover:underline">
-              {t.nav.contact}
             </Link>
             {isCmsOwner && (
               <Link to="/verify-tickets" className="hover:text-white hover:underline">

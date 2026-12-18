@@ -1,6 +1,7 @@
 import { getMwalimuHubToolUrl } from '../lib/supabase/config.ts';
 import type {
   ArticleRecord,
+  CourseRecord,
   EventRecord,
   OpportunityRecord,
   PartnerRecord,
@@ -38,11 +39,18 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsPublic = {
     'Mfumo thabiti wa elimu nchini Kenya ambapo kila mwalimu na kiongozi wa shule anawezeshwa kuongoza ubunifu wa kisasa wa kujifunza kwa ujasiri.',
   logoUrl: '/assets/mwalimu-hub-logo-horizontal.png',
   externalPlatformUrl: getMwalimuHubToolUrl(),
-  contactEmail: 'info@mwalimuhub.or.ke',
+  contactEmail: 'info@mwalimuhubafrica.org',
+  supportEmail: 'supportcentre@mwalimuhubafrica.org',
   contactPhone: '+254 711 482 900',
   locationEn: 'Upper Hill Education Precinct, Nairobi, Kenya',
   locationSw: 'Mtaa wa Elimu wa Upper Hill, Nairobi, Kenya',
 };
+
+/**
+ * Intentionally empty so Sharp Minds Skills & Learning never advertises
+ * fabricated courses as open. Publish real verified courses in the Admin CMS.
+ */
+export const PREVIEW_COURSES: CourseRecord[] = [];
 
 export const PREVIEW_PROGRAMMES: ProgrammeRecord[] = [
   {

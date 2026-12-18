@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
 import { fetchPublishedTeam } from '../lib/public-data.ts';
@@ -20,10 +20,28 @@ function getInitials(name: string): string {
 
 export function LeadershipPage() {
   const { locale, t, pickText } = useLanguage();
-  usePageSeo(t.meta.leadershipTitle, t.meta.aboutDesc);
-
   const [members, setMembers] = useState<TeamMemberRecord[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const personJsonLd = useMemo(
+    () =>
+      members.length > 0
+        ? members.map((member) => ({
+            '@type': 'Person',
+            name: member.name,
+            jobTitle: member.roleEn,
+            description: member.bioEn || undefined,
+            image: member.photoUrl || undefined,
+            worksFor: {
+              '@type': 'Organization',
+              name: 'Hart Technologies',
+            },
+          }))
+        : undefined,
+    [members],
+  );
+
+  usePageSeo(t.meta.leadershipTitle, t.meta.aboutDesc, personJsonLd);
 
   useEffect(() => {
     let active = true;

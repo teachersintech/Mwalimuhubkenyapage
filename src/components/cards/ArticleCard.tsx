@@ -24,6 +24,12 @@ export function ArticleCard({ article }: { article: ArticleRecord }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
             <span className="capitalize">{article.category}</span>
+            {article.authorName && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{article.authorName}</span>
+              </>
+            )}
             {article.publishedAt && (
               <>
                 <span aria-hidden="true">·</span>

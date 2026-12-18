@@ -261,7 +261,7 @@ service cloud.firestore {
 
     function isValidArticle(data) {
       return data.keys().hasAll(['slug', 'category', 'titleEn', 'titleSw', 'excerptEn', 'excerptSw', 'bodyEn', 'bodySw', 'status', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['slug', 'category', 'titleEn', 'titleSw', 'excerptEn', 'excerptSw', 'bodyEn', 'bodySw', 'imageUrl', 'publishedAt', 'status', 'isPlaceholder', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['slug', 'category', 'titleEn', 'titleSw', 'excerptEn', 'excerptSw', 'bodyEn', 'bodySw', 'authorName', 'imageUrl', 'publishedAt', 'status', 'isPlaceholder', 'createdAt', 'updatedAt'])
         && isValidSlug(data.slug)
         && data.category in ['news', 'notice', 'insight', 'announcement']
         && data.titleEn is string && data.titleEn.size() >= 2 && data.titleEn.size() <= 220
@@ -270,9 +270,39 @@ service cloud.firestore {
         && data.excerptSw is string && data.excerptSw.size() >= 2 && data.excerptSw.size() <= 600
         && data.bodyEn is string && data.bodyEn.size() >= 2 && data.bodyEn.size() <= 20000
         && data.bodySw is string && data.bodySw.size() >= 2 && data.bodySw.size() <= 20000
+        && (!('authorName' in data) || (data.authorName is string && data.authorName.size() <= 160))
         && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 500))
         && (!('publishedAt' in data) || (data.publishedAt is string && data.publishedAt.size() <= 64))
         && data.status in ['draft', 'scheduled', 'published', 'archived']
+        && (!('isPlaceholder' in data) || data.isPlaceholder is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCourse(data) {
+      return data.keys().hasAll(['slug', 'category', 'titleEn', 'titleSw', 'summaryEn', 'summarySw', 'deliveryMethod', 'availability', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'slug', 'category', 'titleEn', 'titleSw', 'summaryEn', 'summarySw',
+          'descriptionEn', 'descriptionSw', 'instructorName', 'deliveryMethod',
+          'availability', 'durationLabel', 'imageUrl', 'enquiryUrl',
+          'status', 'scheduledPublishAt', 'isPlaceholder', 'createdAt', 'updatedAt'
+        ])
+        && isValidSlug(data.slug)
+        && data.category in ['english-communication', 'academic-writing', 'digital-ai-skills', 'career-migration-english', 'other']
+        && data.titleEn is string && data.titleEn.size() >= 2 && data.titleEn.size() <= 220
+        && data.titleSw is string && data.titleSw.size() >= 2 && data.titleSw.size() <= 220
+        && data.summaryEn is string && data.summaryEn.size() >= 2 && data.summaryEn.size() <= 600
+        && data.summarySw is string && data.summarySw.size() >= 2 && data.summarySw.size() <= 600
+        && (!('descriptionEn' in data) || (data.descriptionEn is string && data.descriptionEn.size() <= 10000))
+        && (!('descriptionSw' in data) || (data.descriptionSw is string && data.descriptionSw.size() <= 10000))
+        && (!('instructorName' in data) || (data.instructorName is string && data.instructorName.size() <= 160))
+        && data.deliveryMethod in ['online-live', 'online-self-paced', 'blended', 'in-person']
+        && data.availability in ['enquire', 'coming-soon', 'open', 'closed']
+        && (!('durationLabel' in data) || (data.durationLabel is string && data.durationLabel.size() <= 120))
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 500))
+        && (!('enquiryUrl' in data) || (data.enquiryUrl is string && data.enquiryUrl.size() <= 500))
+        && data.status in ['draft', 'scheduled', 'published', 'archived']
+        && (!('scheduledPublishAt' in data) || (data.scheduledPublishAt is string && data.scheduledPublishAt.size() <= 64))
         && (!('isPlaceholder' in data) || data.isPlaceholder is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -660,6 +690,14 @@ service cloud.firestore {
       allow create: if isAdmin() && isValidId(articleId) && isValidArticle(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
       allow update: if isAdmin() && isValidId(articleId) && isValidArticle(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
       allow delete: if isAdmin() && isValidId(articleId);
+    }
+
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId) && (resource.data.status == 'published' || isAdmin());
+      allow list: if resource.data.status == 'published' || isAdmin();
+      allow create: if isAdmin() && isValidId(courseId) && isValidCourse(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(courseId) && isValidCourse(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(courseId);
     }
 
     match /opportunities/{opportunityId} {

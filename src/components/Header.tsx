@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  BookOpen,
   Calendar,
   ChevronDown,
   CreditCard,
@@ -19,6 +20,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { isCmsOwnerEmail } from '../lib/supabase/auth.ts';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
+import { trackEvent } from '../lib/analytics.ts';
 import { BrandMark } from './BrandMark.tsx';
 import type { SiteSettingsPublic } from '../types/database.ts';
 
@@ -33,7 +35,7 @@ export function Header({ settings }: HeaderProps) {
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<'about' | 'explore' | 'account' | null>(null);
+  const [openMenu, setOpenMenu] = useState<'about' | 'teachers' | 'news' | 'account' | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
   const isOwnerUser = Boolean(user && (isCmsOwner || isCmsOwnerEmail(user.email)));
@@ -41,10 +43,10 @@ export function Header({ settings }: HeaderProps) {
   const subPath = location.pathname.replace(/^\/(en|sw)(?=\/|$)/, '') || '/';
   const isRouteActive = (target: string) =>
     subPath === target || (target !== '/' && subPath.startsWith(`${target}/`));
-  const isAboutActive = ['/about', '/leadership', '/partners', '/contact'].some(isRouteActive);
-  const isExploreActive = ['/news', '/opportunities', '/resources', '/community'].some(
-    isRouteActive,
-  );
+
+  const isAboutActive = ['/about', '/leadership', '/partners', '/our-work'].some(isRouteActive);
+  const isTeachersActive = ['/teachers-in-tech', '/teachers-with-ideas'].some(isRouteActive);
+  const isNewsActive = ['/news', '/opportunities', '/resources', '/community'].some(isRouteActive);
 
   const accountHref = localizedPath(
     user ? (isOwnerUser ? '/admin' : '/dashboard') : '/account',
@@ -95,11 +97,18 @@ export function Header({ settings }: HeaderProps) {
     navigate(localizedPath('/'), { replace: true });
   };
 
+  const navLinkClass = (active: boolean) =>
+    `py-2 transition-colors whitespace-nowrap shrink-0 ${
+      active
+        ? 'text-[#2563EB] font-semibold underline underline-offset-4'
+        : 'text-[#172033] hover:text-[#2563EB] hover:underline underline-offset-4'
+    }`;
+
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200 transition-colors">
       <div
         ref={navRef}
-        className="max-w-[1620px] w-full mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6"
+        className="max-w-[1620px] w-full mx-auto px-3 sm:px-6 lg:px-6 xl:px-10 h-16 flex items-center justify-between gap-2 lg:gap-4"
       >
         {/* Zone 1: Brand Wordmark */}
         <Link
@@ -111,17 +120,26 @@ export function Header({ settings }: HeaderProps) {
           <BrandMark logoUrl={settings.logoUrl} compact />
         </Link>
 
-        {/* Zone 2: Unified Primary Navigation (Same public website for everyone, plus Admin quick links when signed in as Admin) */}
+        {/* Zone 2: Primary Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-5 text-sm font-medium text-[#172033]"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#172033]"
         >
+          <Link
+            to={localizedPath('/')}
+            aria-current={subPath === '/' ? 'page' : undefined}
+            className={navLinkClass(subPath === '/')}
+          >
+            {t.nav.home}
+          </Link>
+
+          {/* About Us dropdown */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'about' ? null : 'about')}
               aria-expanded={openMenu === 'about'}
-              className={`inline-flex items-center gap-1 py-2 transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1 py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isAboutActive
                   ? 'text-[#2563EB] font-semibold'
                   : 'text-[#172033] hover:text-[#2563EB]'
@@ -129,7 +147,7 @@ export function Header({ settings }: HeaderProps) {
             >
               <span>{t.nav.about}</span>
               <ChevronDown
-                className={`w-4 h-4 transition-transform duration-150 ${openMenu === 'about' ? 'rotate-180' : ''}`}
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${openMenu === 'about' ? 'rotate-180' : ''}`}
                 aria-hidden="true"
               />
             </button>
@@ -146,7 +164,7 @@ export function Header({ settings }: HeaderProps) {
                     { to: '/about', label: t.nav.about },
                     { to: '/leadership', label: t.nav.leadership },
                     { to: '/partners', label: t.nav.partners },
-                    { to: '/contact', label: t.nav.contact },
+                    { to: '/our-work', label: t.nav.ourWork },
                   ].map((item) => {
                     const active = isRouteActive(item.to);
                     return (
@@ -170,60 +188,101 @@ export function Header({ settings }: HeaderProps) {
           </div>
 
           <Link
-            to={localizedPath('/our-work')}
-            aria-current={isRouteActive('/our-work') ? 'page' : undefined}
-            className={`py-2 transition-colors whitespace-nowrap shrink-0 ${
-              isRouteActive('/our-work')
-                ? 'text-[#2563EB] font-semibold underline underline-offset-4'
-                : 'hover:text-[#2563EB] hover:underline underline-offset-4'
-            }`}
-          >
-            {t.nav.ourWork}
-          </Link>
-
-          <Link
             to={localizedPath('/platform')}
             aria-current={isRouteActive('/platform') ? 'page' : undefined}
-            className={`py-2 transition-colors whitespace-nowrap shrink-0 ${
-              isRouteActive('/platform')
-                ? 'text-[#2563EB] font-semibold underline underline-offset-4'
-                : 'hover:text-[#2563EB] hover:underline underline-offset-4'
-            }`}
+            className={navLinkClass(isRouteActive('/platform'))}
           >
-            {t.nav.platform}
+            {t.nav.products}
+          </Link>
+
+          {/* Teachers in Tech dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setOpenMenu(openMenu === 'teachers' ? null : 'teachers')}
+              aria-expanded={openMenu === 'teachers'}
+              className={`inline-flex items-center gap-1 py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                isTeachersActive
+                  ? 'text-[#2563EB] font-semibold'
+                  : 'text-[#172033] hover:text-[#2563EB]'
+              }`}
+            >
+              <span>{t.nav.teachersInTech}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${openMenu === 'teachers' ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+            <AnimatePresence>
+              {openMenu === 'teachers' && (
+                <motion.div
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute left-0 top-full mt-2 w-60 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50"
+                >
+                  {[
+                    { to: '/teachers-in-tech', label: t.nav.teachersInTech },
+                    { to: '/teachers-with-ideas', label: t.nav.teachersWithIdeas },
+                  ].map((item) => {
+                    const active = isRouteActive(item.to);
+                    return (
+                      <Link
+                        key={item.to}
+                        to={localizedPath(item.to)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`block px-4 py-2.5 text-sm transition-colors ${
+                          active
+                            ? 'bg-[#F4F7FB] text-[#2563EB] font-semibold'
+                            : 'text-[#172033] hover:bg-[#F4F7FB] hover:text-[#2563EB]'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <Link
+            to={localizedPath('/learning')}
+            aria-current={isRouteActive('/learning') ? 'page' : undefined}
+            className={navLinkClass(isRouteActive('/learning'))}
+          >
+            {t.nav.learning}
           </Link>
 
           <Link
             to={localizedPath('/events')}
             aria-current={isRouteActive('/events') ? 'page' : undefined}
-            className={`py-2 transition-colors whitespace-nowrap shrink-0 ${
-              isRouteActive('/events')
-                ? 'text-[#2563EB] font-semibold underline underline-offset-4'
-                : 'hover:text-[#2563EB] hover:underline underline-offset-4'
-            }`}
+            className={navLinkClass(isRouteActive('/events'))}
           >
             {t.nav.events}
           </Link>
 
+          {/* News & Insights dropdown */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => setOpenMenu(openMenu === 'explore' ? null : 'explore')}
-              aria-expanded={openMenu === 'explore'}
-              className={`inline-flex items-center gap-1 py-2 transition-colors whitespace-nowrap shrink-0 ${
-                isExploreActive
+              onClick={() => setOpenMenu(openMenu === 'news' ? null : 'news')}
+              aria-expanded={openMenu === 'news'}
+              className={`inline-flex items-center gap-1 py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                isNewsActive
                   ? 'text-[#2563EB] font-semibold'
                   : 'text-[#172033] hover:text-[#2563EB]'
               }`}
             >
               <span>{t.nav.news}</span>
               <ChevronDown
-                className={`w-4 h-4 transition-transform duration-150 ${openMenu === 'explore' ? 'rotate-180' : ''}`}
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${openMenu === 'news' ? 'rotate-180' : ''}`}
                 aria-hidden="true"
               />
             </button>
             <AnimatePresence>
-              {openMenu === 'explore' && (
+              {openMenu === 'news' && (
                 <motion.div
                   initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -258,38 +317,17 @@ export function Header({ settings }: HeaderProps) {
             </AnimatePresence>
           </div>
 
-          {isOwnerUser && (
-            <div className="flex items-center gap-1.5 pl-3 border-l border-slate-200">
-              <Link
-                to="/admin?section=pages"
-                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#102B55] hover:bg-[#F4F7FB] hover:text-[#2563EB] whitespace-nowrap"
-              >
-                CMS
-              </Link>
-              <Link
-                to="/admin?section=coupons"
-                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#102B55] hover:bg-[#F4F7FB] hover:text-[#2563EB] whitespace-nowrap"
-              >
-                Coupons
-              </Link>
-              <Link
-                to="/admin?section=events"
-                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#102B55] hover:bg-[#F4F7FB] hover:text-[#2563EB] whitespace-nowrap"
-              >
-                Events Admin
-              </Link>
-              <Link
-                to="/admin?section=payments"
-                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#102B55] hover:bg-[#F4F7FB] hover:text-[#2563EB] whitespace-nowrap"
-              >
-                Payments
-              </Link>
-            </div>
-          )}
+          <Link
+            to={localizedPath('/contact')}
+            aria-current={isRouteActive('/contact') ? 'page' : undefined}
+            className={navLinkClass(isRouteActive('/contact'))}
+          >
+            {t.nav.contact}
+          </Link>
         </nav>
 
-        {/* Zone 3: Language Toggle + Single Auth Entry / Account Menu + Mobile Menu */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {/* Zone 3: Language Toggle + Auth Entry / Account Menu + Mobile Menu */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleLocale}
@@ -304,7 +342,7 @@ export function Header({ settings }: HeaderProps) {
             <Link
               to={accountHref}
               aria-current={accountActive ? 'page' : undefined}
-              className="inline-flex items-center justify-center px-3 sm:px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] rounded-lg hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+              className="inline-flex items-center justify-center px-3 sm:px-3.5 py-2 text-xs font-semibold text-white bg-[#2563EB] rounded-lg hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 min-h-[38px]"
             >
               {t.nav.account}
             </Link>
@@ -315,12 +353,12 @@ export function Header({ settings }: HeaderProps) {
                 onClick={() => setOpenMenu(openMenu === 'account' ? null : 'account')}
                 aria-expanded={openMenu === 'account'}
                 aria-label={isSw ? 'Menyu ya akaunti' : 'Account workspace menu'}
-                className="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1.5 bg-white border border-[#2563EB]/30 rounded-lg hover:border-[#2563EB] transition-colors min-h-[40px] shrink-0"
+                className="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1.5 bg-white border border-[#2563EB]/30 rounded-lg hover:border-[#2563EB] transition-colors min-h-[38px] shrink-0 cursor-pointer"
               >
                 <span className="w-6 h-6 rounded-md bg-[#102B55] text-white font-display text-[11px] font-bold flex items-center justify-center shrink-0">
                   {userInitials || 'MH'}
                 </span>
-                <span className="hidden sm:inline text-xs font-semibold text-[#102B55] max-w-[110px] truncate">
+                <span className="hidden 2xl:inline text-xs font-semibold text-[#102B55] max-w-[110px] truncate">
                   {displayName}
                 </span>
                 <ChevronDown
@@ -369,6 +407,13 @@ export function Header({ settings }: HeaderProps) {
                         >
                           <FileText className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
                           <span>CMS Content</span>
+                        </Link>
+                        <Link
+                          to="/admin?section=courses"
+                          className="flex items-center gap-2 w-full px-2.5 py-2 rounded-lg font-medium text-[#172033] hover:bg-[#F4F7FB]"
+                        >
+                          <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
+                          <span>Sharp Minds Courses</span>
                         </Link>
                         <Link
                           to="/admin?section=events"
@@ -430,6 +475,7 @@ export function Header({ settings }: HeaderProps) {
                         href={toolUrl}
                         target={openToolInNewTab ? '_blank' : undefined}
                         rel={openToolInNewTab ? 'noopener noreferrer' : undefined}
+                        onClick={() => trackEvent('mwalimu_hub_platform_click', { source: 'header_menu' })}
                         className="flex items-center justify-between gap-2 w-full px-2.5 py-2 rounded-lg font-medium text-[#102B55] bg-[#F4F7FB] hover:bg-blue-50"
                       >
                         <span>{t.nav.platform}</span>
@@ -448,7 +494,7 @@ export function Header({ settings }: HeaderProps) {
                       <button
                         type="button"
                         onClick={() => void handleSignOut()}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg font-semibold text-rose-700 hover:bg-rose-50"
+                        className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg font-semibold text-rose-700 hover:bg-rose-50 cursor-pointer"
                       >
                         <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{isSw ? 'Toka' : 'Sign Out'}</span>
@@ -481,7 +527,7 @@ export function Header({ settings }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto"
+            className="lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-4 max-h-[82vh] overflow-y-auto"
           >
             {user && (
               <div className="bg-[#F4F7FB] border border-slate-200 rounded-xl p-3 space-y-1.5">
@@ -505,10 +551,10 @@ export function Header({ settings }: HeaderProps) {
                         CMS Content
                       </Link>
                       <Link
-                        to="/admin?section=coupons"
+                        to="/admin?section=courses"
                         className="px-3 py-2 text-xs font-semibold text-[#102B55] bg-white rounded-lg"
                       >
-                        Coupons
+                        Courses
                       </Link>
                       <Link
                         to="/admin?section=events"
@@ -547,15 +593,18 @@ export function Header({ settings }: HeaderProps) {
 
             <div className="space-y-1">
               {[
+                { label: t.nav.home, to: '/' },
                 { label: t.nav.about, to: '/about' },
                 { label: t.nav.leadership, to: '/leadership' },
-                { label: t.nav.ourWork, to: '/our-work' },
-                { label: t.nav.platform, to: '/platform' },
+                { label: t.nav.partners, to: '/partners' },
+                { label: `${t.nav.products} (${t.nav.platform})`, to: '/platform' },
+                { label: t.nav.teachersInTech, to: '/teachers-in-tech' },
+                { label: t.nav.teachersWithIdeas, to: '/teachers-with-ideas' },
+                { label: t.nav.learning, to: '/learning' },
                 { label: t.nav.events, to: '/events' },
                 { label: t.nav.news, to: '/news' },
                 { label: t.nav.opportunities, to: '/opportunities' },
                 { label: t.nav.resources, to: '/resources' },
-                { label: t.nav.partners, to: '/partners' },
                 { label: t.nav.community, to: '/community' },
                 { label: t.nav.contact, to: '/contact' },
               ].map((item) => {

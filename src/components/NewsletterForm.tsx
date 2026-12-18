@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { subscribeNewsletter } from '../lib/public-data.ts';
+import { trackEvent } from '../lib/analytics.ts';
 import { BLUEPRINT_LIMITS } from '../types/database.ts';
 
 interface NewsletterFormProps {
@@ -38,6 +39,7 @@ export function NewsletterForm({ compact = false }: NewsletterFormProps) {
         compact ? 'footer-form' : 'website-form',
       );
       setStatus('success');
+      trackEvent('newsletter_subscribe', { source: compact ? 'footer' : 'page' });
       if (result.emailDelivered) {
         setSuccessMsg(
           isSw
@@ -57,8 +59,8 @@ export function NewsletterForm({ compact = false }: NewsletterFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3" noValidate>
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="flex-1">
+      <div className={compact ? 'flex flex-col gap-2.5' : 'flex flex-col sm:flex-row gap-3'}>
+        <div className="flex-1 min-w-0">
           <label
             htmlFor={compact ? 'newsletter-email-footer' : 'newsletter-email-main'}
             className="sr-only"
@@ -73,15 +75,21 @@ export function NewsletterForm({ compact = false }: NewsletterFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t.forms.newsletterEmailPlaceholder}
-            className="w-full min-h-[44px] px-4 py-2.5 text-sm bg-white text-[#172033] border border-slate-300 rounded-lg focus:outline-none focus:border-[#2563EB]"
+            className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-white text-[#172033] border border-slate-300 rounded-lg focus:outline-none focus:border-[#2563EB]"
           />
         </div>
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="min-h-[44px] px-5 py-2.5 bg-[#2563EB] text-white text-sm font-semibold rounded-lg hover:bg-[#1D4ED8] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+          className={`${compact ? 'w-full' : ''} min-h-[42px] px-5 py-2 bg-[#06B6D4] text-[#0A1B36] text-sm font-bold rounded-lg hover:bg-cyan-300 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer`}
         >
-          {status === 'submitting' ? t.forms.newsletterSubmitting : t.forms.newsletterSubmit}
+          {status === 'submitting'
+            ? t.forms.newsletterSubmitting
+            : compact
+              ? isSw
+                ? 'Jiandikishe'
+                : 'Subscribe'
+              : t.forms.newsletterSubmit}
         </button>
       </div>
 
