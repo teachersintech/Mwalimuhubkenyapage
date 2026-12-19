@@ -83,6 +83,21 @@ export function EventsPage() {
     <PageContainer maxWidth="7xl" className="space-y-8">
       <PageHeader title={t.nav.events} description={t.sections.eventsSub} />
 
+      <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
+          {locale === 'sw'
+            ? 'Kila tukio linaeleza wazi ikiwa ni la ana kwa ana, mtandaoni, au mseto, pamoja na tarehe, mahali, na mwongozo wa usajili. Baada ya kuhifadhi tiketi kupitia akaunti yako, unapata uthibitisho wa kidijitali na msimbo wa QR kwa ajili ya kuingia kwa urahisi.'
+            : 'Every listing clearly shows whether a session is in-person, virtual, or hybrid, along with its schedule, venue, and registration details. When you book through your member account, your ticket is saved with a QR pass for smooth check-in on the day.'}
+        </p>
+        <Link
+          to={localizedPath('/contact')}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline whitespace-nowrap shrink-0"
+        >
+          <span>{locale === 'sw' ? 'Uliza kuhusu ushiriki wa shule' : 'Ask about school group attendance'}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </div>
+
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {(['upcoming', 'past', 'all'] as const).map((scope) => (

@@ -13,6 +13,7 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
   const { locale, t, localizedPath, pickText } = useLanguage();
   const [searchParams] = useSearchParams();
   const { roles } = useAuth();
+  const isSw = locale === 'sw';
   const allowStaffPreview = searchParams.get('preview') === 'true' && isStaffRole(roles);
   usePageSeo(t.meta.aboutTitle, t.meta.aboutDesc);
   const [aboutPage, setAboutPage] = useState<PageRecord | null>(null);
@@ -27,35 +28,57 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
     };
   }, [allowStaffPreview]);
 
-  const values =
-    locale === 'sw'
-      ? [
-          { title: 'Ubunifu wa Vitendo', desc: 'Teknolojia inayotatua changamoto halisi za ufundishaji na usimamizi wa shule.' },
-          { title: 'Uadilifu wa Kitaasisi', desc: 'Uwazi, ulinzi wa data za wanachama, na ushirikiano uliothibitishwa.' },
-          { title: 'Ushirikishwaji wa Jamii', desc: 'Kujenga mtandao unaowakutanisha walimu wa kaunti zote za Kenya.' },
-          { title: 'Ubora Endelevu', desc: 'Mafunzo ya kitaaluma yanayokua pamoja na mabadiliko ya mitaala.' },
-        ]
-      : [
-          { title: 'Practical Innovation', desc: 'Technology choices grounded in everyday classroom and institutional workflows.' },
-          { title: 'Institutional Trust', desc: 'Transparent governance, member data protection, and verified collaborations.' },
-          { title: 'Collaborative Reach', desc: 'Connecting educators and schools across Kenyan regions and learning tiers.' },
-          { title: 'Continuous Growth', desc: 'Sustained professional development aligned with evolving curriculum priorities.' },
-        ];
+  const values = isSw
+    ? [
+        {
+          title: 'Ubunifu wa Vitendo',
+          desc: 'Tunabuni teknolojia inayotatua changamoto halisi za darasani na usimamizi wa shule—sio mitindo ya muda mfupi.',
+        },
+        {
+          title: 'Uadilifu na Uwazi',
+          desc: 'Tunaweka wazi majukumu ya kila shirika, ulinzi wa data za wanachama, na taarifa zetu za programu na kozi.',
+        },
+        {
+          title: 'Ushirikishwaji wa Jamii',
+          desc: 'Tunawaunganisha walimu, shule, wanafunzi na washirika kutoka mazingira tofauti nchini Kenya na kwingineko.',
+        },
+        {
+          title: 'Ubora Endelevu',
+          desc: 'Tunaamini mafunzo ya walimu na mageuzi ya elimu ni safari ya kudumu inayokua pamoja na mahitaji ya mtaala.',
+        },
+      ]
+    : [
+        {
+          title: 'Practical Innovation',
+          desc: 'Every product and programme is grounded in real classroom workflows and everyday school realities rather than passing trends.',
+        },
+        {
+          title: 'Institutional Trust & Clarity',
+          desc: 'We communicate transparently about organisational ownership, data protection, course availability, and verified collaborations.',
+        },
+        {
+          title: 'Collaborative Reach',
+          desc: 'Stronger education happens when teachers, school leaders, learners, and strategic partners work together across regions.',
+        },
+        {
+          title: 'Continuous Growth',
+          desc: 'Sustained educator development and evolving curriculum support create far deeper impact than one-off workshops.',
+        },
+      ];
 
-  const objectives =
-    locale === 'sw'
-      ? [
-          'Kupanua upatikanaji wa mafunzo ya kitaaluma kwa waelimishaji kote Kenya.',
-          'Kuunganisha taasisi na mifumo ya kidijitali inayorahisisha usimamizi wa taaluma.',
-          'Kuandaa makongamano, warsha, na majukwaa ya kubadilishana maarifa.',
-          'Kujenga ushirikiano rasmi unaofungua fursa za masomo, utafiti, na miradi.',
-        ]
-      : [
-          'Expand access to structured professional development for Kenyan educators.',
-          'Support learning institutions in adopting focused digital academic management tools.',
-          'Convene physical, virtual, and hybrid symposia, workshops, and practitioner clinics.',
-          'Foster verified multi-sector partnerships that create measurable opportunities.',
-        ];
+  const objectives = isSw
+    ? [
+        'Kupanua upatikanaji wa mafunzo ya vitendo ya kidijitali na uelewa wa AI kwa waelimishaji kote Kenya.',
+        'Kusaidia shule kupitisha mifumo rahisi ya kidijitali inayorahisisha usimamizi wa taaluma na kadi za ripoti.',
+        'Kuandaa makongamano, warsha, na maonesho ya ubunifu kama Teachers with Ideas yanayowaunganisha walimu na wanafunzi.',
+        'Kujenga ushirikiano rasmi unaofungua fursa halisi za kujifunza kupitia Sharp Minds Skills & Learning na wadau waliothibitishwa.',
+      ]
+    : [
+        'Expand access to practical digital fluency and responsible AI literacy for educators across Kenya.',
+        'Help learning institutions replace fragmented manual records with focused digital academic management through Mwalimu Hub.',
+        'Convene workshops, events, and innovation exhibitions like Teachers with Ideas where mentors and learners build together.',
+        'Grow online-first learning pathways and verified partnerships that widen opportunity for educators and learners alike.',
+      ];
 
   return (
     <div className="py-12 lg:py-16">
@@ -70,79 +93,81 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
             </Link>
           </div>
         )}
-        <header className="space-y-4">
+        <header className="space-y-4 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-            {settings.organisationName}
+            Hart Technologies · Teachers in Tech · Mwalimu Hub
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#102B55] text-balance">
             {aboutPage ? pickText(aboutPage.titleEn, aboutPage.titleSw) : t.nav.about}
           </h1>
-          <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-3xl">
-            {t.sections.introBody}
+          <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+            {isSw
+              ? 'Tunawaleta pamoja watengenezaji wa teknolojia, walimu, viongozi wa shule, wanafunzi na washirika wa kimkakati ili kuboresha jinsi shule zinavyoendeshwa na jinsi watu wanavyojifunza.'
+              : 'We bring technologists, educators, school leaders, learners, and strategic partners together to strengthen how schools run, how teachers teach, and how people build lasting skills.'}
           </p>
         </header>
 
         {/* Organisational Background & Journey */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-3">
-          <h2 className="font-display text-xl font-bold text-[#102B55]">
-            {locale === 'sw' ? 'Historia na Safari Yetu' : 'Organisational Story & Background'}
+        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#102B55]">
+            {isSw ? 'Hadithi na Safari Yetu' : 'Our Story & Why This Ecosystem Exists'}
           </h2>
-          <p className="text-sm sm:text-base text-[#64748B] leading-relaxed whitespace-pre-line">
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed whitespace-pre-line">
             {aboutPage
               ? pickText(aboutPage.bodyEn, aboutPage.bodySw)
-              : locale === 'sw'
-                ? 'Mwalimu Hub Kenya ilianzishwa kuziba pengo kati ya mafunzo ya vitendo kwa walimu, mabadiliko ya mitaala ya CBC, na zana nyepesi za kidijitali kwa shule kote nchini. Kutoka vikundi vya mwanzo vya ushauri wa walimu katika kaunti hadi mikutano ya kikanda na jukwaa la usimamizi wa taaluma, tunawaunganisha waelimishaji na rasilimali, washirika, na fursa za kukua.'
-                : 'Mwalimu Hub Kenya was established to bridge practical educator professional development, competency-based curriculum delivery, and lightweight academic tooling for Kenyan schools. What began as county-level peer mentoring circles has grown into a national ecosystem connecting classroom practitioners, school principals, and educational partners through workshops, bilingual resources, and dedicated institutional software.'}
+              : isSw
+                ? 'Safari yetu ilianza na swali rahisi: kwa nini shule na walimu wengi bado wanahangaika na zana za teknolojia ambazo hazikujengwa kwa ajili ya mazingira yao halisi? Hart Technologies ilibuni Mwalimu Hub kujibu hitaji hilo la usimamizi wa shule na tathmini za CBC/CBE. Hapo hapo ikazaliwa Teachers in Tech—kwa ushirikiano na Sentima Limited—ili kuwawezesha walimu kwa ujuzi wa vitendo, pamoja na Sharp Minds Skills & Learning inayofungua fursa za kujifunza mtandaoni.'
+                : 'Our story started with a simple observation: too many schools and teachers are handed tools that were never built around their daily realities. Hart Technologies developed Mwalimu Hub to streamline everyday school administration and CBC/CBE assessments. Alongside it grew Teachers in Tech—powered in partnership with Sentima Limited—to equip educators with practical digital and AI skills, complemented by Sharp Minds Skills & Learning for online-first courses taught by verified educators.'}
           </p>
         </section>
 
         {/* Ecosystem Roles & Ownership Clarity */}
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {[
-            {
-              title: 'Hart Technologies',
-              body:
-                locale === 'sw'
-                  ? 'Kampuni mama ya teknolojia iliyo nyuma ya Mwalimu Hub na mwanzilishi wa mpango wa Teachers in Tech.'
-                  : 'The parent technology company behind Mwalimu Hub and a founding organisation of the Teachers in Tech programme.',
-            },
-            {
-              title: 'Mwalimu Hub',
-              body:
-                locale === 'sw'
+        <section className="space-y-4">
+          <h2 className="font-display text-2xl font-bold text-[#102B55]">
+            {isSw ? 'Majukumu Katika Mfumo Wetu' : 'Ecosystem Entities & Ownership Clarity'}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                title: 'Hart Technologies',
+                body: isSw
+                  ? 'Kampuni mama ya teknolojia iliyo nyuma ya Mwalimu Hub na mwanzilishi wa mpango wa Teachers in Tech. Inabuni bidhaa na suluhu za kidijitali kwa ajili ya elimu.'
+                  : 'The parent technology company behind Mwalimu Hub and a founding organisation of the Teachers in Tech programme, working at the intersection of technology, education, and practical innovation.',
+              },
+              {
+                title: 'Mwalimu Hub',
+                body: isSw
                   ? 'Bidhaa kuu ya Hart Technologies: mfumo wa kidijitali wa usimamizi wa shule na kujifunza unaopatikana kupitia jukwaa lake mahususi.'
-                  : 'Flagship product of Hart Technologies: a digital school management and learning platform accessed separately via its configured URL.',
-            },
-            {
-              title: 'Teachers in Tech',
-              body:
-                locale === 'sw'
-                  ? 'Mpango wa teknolojia ya elimu na maendeleo ya walimu unaoendeshwa na Hart Technologies na Sentima Limited.'
-                  : 'A major education technology and teacher professional development programme powered by Hart Technologies and Sentima Limited.',
-            },
-            {
-              title: 'Sentima Limited',
-              body:
-                locale === 'sw'
-                  ? 'Mshirika katika mpango wa Teachers in Tech. Sentima Limited inashirikiana katika programu hii na haimiliki Mwalimu Hub.'
-                  : 'Partner in the Teachers in Tech programme. Sentima Limited collaborates on the programme and does not own Mwalimu Hub.',
-            },
-            {
-              title: 'Sharp Minds Skills & Learning',
-              body:
-                locale === 'sw'
+                  : 'The flagship product of Hart Technologies: a digital school management and learning platform designed for Kenyan schools, accessed separately via its configured URL.',
+              },
+              {
+                title: 'Teachers in Tech',
+                body: isSw
+                  ? 'Mpango wa teknolojia ya elimu na maendeleo ya walimu unaoendeshwa na Hart Technologies na Sentima Limited, ukilenga ujuzi wa kidijitali, uelewa wa AI na ubunifu darasani.'
+                  : 'A major education technology and teacher professional development programme powered by Hart Technologies and Sentima Limited, advancing digital skills, AI literacy, and classroom innovation.',
+              },
+              {
+                title: 'Sentima Limited',
+                body: isSw
+                  ? 'Mshirika katika mpango wa Teachers in Tech. Ili kudumisha uwazi, Sentima Limited inashirikiana katika programu hii na haimiliki Mwalimu Hub.'
+                  : 'A strategic partner in the Teachers in Tech programme. For clarity, Sentima Limited collaborates on the programme and does not own Mwalimu Hub.',
+              },
+              {
+                title: 'Sharp Minds Skills & Learning',
+                body: isSw
                   ? 'Huduma ya kujifunza mtandaoni inayotoa kozi na fursa kutoka kwa waelimishaji waliothibitishwa zinazosasishwa kupitia CMS.'
-                  : 'An online-first learning service offering courses delivered by verified educators, published only when confirmed in the CMS.',
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="bg-white border border-slate-200 rounded-xl p-6 space-y-2"
-            >
-              <h3 className="font-display text-lg font-bold text-[#102B55]">{item.title}</h3>
-              <p className="text-sm text-[#64748B] leading-relaxed">{item.body}</p>
-            </div>
-          ))}
+                  : 'An online-first learning service offering courses in English, writing, digital skills, AI literacy, and career communication—published only when confirmed in the CMS.',
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="bg-white border border-slate-200 rounded-xl p-6 space-y-2"
+              >
+                <h3 className="font-display text-lg font-bold text-[#102B55]">{item.title}</h3>
+                <p className="text-sm text-[#475569] leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Mission & Vision */}
@@ -151,7 +176,7 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
             <h2 className="font-display text-xl font-bold text-[#102B55]">
               {t.sections.missionTitle}
             </h2>
-            <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               {pickText(
                 settings.missionEn || t.sections.missionBody,
                 settings.missionSw || t.sections.missionBody,
@@ -162,7 +187,7 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
             <h2 className="font-display text-xl font-bold text-[#102B55]">
               {t.sections.visionTitle}
             </h2>
-            <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               {pickText(
                 settings.visionEn || t.sections.visionBody,
                 settings.visionSw || t.sections.visionBody,
@@ -179,14 +204,14 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
         {/* Core Values */}
         <section className="space-y-6">
           <h2 className="font-display text-2xl font-bold text-[#102B55]">
-            {locale === 'sw' ? 'Maadili ya Msingi' : 'Core Values'}
+            {isSw ? 'Maadili ya Msingi' : 'Core Values'}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {values.map((v, idx) => (
               <div key={v.title} className="bg-white border border-slate-200 rounded-xl p-6 space-y-2">
                 <p className="text-xs font-mono text-[#2563EB] tabular-nums">0{idx + 1}</p>
                 <h3 className="font-display text-lg font-bold text-[#102B55]">{v.title}</h3>
-                <p className="text-sm text-[#64748B] leading-relaxed">{v.desc}</p>
+                <p className="text-sm text-[#475569] leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -195,7 +220,7 @@ export function AboutPage({ settings }: { settings: SiteSettingsPublic }) {
         {/* Strategic Objectives */}
         <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5">
           <h2 className="font-display text-2xl font-bold text-[#102B55]">
-            {locale === 'sw' ? 'Malengo ya Kimkakati' : 'Strategic Objectives'}
+            {isSw ? 'Malengo ya Kimkakati' : 'Strategic Objectives'}
           </h2>
           <ul className="space-y-3 divide-y divide-slate-100">
             {objectives.map((obj, idx) => (

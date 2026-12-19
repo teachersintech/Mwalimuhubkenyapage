@@ -15,7 +15,7 @@ import { usePageSeo } from '../lib/seo.ts';
 import { trackEvent } from '../lib/analytics.ts';
 import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
-import { RevealBlock } from '../components/SectionMotion.tsx';
+import { ParallaxFrame, RevealBlock } from '../components/SectionMotion.tsx';
 import { PageHeader } from '../components/sections/PageHeader.tsx';
 import { PageContainer } from '../components/ui/index.ts';
 
@@ -33,10 +33,14 @@ export function TeachersInTechPage() {
             },
             {
               q: 'Ni nani wanaweza kushiriki katika mpango huu?',
-              a: 'Walimu wa shule za msingi, sekondari na taasisi za juu, viongozi wa shule, na wakufunzi wanaotaka kujenga ujuzi wa vitendo wa kidijitali na matumizi sahihi ya teknolojia darasani.',
+              a: 'Walimu wa shule za msingi, shule za sekondari za awali na juu, vyuo, viongozi wa shule, na wakufunzi wanaotaka kujenga ujuzi wa vitendo wa kidijitali na matumizi sahihi ya teknolojia na AI darasani.',
             },
             {
-              q: 'Je, mpango huu unatoa vyeti au ithibati maalum?',
+              q: 'Je, ninahitaji kuwa mtaalamu wa kompyuta ili nijiunge?',
+              a: 'Hapana. Vipindi vimejengwa kwa lugha rahisi na mifano ya vitendo inayomsaidia mwalimu kuanzia pale alipo—kutoka misingi ya kidijitali hadi matumizi ya kisasa ya AI darasani.',
+            },
+            {
+              q: 'Je, mpango huu unatoa vyeti au ithibati rasmi?',
               a: 'Teachers in Tech inalenga mafunzo ya vitendo, ushiriki wa ubunifu, na uendelezaji wa ujuzi wa kitaaluma. Hatuweki madai ya ithibati rasmi au vyeti vinavyotambulika na mamlaka isipokuwa pale ambapo imethibitishwa wazi kwa tukio maalum.',
             },
             {
@@ -51,7 +55,11 @@ export function TeachersInTechPage() {
             },
             {
               q: 'Who is the programme designed for?',
-              a: 'Primary, junior school, secondary, and tertiary educators, school leaders, and education teams seeking practical digital skills, responsible AI literacy, and modern classroom teaching approaches.',
+              a: 'Primary, junior school, secondary, and tertiary educators, school leaders, and academic teams seeking practical digital skills, responsible AI literacy, and modern classroom teaching approaches.',
+            },
+            {
+              q: 'Do I need a technical background to participate?',
+              a: 'Not at all. Sessions meet educators where they are—using clear, jargon-free examples focused on real classroom workflows rather than abstract computer science.',
             },
             {
               q: 'Does Teachers in Tech promise formal accreditation?',
@@ -93,64 +101,64 @@ export function TeachersInTechPage() {
         {
           icon: Compass,
           title: 'Kwa Nini Walimu Wanahitaji Ujuzi wa Teknolojia',
-          body: 'Kuwezesha waelimishaji kuandaa masomo yenye mvuto, kupunguza kazi za kiutawala, na kuwaongoza wanafunzi katika ulimwengu wa kidijitali kwa ujasiri.',
+          body: 'Wanafunzi wa leo wanakua katika ulimwengu wa kidijitali. Walimu wenye ujuzi wa vitendo wanaweza kuandaa masomo yanayovutia zaidi, kupunguza mzigo wa kazi za kurudia, na kuwaongoza wanafunzi kutumia teknolojia kwa busara.',
         },
         {
           icon: Sparkles,
           title: 'Jinsi AI Inavyoweza Kusaidia Ufundishaji',
-          body: 'Mbinu za vitendo na za uwajibikaji za kutumia akili bandia kupanga masomo, kutengeneza mazoezi tofauti, na kuimarisha tathmini bila kuchukua nafasi ya mwalimu.',
+          body: 'Akili bandia haipo kuchukua nafasi ya mwalimu—ipo kama msaidizi. Tunachunguza njia za uwajibikaji za kutumia AI kupanga masomo, kutoa mazoezi tofauti kwa wanafunzi, na kuimarisha tathmini huku mwalimu akibaki mwamuzi mkuu.',
         },
         {
           icon: ShieldCheck,
           title: 'Ujuzi wa Kidijitali na Matumizi Salama',
-          body: 'Uelewa wa usalama mtandaoni, maadili ya data ya wanafunzi, na uchaguzi wa zana sahihi za darasani zinazofaa mazingira ya shule za Kenya.',
+          body: 'Kila zana ya kidijitali inapaswa kutumika kwa usalama. Tunajadili faragha ya data ya wanafunzi, uraia wa kidijitali, na jinsi ya kuchagua zana zinazoendana na mazingira halisi ya shule za Kenya.',
         },
         {
           icon: Cpu,
           title: 'Mafunzo ya Vitendo kwa Walimu',
-          body: 'Warsha na vipindi vya moja kwa moja vinavyolenga matokeo ya darasani—kuanzia maandalizi ya masomo hadi uwasilishaji wa maudhui ya kidijitali.',
+          body: 'Warsha zetu zinajikita kwenye mazoezi ya moja kwa moja unayoweza kuyatumia darasani kesho—kuanzia uandaaji wa maudhui ya kidijitali hadi ushirikishaji wa wanafunzi katika majadiliano.',
         },
         {
           icon: BookOpen,
           title: 'Rasilimali na Maendeleo Endelevu',
-          body: 'Ufikiaji wa miongozo, makala za kielimu, na majadiliano ya kitaaluma yanayosaidia walimu kuendelea kujifunza pamoja.',
+          body: 'Ujuzi hukua kupitia ushirikiano. Tunatoa ufikiaji wa miongozo, makala za kielimu, na majukwaa ya rika yanayowasaidia walimu kuendelea kujifunza pamoja hata baada ya warsha kumalizika.',
         },
         {
           icon: Lightbulb,
-          title: 'Ubunifu wa Pamoja',
-          body: 'Fursa za kushiriki katika shughuli za ubunifu ikiwemo maonesho ya Teachers with Ideas yanayowaunganisha walimu na wanafunzi.',
+          title: 'Shughuli za Ubunifu',
+          body: 'Kupitia miradi kama Teachers with Ideas, walimu wanapata fursa ya kuwashauri wanafunzi na kuonesha jinsi teknolojia inavyoweza kutatua changamoto halisi za shule.',
         },
       ]
     : [
         {
           icon: Compass,
           title: 'Why Teachers Need Technology Skills',
-          body: 'Practical digital fluency helps educators design engaging lessons, reduce routine administrative friction, and guide learners thoughtfully in a technology-shaped world.',
+          body: 'Learners are growing up in a digital world. Practical digital fluency empowers educators to design engaging lessons, reduce repetitive administrative friction, and model thoughtful technology use every day.',
         },
         {
           icon: Sparkles,
           title: 'How AI Can Support Teaching & Learning',
-          body: 'Grounded, responsible ways to use AI tools for lesson planning, differentiated practice, and formative feedback—keeping educator judgement firmly at the centre.',
+          body: 'AI works best as a supportive assistant, never a replacement for human teaching. We explore grounded, ethical ways to use AI for lesson planning, differentiated practice, and formative feedback—keeping educator judgement at the centre.',
         },
         {
           icon: ShieldCheck,
           title: 'Digital Literacy & Classroom Integration',
-          body: 'Safe, ethical classroom technology adoption covering learner data awareness, digital citizenship, and choosing tools suited to real Kenyan school contexts.',
+          body: 'Effective tech adoption starts with safety and context. Sessions cover learner data protection, digital citizenship, and choosing simple tools that genuinely fit real Kenyan school environments.',
         },
         {
           icon: Cpu,
           title: 'Practical Teacher Training',
-          body: 'Hands-on workshops and collaborative sessions focused on immediate classroom application rather than abstract theory.',
+          body: 'Rather than long theory lectures, workshops focus on hands-on exercises educators can apply in class right away—building confidence through practical experimentation and peer collaboration.',
         },
         {
           icon: BookOpen,
           title: 'Resources & Ongoing Growth',
-          body: 'Access to curated reading, shared insights, and peer learning pathways that support continuous professional growth.',
+          body: 'Real professional growth continues after a workshop ends. Members can explore shared guides, articles, and insights that support steady, practical learning throughout the school year.',
         },
         {
           icon: Lightbulb,
           title: 'Innovation Activities',
-          body: 'Pathways for educators to collaborate with learners on practical solutions through initiatives like Teachers with Ideas.',
+          body: 'Through initiatives such as Teachers with Ideas, educators step forward as mentors—guiding learners to design practical solutions to real classroom and community challenges.',
         },
       ];
 
@@ -162,8 +170,8 @@ export function TeachersInTechPage() {
           title={isSw ? 'Teachers in Tech' : 'Teachers in Tech'}
           description={
             isSw
-              ? 'Mpango wa vitendo unaowawezesha walimu kwa ujuzi wa kidijitali, uelewa wa AI, matumizi salama ya teknolojia na mbinu za kisasa za ufundishaji—ukiendeshwa na Hart Technologies na Sentima Limited.'
-              : 'Empowering educators with practical digital skills, responsible AI literacy, and modern digital teaching approaches—powered by Hart Technologies in partnership with Sentima Limited.'
+              ? 'Teknolojia inapounganishwa na mwalimu aliyefundishwa vizuri, darasa zima linanufaika. Teachers in Tech ni mpango wa vitendo unaowawezesha walimu kwa ujuzi wa kidijitali, uelewa wa AI, matumizi salama ya teknolojia na mbinu za kisasa za ufundishaji—ukiendeshwa na Hart Technologies na Sentima Limited.'
+              : 'When technology is paired with confident, well-supported educators, entire classrooms benefit. Teachers in Tech is a practical education technology and professional development programme equipping teachers with digital fluency, responsible AI literacy, and modern teaching approaches—powered by Hart Technologies and Sentima Limited.'
           }
         />
         <div className="flex flex-wrap items-center gap-3">
@@ -189,30 +197,38 @@ export function TeachersInTechPage() {
       <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div className="lg:col-span-6 space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-            {isSw ? 'Ushirikiano na Uwazi' : 'Partnership & Ownership Clarity'}
+            {isSw ? 'Ushirikiano na Uwazi' : 'Why We Built This & Partnership Clarity'}
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102B55] text-balance">
             {isSw
-              ? 'Ushirikiano wa kuwajengea walimu uwezo halisi'
-              : 'Built by educators and technologists for practical classroom impact'}
+              ? 'Ushirikiano wa kuwajengea walimu ujasiri wa vitendo darasani'
+              : 'Built by educators and technologists around real classroom needs'}
           </h2>
           <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
             {isSw
-              ? 'Teachers in Tech ni mpango unaoendeshwa kwa pamoja na Hart Technologies (mwanzilishi wa mpango na mmiliki wa Mwalimu Hub) na mshirika wake Sentima Limited. Sentima Limited inashirikiana katika kukuza programu hii ya walimu na haimiliki jukwaa la Mwalimu Hub.'
+              ? 'Walimu wengi wanatarajiwa kuongoza mageuzi ya kidijitali shuleni hata bila mafunzo yanayoeleweka na yanayozingatia muktadha wao. Teachers in Tech inabadilisha hali hiyo kwa kutoa nafasi ya kujifunza kwa utulivu, kuuliza maswali halisi, na kujaribu zana mpya kwa ushirikiano.'
+              : 'Educators are frequently asked to champion digital learning without practical guidance shaped around crowded timetables and real school constraints. Teachers in Tech provides a supportive space to ask honest questions, experiment with accessible tools, and learn alongside peers who share the same classroom realities.'}
+          </p>
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            {isSw
+              ? 'Mpango huu unaendeshwa na Hart Technologies (kampuni mama ya teknolojia iliyo nyuma ya Mwalimu Hub na mwanzilishi wa Teachers in Tech) kwa ushirikiano na Sentima Limited. Sentima Limited ni mshirika wa mpango huu na haimiliki jukwaa la Mwalimu Hub.'
               : 'Teachers in Tech is powered by Hart Technologies—parent technology company behind Mwalimu Hub and founding organisation of the programme—in partnership with Sentima Limited. Sentima Limited serves as a strategic programme partner and does not own the Mwalimu Hub platform.'}
           </p>
           <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F4F7FB] border border-slate-200 text-xs sm:text-sm text-[#334155]">
             <Users className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="leading-relaxed">
               {isSw
-                ? 'Ushiriki unazingatia ujuzi wa vitendo na maendeleo ya kitaaluma. Maelezo yoyote kuhusu vyeti au utambuzi huainishwa wazi kwa kila warsha au tukio maalum.'
-                : 'Our focus is practical capability building and responsible classroom practice. Specific event participation details are published directly on each programme or event page.'}
+                ? 'Ushiriki unazingatia ujuzi wa vitendo na maendeleo ya kitaaluma. Hatuweki madai ya ithibati rasmi au vyeti vinavyotambulika isipokuwa pale ambapo imethibitishwa wazi kwa tukio maalum.'
+                : 'Our focus is practical capability building and responsible classroom practice. We do not make unsupported claims regarding accreditation or formal certification.'}
             </p>
           </div>
         </div>
 
         <div className="lg:col-span-6">
-          <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+          <ParallaxFrame
+            offset={24}
+            className="aspect-[16/10] rounded-2xl border border-slate-200 shadow-lg bg-slate-100"
+          >
             <SafeImage
               src={GENERATED_MEDIA.teacherDev}
               alt={
@@ -222,19 +238,19 @@ export function TeachersInTechPage() {
               }
               className="w-full h-full object-cover"
             />
-          </div>
+          </ParallaxFrame>
         </div>
       </RevealBlock>
 
       <section className="space-y-6">
-        <div className="max-w-2xl space-y-2">
+        <div className="max-w-3xl space-y-2">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102B55]">
             {isSw ? 'Maeneo Sita ya Uzingatiaji' : 'Six Core Focus Areas'}
           </h2>
-          <p className="text-sm sm:text-base text-[#64748B]">
+          <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
             {isSw
-              ? 'Maudhui yamejengwa ili kumsaidia mwalimu kutumia teknolojia kwa uhalisia, usalama na ufanisi.'
-              : 'Structured around the real questions teachers ask when bringing technology and AI into school life.'}
+              ? 'Kila kipindi kimejengwa kujibu maswali halisi wanayouliza walimu wanapotaka kutumia teknolojia na AI kwa uhalisia, usalama na ufanisi.'
+              : 'Each pillar answers the everyday questions educators ask when bringing digital tools and AI into real school life.'}
           </p>
         </div>
 
@@ -250,7 +266,7 @@ export function TeachersInTechPage() {
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-lg font-bold text-[#102B55]">{item.title}</h3>
-                <p className="text-sm text-[#64748B] leading-relaxed">{item.body}</p>
+                <p className="text-sm text-[#475569] leading-relaxed">{item.body}</p>
               </div>
             );
           })}
@@ -264,8 +280,8 @@ export function TeachersInTechPage() {
           </h2>
           <p className="text-sm text-[#64748B]">
             {isSw
-              ? 'Majibu wazi kuhusu muundo wa mpango na ushiriki.'
-              : 'Clear answers about how the programme operates and how educators can take part.'}
+              ? 'Majibu wazi kuhusu muundo wa mpango, ushirikiano na jinsi ya kushiriki.'
+              : 'Clear, honest answers about how the programme operates and how educators can take part.'}
           </p>
         </div>
 
@@ -296,8 +312,8 @@ export function TeachersInTechPage() {
           </h2>
           <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
             {isSw
-              ? 'Jiunge na mtandao wa Teachers in Tech, vinjari matukio yajayo, au wasiliana nasi kwa ushirikiano wa shule.'
-              : 'Join the Teachers in Tech community, browse upcoming workshops, or reach out to collaborate with your school.'}
+              ? 'Jiunge na mtandao wa Teachers in Tech, vinjari matukio yajayo, au wasiliana nasi kupanga kipindi cha pamoja na shule yako.'
+              : 'Join the Teachers in Tech community, browse upcoming workshops, or reach out to discuss practical sessions for your school team.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">

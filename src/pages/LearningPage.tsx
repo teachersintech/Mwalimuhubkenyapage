@@ -118,44 +118,52 @@ export function LearningPage() {
         {
           icon: Globe2,
           title: 'Kiingereza na Mawasiliano',
-          detail: 'Mazoezi ya kujiamini katika mazungumzo, usikilizaji, na mawasiliano ya kila siku.',
+          detail:
+            'Inafaa kwa wanafunzi, walimu na wataalamu wanaotaka kuongeza ujasiri katika kuzungumza, kusikiliza, na kuwasilisha hoja zao kwa uwazi katika mahojiano, mikutano na maisha ya kila siku.',
         },
         {
           icon: PenTool,
           title: 'Uandishi wa Kitaaluma na Kitaalamu',
-          detail: 'Muundo wa insha, ripoti, mapendekezo, na mawasiliano rasmi ya maandishi.',
+          detail:
+            'Hujenga uwezo wa kupanga mawazo, kuandika insha, ripoti za kazi, mapendekezo na barua pepe rasmi zilizo na mtiririko mzuri na usahihi wa lugha.',
         },
         {
           icon: Laptop,
           title: 'Ujuzi wa Kidijitali na Uelewa wa AI',
-          detail: 'Matumizi ya vitendo na ya uwajibikaji ya zana za kidijitali kwa ajili ya kazi na masomo.',
+          detail:
+            'Mafunzo ya vitendo ya kutumia zana za kisasa za kidijitali na akili bandia kwa tija na uwajibikaji katika masomo, ufundishaji na kazi za kila siku.',
         },
         {
           icon: Briefcase,
           title: 'Kiingereza cha Kazi na Uhamiaji',
-          detail: 'Maandalizi ya mawasiliano ya mahali pa kazi na mahitaji ya lugha kwa safari za kitaaluma.',
+          detail:
+            'Maandalizi mahususi ya lugha na mawasiliano ya mahali pa kazi kwa watu wanaojiandaa kwa fursa za kitaaluma za kimataifa au safari za uhamiaji wa kikazi.',
         },
       ]
     : [
         {
           icon: Globe2,
           title: 'English & Communication Skills',
-          detail: 'Structured online practice focused on confident speaking, listening, and clear everyday communication.',
+          detail:
+            'Designed for learners, educators, and professionals building everyday fluency, clear pronunciation, active listening, and confidence in presentations, meetings, and interviews.',
         },
         {
           icon: PenTool,
           title: 'Academic & Professional Writing',
-          detail: 'Practical guidance for essays, research writing, reports, and clear workplace communication.',
+          detail:
+            'Practical guidance on organising arguments, drafting strong essays and research work, writing concise reports, and producing clear workplace communication.',
         },
         {
           icon: Laptop,
           title: 'Digital Skills & AI Literacy',
-          detail: 'Hands-on digital fluency and responsible AI usage for learners, educators, and professionals.',
+          detail:
+            'Hands-on training covering everyday digital productivity tools and responsible, practical AI workflows for study, research, teaching, and modern careers.',
         },
         {
           icon: Briefcase,
           title: 'Career & Migration-Related English',
-          detail: 'Targeted language preparation for professional roles and international career pathways.',
+          detail:
+            'Targeted language and workplace communication coaching tailored for people preparing for career transitions, global teams, or migration-related English goals.',
         },
       ];
 
@@ -171,8 +179,8 @@ export function LearningPage() {
           }
           description={
             isSw
-              ? 'Sharp Minds Skills & Learning inatoa kozi na fursa za kujifunza mtandaoni. Kozi hutangazwa kuwa wazi hapa tu baada ya kuthibitishwa katika mfumo wa usimamizi wa maudhui (CMS).'
-              : 'Sharp Minds Skills & Learning connects learners with practical, online-first courses taught by verified educators. Courses are listed as open only once confirmed in the CMS.'
+              ? 'Sharp Minds Skills & Learning inawaleta pamoja wanafunzi na waelimishaji waliothibitishwa katika mazingira ya mtandaoni yanayobadilika kulingana na ratiba ya mwanafunzi. Ili kulinda uaminifu, kozi hutangazwa kuwa wazi hapa tu baada ya ratiba na upatikanaji wake kuthibitishwa kwenye CMS.'
+              : 'Sharp Minds Skills & Learning connects learners with flexible, online-first courses taught by verified educators—focusing on practical communication, writing, digital fluency, and career readiness. For transparency, courses appear as open only once their schedule and availability are confirmed in the CMS.'
           }
         />
         <div className="flex flex-wrap items-center gap-3">
@@ -193,22 +201,41 @@ export function LearningPage() {
         </div>
       </div>
 
-      <section className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div className="space-y-1.5">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102B55]">
-              {isSw ? 'Maeneo Kuu ya Mafunzo' : 'Core Learning Areas'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#64748B]">
-              {isSw
-                ? 'Fursa za kujifunza zinazotolewa kupitia ratiba zinazothibitishwa na waelimishaji.'
-                : 'Focused skill pathways delivered online by verified educators.'}
-            </p>
-          </div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#102B55] bg-[#F4F7FB] border border-slate-200 rounded-lg px-3.5 py-2 shrink-0">
-            <UserCheck className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+      {/* Why Online-First with Verified Educators */}
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-8 space-y-2.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            {isSw ? 'Njia Yetu ya Kujifunza' : 'How Sharp Minds Works'}
+          </p>
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#102B55]">
+            {isSw
+              ? 'Mafunzo yenye maelekezo ya moja kwa moja badala ya video zilizosahaulika'
+              : 'Guided learning built for real progress, wherever you study from'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            {isSw
+              ? 'Badala ya kuwaacha wanafunzi peke yao na nyenzo zisizo na msaada, Sharp Minds inaunganisha vipindi vya mtandaoni na waelimishaji waliothibitishwa wanaotoa mrejesho wa kweli, mazoezi yanayoendana na malengo yako, na uelewa wa muktadha wa kazi na elimu.'
+              : 'Strong communication and digital skills grow through feedback and practice, not passive reading. Sharp Minds pairs online convenience with verified educators who guide learners step by step—helping students, teachers, and working professionals apply what they learn immediately.'}
+          </p>
+        </div>
+        <div className="lg:col-span-4 flex lg:justify-end">
+          <div className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#102B55] bg-[#F4F7FB] border border-slate-200 rounded-xl px-4 py-3">
+            <UserCheck className="w-5 h-5 text-[#2563EB] shrink-0" aria-hidden="true" />
             <span>{isSw ? 'Waelimishaji Waliothibitishwa' : 'Verified Educators'}</span>
           </div>
+        </div>
+      </section>
+
+      <section className="space-y-6">
+        <div className="space-y-1.5 max-w-3xl">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102B55]">
+            {isSw ? 'Maeneo Kuu ya Mafunzo' : 'Core Learning Areas'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+            {isSw
+              ? 'Chunguza njia nne za kujifunza zinazoweza kutolewa kupitia ratiba zinazothibitishwa na waelimishaji.'
+              : 'Explore four core skill pathways offered online as confirmed cohorts open.'}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -217,13 +244,13 @@ export function LearningPage() {
             return (
               <div
                 key={area.title}
-                className="bg-white border border-slate-200 rounded-xl p-5 space-y-3"
+                className="bg-white border border-slate-200 rounded-xl p-6 space-y-3"
               >
                 <div className="w-9 h-9 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
                   <Icon className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-base font-bold text-[#102B55]">{area.title}</h3>
-                <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">{area.detail}</p>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{area.detail}</p>
               </div>
             );
           })}
@@ -279,10 +306,10 @@ export function LearningPage() {
                   ? 'Hakuna kozi zilizothibitishwa kwa sasa'
                   : 'No courses currently marked open'}
               </h3>
-              <p className="text-sm text-[#64748B] leading-relaxed">
+              <p className="text-sm text-[#475569] leading-relaxed">
                 {isSw
-                  ? 'Sharp Minds Skills & Learning huchapisha kozi hapa mara tu ratiba na upatikanaji wake vinapothibitishwa kwenye CMS. Tuma swali kwa timu yetu ili kupata taarifa kuhusu kozi zijazo.'
-                  : 'Sharp Minds Skills & Learning only lists courses as open once their schedule and availability are confirmed in the CMS. Send an enquiry to learn about upcoming cohorts in English, writing, digital skills, or AI literacy.'}
+                  ? 'Sharp Minds Skills & Learning huchapisha kozi hapa mara tu ratiba na upatikanaji wake vinapothibitishwa kwenye CMS. Tuma swali kwa timu yetu ili kupata taarifa kuhusu kozi zijazo au mahitaji maalum ya kikundi.'
+                  : 'Sharp Minds Skills & Learning only advertises courses as open once their schedule and availability are confirmed in the CMS. Reach out to ask about upcoming cohorts, one-on-one support, or group training enquiries.'}
               </p>
             </div>
             <a
@@ -324,7 +351,7 @@ export function LearningPage() {
                     <h3 className="font-display text-lg font-bold text-[#102B55]">
                       {pickText(course.titleEn, course.titleSw)}
                     </h3>
-                    <p className="text-sm text-[#64748B] leading-relaxed flex-1">
+                    <p className="text-sm text-[#475569] leading-relaxed flex-1">
                       {pickText(course.summaryEn, course.summarySw)}
                     </p>
                     <div className="text-xs text-[#475569] space-y-1 pt-2 border-t border-slate-100">

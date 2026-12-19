@@ -59,6 +59,14 @@ export function OurWorkPage() {
         description={t.sections.programmesSub}
       />
 
+      <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
+          {locale === 'sw'
+            ? 'Badala ya kutekeleza miradi iliyotengwa, kazi yetu inaunganisha maeneo manne yanayotegemeana: kuwajengea walimu ujuzi wa vitendo wa kidijitali na AI, kuimarisha usimamizi wa shule kupitia Mwalimu Hub, kukuza ubunifu wa pamoja kati ya walimu na wanafunzi, na kujenga ushirikiano wa kweli na wadau wa elimu.'
+            : 'Rather than running isolated projects, our work connects four reinforcing pillars: building practical digital and AI confidence among teachers, strengthening everyday school administration through Mwalimu Hub, encouraging teacher–learner innovation, and collaborating carefully with committed education partners.'}
+        </p>
+      </div>
+
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => (

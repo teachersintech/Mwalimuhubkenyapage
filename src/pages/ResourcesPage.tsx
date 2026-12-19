@@ -48,8 +48,8 @@ export function ResourcesPage() {
         title={t.nav.resources}
         description={
           locale === 'sw'
-            ? 'Machapisho ya elimu, ripoti, miongozo, na nyenzo za kujifunzia.'
-            : 'Educational publications, reports, guides, and classroom learning materials.'
+            ? 'Gundua machapisho ya elimu, ripoti, miongozo ya vitendo, na nyenzo za kujifunzia zilizoundwa kuwasaidia walimu, wakuu wa shule, na wanafunzi kutumia teknolojia kwa ujasiri na matokeo mazuri darasani.'
+            : 'Explore educational publications, reports, practical guides, and classroom learning materials designed to help teachers, school leaders, and learners put modern technology to work with confidence.'
         }
       />
 

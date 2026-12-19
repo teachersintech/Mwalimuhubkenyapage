@@ -218,38 +218,42 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sections: {
       introHeading: 'An institutional bridge for modern Kenyan education',
       introBody:
-        'Mwalimu Hub Kenya brings together teachers, school leaders, learners, and strategic partners in a single collaborative ecosystem designed to elevate teaching practice and institutional readiness.',
+        'Education is changing faster than ever, yet teachers and school leaders are often expected to navigate digital tools, CBC/CBE assessments, and AI with very little practical support. Mwalimu Hub Kenya brings educators, school administrators, learners, and mission-aligned partners together in one connected ecosystem—turning everyday challenges into practical, confidence-building progress.',
       missionTitle: 'Mission',
       missionBody:
-        'To connect educators, strengthen learning institutions, and expand equitable educational opportunities through practical technology, continuous professional development, and collaborative programmes.',
+        'To connect educators, strengthen learning institutions, and expand equitable educational opportunities across Kenya through practical technology, honest professional development, and collaborative programmes built around real classroom life.',
       visionTitle: 'Vision',
       visionBody:
-        'A thriving Kenyan education ecosystem where every educator and institution is equipped to lead learning innovation with confidence and impact.',
+        'A thriving Kenyan education ecosystem where every teacher, school leader, and learner is thoughtfully equipped to use technology with confidence, ethics, and lasting impact.',
       programmesHeading: 'Featured Programmes & Initiatives',
       programmesSub:
-        'Structured initiatives designed for teacher growth, digital literacy, and institutional collaboration.',
+        'Each initiative tackles a different part of the education journey—from building teacher confidence with digital tools and AI, to giving educators and learners a stage to test real classroom ideas and supporting schools with better everyday systems.',
       platformHeading: 'Mwalimu Hub — Digital School Management & Learning Platform',
       platformSub:
-        'A flagship product of Hart Technologies built for Kenyan schools, teachers, learners and administrators—streamlining learner records, CBC/CBE assessment, report cards, merit lists, timetables and daily school operations.',
+        'A flagship product of Hart Technologies designed around the daily realities of Kenyan schools, teachers, learners, and administrators. From learner records and CBC/CBE assessment marks to report cards, merit lists, timetables, and school communication, Mwalimu Hub brings scattered paperwork into one calm, reliable workspace.',
       platformCta: 'Access Mwalimu Hub Platform',
       platformUrlNote: 'Opens the separate Mwalimu Hub platform at the URL configured by the administrator.',
       eventsHeading: 'Upcoming Events & Workshops',
       eventsSub:
-        'Browse physical, virtual, and hybrid programmes. Member sign-in is required only when reserving or purchasing event tickets.',
+        'Join practical in-person, virtual, and hybrid workshops, forums, and educator convenings across Kenya. Anyone can browse schedules and details freely; member sign-in is only needed when reserving or purchasing event tickets.',
       newsHeading: 'News & Insights',
-      newsSub: 'Organisational updates, educational commentary, and official announcements.',
+      newsSub:
+        'Follow official announcements, practical commentary on classroom technology and AI, CBC/CBE reflections, and stories from across the Hart Technologies, Mwalimu Hub, Teachers in Tech, and Sharp Minds ecosystem.',
       opportunitiesHeading: 'Opportunities & Calls',
-      opportunitiesSub: 'Verified fellowships, scholarships, facilitation calls, and institutional partnerships.',
+      opportunitiesSub:
+        'Explore verified fellowships, scholarships, facilitation calls, educator opportunities, and institutional partnership invitations published directly by our team.',
       communityHeading: 'Community Perspectives',
-      communitySub: 'Experiences from educators and school leaders across the network.',
+      communitySub:
+        'Hear real experiences, classroom reflections, and collaboration highlights from teachers, school leaders, and partners working to make digital learning practical across Kenya.',
       partnersHeading: 'Verified Partners',
-      partnersSub: 'Educational networks and institutional partners collaborating across Kenya.',
+      partnersSub:
+        'Lasting educational change takes committed partners who understand schools. Meet the organisations collaborating with us to strengthen teacher development and practical learning—every partnership listed here is formally verified.',
       newsletterHeading: 'Stay informed. Keep innovating.',
       newsletterSub:
-        'Receive bilingual updates on Teachers in Tech, Mwalimu Hub, upcoming events, and learning opportunities.',
+        'Receive thoughtful bilingual updates on Teachers in Tech workshops, Mwalimu Hub improvements, upcoming events, Teachers with Ideas announcements, and new learning opportunities—sent only when we have something genuinely useful to share.',
       contactHeading: 'Get in touch with our team',
       contactSub:
-        'Reach out regarding programmes, institutional partnerships, events, or member support.',
+        'Whether you are a teacher with a question, a headteacher exploring Mwalimu Hub, a school team curious about Teachers with Ideas, or an organisation exploring partnership, we are glad to hear from you.',
     },
     common: {
       viewAll: 'View all',
@@ -300,7 +304,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     },
     footer: {
       summary:
-        'Teachers in Tech connects educators, technology and practical innovation—powered by Hart Technologies and Sentima Limited alongside Mwalimu Hub and Sharp Minds Skills & Learning.',
+        'A connected education and technology ecosystem linking Hart Technologies, Mwalimu Hub, Teachers in Tech (powered with Sentima Limited), and Sharp Minds Skills & Learning—built to support Kenyan educators, schools, and learners with clarity and practical tools.',
       exploreHeading: 'Explore',
       learningHeading: 'Learning & Resources',
       contactHeading: 'Contact',
@@ -405,38 +409,42 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sections: {
       introHeading: 'Daraja la kitaasisi kwa elimu ya kisasa nchini Kenya',
       introBody:
-        'Mwalimu Hub Kenya inawaleta pamoja walimu, viongozi wa shule, wanafunzi, na washirika wa kimkakati katika mfumo mmoja wa ushirikiano ulioundwa kuinua ufundishaji na utayari wa taasisi.',
+        'Elimu inabadilika kwa kasi kubwa, lakini mara nyingi walimu na wakuu wa shule wanatarajiwa kutumia zana za kidijitali, tathmini za CBC/CBE, na AI bila mwongozo wa vitendo. Mwalimu Hub Kenya inawaleta pamoja walimu, wasimamizi wa shule, wanafunzi, na washirika katika mfumo mmoja unaogeuza changamoto za kila siku kuwa hatua zenye ujasiri.',
       missionTitle: 'Dhamira',
       missionBody:
-        'Kuunganisha waelimishaji, kuimarisha taasisi za kujifunzia, na kupanua fursa za elimu zenye usawa kupitia teknolojia ya vitendo, maendeleo endelevu ya kitaaluma, na mipango ya ushirikiano.',
+        'Kuunganisha waelimishaji, kuimarisha taasisi za kujifunzia, na kupanua fursa za elimu zenye usawa kote Kenya kupitia teknolojia ya vitendo, maendeleo endelevu ya kitaaluma, na mipango inayojali uhalisia wa darasa.',
       visionTitle: 'Maono',
       visionBody:
-        'Mfumo thabiti wa elimu nchini Kenya ambapo kila mwalimu na taasisi inawezeshwa kuongoza ubunifu wa kujifunza kwa ujasiri na matokeo chanya.',
+        'Mfumo thabiti wa elimu nchini Kenya ambapo kila mwalimu, kiongozi wa shule, na mwanafunzi anawezeshwa kutumia teknolojia kwa ujasiri, maadili, na matokeo chanya yanayodumu.',
       programmesHeading: 'Mipango na Miradi Maarufu',
       programmesSub:
-        'Miradi iliyopangwa kwa ajili ya ukuaji wa walimu, ujuzi wa kidijitali, na ushirikiano wa taasisi.',
+        'Kila mpango unashughulikia sehemu maalum ya safari ya elimu—kuanzia kuwajengea walimu ujasiri wa kidijitali na AI, hadi kuwapa walimu na wanafunzi jukwaa la kujaribu mawazo ya ubunifu na kuimarisha mifumo ya shule.',
       platformHeading: 'Mwalimu Hub — Mfumo wa Kidijitali wa Usimamizi wa Shule',
       platformSub:
-        'Bidhaa kuu ya Hart Technologies iliyoundwa kwa shule, walimu, wanafunzi na wasimamizi nchini Kenya—rekodi za wanafunzi, tathmini za CBC/CBE, kadi za ripoti, orodha za ubora, ratiba na uendeshaji wa shule.',
+        'Bidhaa kuu ya Hart Technologies iliyoundwa kwa uhalisia wa kila siku wa shule, walimu, wanafunzi na wasimamizi nchini Kenya—ikileta rekodi za wanafunzi, alama za CBC/CBE, kadi za ripoti, orodha za ubora, ratiba na mawasiliano ya shule katika mfumo mmoja ulio rahisi na wa kuaminika.',
       platformCta: 'Fungua Jukwaa la Mwalimu Hub',
       platformUrlNote: 'Hufungua jukwaa rasmi la Mwalimu Hub kupitia kiungo kilichowekwa na msimamizi.',
       eventsHeading: 'Matukio na Warsha Zijazo',
       eventsSub:
-        'Vinjari matukio ya ana kwa ana, mtandaoni, na mseto. Kuingia kwa mwanachama kunahitajika wakati wa kuhifadhi tiketi.',
+        'Shiriki katika warsha za vitendo za ana kwa ana, mtandaoni, na mseto, makongamano na mikutano ya walimu kote Kenya. Kila mtu anaweza kuvinjari ratiba bure; kuingia kunahitajika tu wakati wa kuhifadhi au kununua tiketi.',
       newsHeading: 'Habari na Maarifa',
-      newsSub: 'Taarifa za shirika, uchambuzi wa elimu, na matangazo rasmi.',
+      newsSub:
+        'Fuata matangazo rasmi, uchambuzi wa vitendo kuhusu teknolojia ya darasani na AI, tafakari za CBC/CBE, na hadithi kutoka kote kwenye mfumo wa Hart Technologies, Mwalimu Hub, Teachers in Tech, na Sharp Minds.',
       opportunitiesHeading: 'Fursa na Wito wa Maombi',
-      opportunitiesSub: 'Nafasi za ushirika, ufadhili wa masomo, wawezeshaji, na wito wa ushirikiano.',
+      opportunitiesSub:
+        'Gundua nafasi zilizothibitishwa za ushirika, ufadhili wa masomo, uwezeshaji, fursa za walimu, na mialiko ya ushirikiano wa kitaasisi inayochapishwa moja kwa moja na timu yetu.',
       communityHeading: 'Maoni ya Jamii',
-      communitySub: 'Uzoefu wa waelimishaji na wakuu wa shule katika mtandao wetu.',
+      communitySub:
+        'Sikiliza uzoefu halisi, tafakari za darasani, na mafanikio ya ushirikiano kutoka kwa walimu, viongozi wa shule, na washirika wanaofanya kujifunza kidijitali kuwa rahisi na chenye manufaa.',
       partnersHeading: 'Washirika Waliothibitishwa',
-      partnersSub: 'Mitandao ya elimu na washirika wa kitaasisi wanaoshirikiana kote nchini Kenya.',
+      partnersSub:
+        'Mabadiliko ya kweli ya elimu yanahitaji washirika wanaoelewa shule. Kutana na mashirika yanayoshirikiana nasi kuimarisha maendeleo ya walimu na mafunzo ya vitendo—kila mshirika hapa amethibitishwa rasmi.',
       newsletterHeading: 'Pata taarifa. Endelea kubuni.',
       newsletterSub:
-        'Pokea taarifa kwa Kiswahili na Kiingereza kuhusu Teachers in Tech, Mwalimu Hub, matukio yajayo na kozi mpya.',
+        'Pokea taarifa za kina kwa Kiswahili na Kiingereza kuhusu warsha za Teachers in Tech, maboresho ya Mwalimu Hub, matukio yajayo, matangazo ya Teachers with Ideas, na fursa mpya za kujifunza.',
       contactHeading: 'Wasiliana na timu yetu',
       contactSub:
-        'Wasiliana nasi kuhusu mipango, ushirikiano wa kitaasisi, matukio, au msaada kwa wanachama.',
+        'Iwe wewe ni mwalimu mwenye swali, mwalimu mkuu anayechunguza Mwalimu Hub, timu ya shule inayopendezwa na Teachers with Ideas, au shirika linalotafuta ushirikiano, tunafurahi kusikia kutoka kwako.',
     },
     common: {
       viewAll: 'Tazama zote',
@@ -488,7 +496,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     },
     footer: {
       summary:
-        'Teachers in Tech inaunganisha waelimishaji, teknolojia na ubunifu wa vitendo—ikiendeshwa na Hart Technologies na Sentima Limited pamoja na Mwalimu Hub na Sharp Minds Skills & Learning.',
+        'Mfumo uliounganishwa wa elimu na teknolojia unaounganisha Hart Technologies, Mwalimu Hub, Teachers in Tech (kwa ushirikiano na Sentima Limited), na Sharp Minds Skills & Learning—kwa ajili ya kusaidia walimu, shule, na wanafunzi nchini Kenya kwa uwazi na zana za vitendo.',
       exploreHeading: 'Chunguza',
       learningHeading: 'Mafunzo na Rasilimali',
       contactHeading: 'Wasiliana',

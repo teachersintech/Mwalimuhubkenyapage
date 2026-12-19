@@ -32,27 +32,27 @@ export function PartnersPage() {
     <PageContainer maxWidth="6xl" className="space-y-10">
       <PageHeader title={t.nav.partners} description={t.sections.partnersSub} />
 
-      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-2">
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="space-y-2.5">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
             {locale === 'sw' ? 'Kampuni Mama' : 'Founding Organisation'}
           </p>
           <h2 className="font-display text-xl font-bold text-[#102B55]">Hart Technologies</h2>
-          <p className="text-sm text-[#475569] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
             {locale === 'sw'
-              ? 'Hart Technologies ni kampuni mama ya teknolojia iliyo nyuma ya Mwalimu Hub na mwanzilishi wa mpango wa Teachers in Tech.'
-              : 'Hart Technologies is the parent technology company behind Mwalimu Hub and a founding organisation of the Teachers in Tech programme.'}
+              ? 'Hart Technologies ni kampuni mama ya teknolojia iliyo nyuma ya Mwalimu Hub na mwanzilishi mwenza wa mpango wa Teachers in Tech. Inalenga kujenga zana za kidijitali zinazoelewa uhalisia wa shule za Kenya na kubadilisha teknolojia kuwa suluhisho la vitendo kwa walimu, wasimamizi, na wanafunzi.'
+              : 'Hart Technologies is the parent technology company behind Mwalimu Hub and a founding organisation of the Teachers in Tech programme. It works at the intersection of technology, education, and practical innovation—turning complex systems into reliable tools tailored for Kenyan schools, teachers, and learners.'}
           </p>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
             {locale === 'sw' ? 'Mshirika wa Mpango' : 'Programme Partner'}
           </p>
           <h2 className="font-display text-xl font-bold text-[#102B55]">Sentima Limited</h2>
-          <p className="text-sm text-[#475569] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
             {locale === 'sw'
-              ? 'Sentima Limited ni mshirika katika mpango wa Teachers in Tech. Sentima Limited inashirikiana katika kukuza mafunzo ya walimu na haimiliki Mwalimu Hub.'
-              : 'Sentima Limited is a partner in the Teachers in Tech programme. Its partnership supports educator development and does not imply ownership of Mwalimu Hub.'}
+              ? 'Sentima Limited ni mshirika muhimu katika mpango wa Teachers in Tech, ikishirikiana kuunga mkono maendeleo ya kitaaluma ya walimu na mijadala ya teknolojia ya elimu. Kwa uwazi kamili, ushirikiano huu unahusu mpango wa Teachers in Tech pekee na haimaanishi kwamba Sentima Limited inamiliki Mwalimu Hub.'
+              : 'Sentima Limited is a valued partner in the Teachers in Tech programme, collaborating to support educator capacity-building, outreach, and practical education technology initiatives. For complete clarity, this partnership supports Teachers in Tech and does not imply ownership of Mwalimu Hub.'}
           </p>
         </div>
       </section>

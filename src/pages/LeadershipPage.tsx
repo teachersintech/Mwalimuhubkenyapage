@@ -61,8 +61,8 @@ export function LeadershipPage() {
         title={t.nav.leadership}
         description={
           locale === 'sw'
-            ? 'Timu ya uongozi inayoongoza mipango ya walimu, ushirikiano wa taasisi, na teknolojia ya elimu kote nchini Kenya.'
-            : 'The leadership team guiding educator development, institutional partnerships, and educational technology across Kenya.'
+            ? 'Kutana na watu wanaoongoza mipango ya walimu, ubunifu wa bidhaa, ushirikiano wa taasisi, na uendeshaji wa teknolojia ya elimu kote nchini Kenya—kwa lengo la kuhakikisha teknolojia inawahudumia waelimishaji na wanafunzi kwa uhalisia.'
+            : 'Meet the people guiding our educator programmes, product direction, institutional partnerships, and everyday education technology work across Kenya—committed to keeping every tool and initiative grounded in real classroom needs.'
         }
       />
 

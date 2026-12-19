@@ -198,6 +198,30 @@ export function EventDetailPage() {
     ogImage: event?.imageUrl,
   });
 
+  const subtotalKes = activeTier ? activeTier.priceKes * quantity : 0;
+
+  // Re-evaluate applied coupon whenever subtotal changes
+  const appliedCouponCode = appliedCoupon?.valid ? appliedCoupon.code : '';
+  useEffect(() => {
+    if (!event || !appliedCouponCode) return;
+    let active = true;
+    void validateEventCoupon({
+      code: appliedCouponCode,
+      eventId: event.id,
+      subtotalKes,
+    }).then((res) => {
+      if (!active) return;
+      if (res.valid) {
+        setAppliedCoupon(res);
+      } else {
+        setAppliedCoupon(null);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [event?.id, appliedCouponCode, subtotalKes]);
+
   if (loading) {
     return (
       <PageContainer maxWidth="6xl" className="space-y-6">
@@ -259,29 +283,6 @@ export function EventDetailPage() {
         ),
       )
     : 1;
-
-  const subtotalKes = activeTier ? activeTier.priceKes * quantity : 0;
-
-  // Re-evaluate applied coupon whenever subtotal changes
-  useEffect(() => {
-    if (!event || !appliedCoupon?.valid) return;
-    let active = true;
-    void validateEventCoupon({
-      code: appliedCoupon.code,
-      eventId: event.id,
-      subtotalKes,
-    }).then((res) => {
-      if (!active) return;
-      if (res.valid) {
-        setAppliedCoupon(res);
-      } else {
-        setAppliedCoupon(null);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [event?.id, subtotalKes]);
 
   const discountKes = appliedCoupon?.valid ? appliedCoupon.discountKes : 0;
   const netTotalKes = Math.max(0, subtotalKes - discountKes);

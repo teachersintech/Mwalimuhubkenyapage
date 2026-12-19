@@ -32,9 +32,16 @@ export function CommunityPage() {
       <PageHeader title={t.nav.community} description={t.sections.communitySub} />
 
       <section className="space-y-6">
-        <h2 className="font-display text-2xl font-bold text-[#102B55]">
-          {locale === 'sw' ? 'Shuhuda na Hadithi za Mafanikio' : 'Testimonials & Community Experiences'}
-        </h2>
+        <div className="space-y-2 max-w-3xl">
+          <h2 className="font-display text-2xl font-bold text-[#102B55]">
+            {locale === 'sw' ? 'Shuhuda na Hadithi za Mafanikio' : 'Testimonials & Community Experiences'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            {locale === 'sw'
+              ? 'Teknolojia ya elimu ina maana pale tu inapomsaidia mwalimu na mwanafunzi katika darasa la kawaida. Sehemu hii inakusanya sauti, tafakari, na picha kutoka kwenye warsha na shughuli zetu kote nchini.'
+              : 'Education technology only matters when it makes a real difference for teachers and learners in everyday classrooms. This space brings together voices, reflections, and moments captured across our workshops and collaborative activities.'}
+          </p>
+        </div>
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <SkeletonCard heightClass="h-40" />

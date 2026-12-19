@@ -10,7 +10,7 @@ import { PageContainer, SkeletonCard } from '../components/ui/index.ts';
 import type { OpportunityRecord } from '../types/database.ts';
 
 export function OpportunitiesPage() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   usePageSeo(t.meta.opportunitiesTitle, t.sections.opportunitiesSub);
 
   const [items, setItems] = useState<OpportunityRecord[]>([]);
@@ -45,6 +45,14 @@ export function OpportunitiesPage() {
   return (
     <PageContainer maxWidth="6xl" className="space-y-10">
       <PageHeader title={t.nav.opportunities} description={t.sections.opportunitiesSub} />
+
+      <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
+          {locale === 'sw'
+            ? 'Tunachapisha wito wa maombi, nafasi za uwezeshaji, ufadhili wa masomo, na fursa za ushirikiano pale tu zinapokuwa zimefunguliwa na kuthibitishwa rasmi. Kila tangazo linaonyesha vigezo muhimu na muda wa mwisho wa kutuma maombi.'
+            : 'We publish facilitation calls, vacancies, scholarships, and partnership invitations only when they are formally confirmed and open. Every listing clearly highlights who can apply, what to expect, and the official deadline so you never have to guess.'}
+        </p>
+      </div>
 
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap gap-2">

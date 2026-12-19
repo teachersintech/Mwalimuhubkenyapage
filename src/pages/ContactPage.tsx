@@ -8,6 +8,7 @@ import type { SiteSettingsPublic } from '../types/database.ts';
 
 export function ContactPage({ settings }: { settings: SiteSettingsPublic }) {
   const { locale, t, pickText } = useLanguage();
+  const isSw = locale === 'sw';
   usePageSeo(t.meta.contactTitle, t.sections.contactSub);
 
   return (
@@ -16,53 +17,67 @@ export function ContactPage({ settings }: { settings: SiteSettingsPublic }) {
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-              {t.brandName}
+              {isSw ? 'Wasiliana Nasi' : 'Get in Touch'}
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#102B55]">
               {t.nav.contact}
             </h1>
-            <p className="text-base text-[#64748B] leading-relaxed">{t.sections.contactSub}</p>
+            <p className="text-base text-[#475569] leading-relaxed">
+              {isSw
+                ? 'Iwe wewe ni mwalimu anayetafuta mafunzo, mkuu wa shule anayetaka kuchunguza Mwalimu Hub, mwanafunzi anayeuliza kuhusu kozi za Sharp Minds, au mshirika anayependa kushirikiana—tungependa kusikia kutoka kwako.'
+                : 'Whether you are an educator exploring Teachers in Tech, a school leader curious about Mwalimu Hub, a learner asking about Sharp Minds courses, or an organisation exploring a partnership, our team is ready to connect.'}
+            </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 text-sm">
+          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 text-sm">
             <div className="flex items-start gap-3">
-              <Mail className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
+              <Mail className="w-4 h-4 text-[#2563EB] shrink-0 mt-1" aria-hidden="true" />
               <div className="space-y-1">
-                <p className="text-xs text-[#64748B]">
-                  {locale === 'sw' ? 'Maswali ya Jumla' : 'General Enquiries'}
+                <p className="text-xs font-semibold text-[#102B55]">
+                  {isSw ? 'Maswali ya Jumla & Ushirikiano' : 'General Enquiries & Partnerships'}
                 </p>
                 <a
                   href={`mailto:${OFFICIAL_EMAILS.info}`}
                   onClick={() => trackEvent('contact_click', { source: 'contact_page_info' })}
-                  className="font-medium text-[#102B55] hover:text-[#2563EB] hover:underline break-all block"
+                  className="font-medium text-[#2563EB] hover:underline break-all block"
                 >
                   {OFFICIAL_EMAILS.info}
                 </a>
+                <p className="text-xs text-[#64748B] leading-relaxed">
+                  {isSw
+                    ? 'Tumia barua pepe hii kwa maswali kuhusu Teachers in Tech, Teachers with Ideas, kozi za Sharp Minds, na ushirikiano.'
+                    : 'Best for Teachers in Tech, Teachers with Ideas interest, Sharp Minds enquiries, events, and institutional partnerships.'}
+                </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <Mail className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
+              <Mail className="w-4 h-4 text-[#2563EB] shrink-0 mt-1" aria-hidden="true" />
               <div className="space-y-1">
-                <p className="text-xs text-[#64748B]">
-                  {locale === 'sw' ? 'Kituo cha Msaada' : 'Support Centre'}
+                <p className="text-xs font-semibold text-[#102B55]">
+                  {isSw ? 'Kituo cha Msaada' : 'Support Centre'}
                 </p>
                 <a
                   href={`mailto:${OFFICIAL_EMAILS.support}`}
                   onClick={() => trackEvent('contact_click', { source: 'contact_page_support' })}
-                  className="font-medium text-[#102B55] hover:text-[#2563EB] hover:underline break-all block"
+                  className="font-medium text-[#2563EB] hover:underline break-all block"
                 >
                   {OFFICIAL_EMAILS.support}
                 </a>
+                <p className="text-xs text-[#64748B] leading-relaxed">
+                  {isSw
+                    ? 'Tumia barua pepe hii kwa msaada wa kiufundi, tiketi za matukio, au maswali ya akaunti.'
+                    : 'Best for technical help, member account questions, event ticket assistance, and platform support.'}
+                </p>
               </div>
             </div>
 
             {settings.contactPhone && (
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
                 <Phone className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-[#64748B]">
-                    {locale === 'sw' ? 'Simu' : 'Telephone'}
+                    {isSw ? 'Simu' : 'Telephone'}
                   </p>
                   <p className="font-medium text-[#102B55] tabular-nums">{settings.contactPhone}</p>
                 </div>
@@ -70,11 +85,11 @@ export function ContactPage({ settings }: { settings: SiteSettingsPublic }) {
             )}
 
             {pickText(settings.locationEn || '', settings.locationSw || '') && (
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
                 <MapPin className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-[#64748B]">
-                    {locale === 'sw' ? 'Mahali' : 'Location'}
+                    {isSw ? 'Mahali' : 'Location'}
                   </p>
                   <p className="font-medium text-[#102B55]">
                     {pickText(settings.locationEn || '', settings.locationSw || '')}
@@ -85,7 +100,17 @@ export function ContactPage({ settings }: { settings: SiteSettingsPublic }) {
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">
+          <div className="space-y-1">
+            <h2 className="font-display text-xl font-bold text-[#102B55]">
+              {isSw ? 'Tutumie Ujumbe Moja kwa Moja' : 'Send Us a Message'}
+            </h2>
+            <p className="text-sm text-[#64748B]">
+              {isSw
+                ? 'Shiriki maelezo yako hapa chini na timu husika itawasiliana nawe.'
+                : 'Share a few details below and the right team member will follow up with you.'}
+            </p>
+          </div>
           <ContactForm />
         </div>
       </div>

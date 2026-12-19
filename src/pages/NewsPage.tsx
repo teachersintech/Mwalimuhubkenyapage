@@ -10,7 +10,7 @@ import { PageContainer, SkeletonCard } from '../components/ui/index.ts';
 import type { ArticleRecord } from '../types/database.ts';
 
 export function NewsPage() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   usePageSeo(t.meta.newsTitle, t.sections.newsSub);
 
   const [articles, setArticles] = useState<ArticleRecord[]>([]);
@@ -45,6 +45,14 @@ export function NewsPage() {
   return (
     <PageContainer maxWidth="6xl" className="space-y-10">
       <PageHeader title={t.nav.news} description={t.sections.newsSub} />
+
+      <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
+          {locale === 'sw'
+            ? 'Tumia vichujio vilivyo hapa chini kuchagua matangazo rasmi, uchambuzi wa elimu na AI, taarifa za matukio, au habari za jumuiya. Kila makala imeandikwa ili kuwapa walimu, wakuu wa shule, na wazazi uelewa ulio wazi na wa vitendo.'
+            : 'Use the filters below to explore official notices, practical commentary on education and AI, programme announcements, and stories from across our network. Articles are written to give teachers, school leaders, and partners clear, grounded insight they can actually use.'}
+        </p>
+      </div>
 
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap gap-2">
