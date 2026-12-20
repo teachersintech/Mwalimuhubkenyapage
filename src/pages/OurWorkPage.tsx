@@ -3,8 +3,9 @@ import { Search } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
 import { fetchPublishedProgrammes } from '../lib/public-data.ts';
+import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { ProgrammeCard } from '../components/cards/ProgrammeCard.tsx';
-import { PageHeader } from '../components/sections/PageHeader.tsx';
+import { EditorialPageBanner } from '../components/sections/EditorialPageBanner.tsx';
 import { EmptyState } from '../components/sections/EmptyState.tsx';
 import { PageContainer, SkeletonCard } from '../components/ui/index.ts';
 import type { ProgrammeRecord } from '../types/database.ts';
@@ -53,13 +54,16 @@ export function OurWorkPage() {
   }, [programmes, filter, search]);
 
   return (
-    <PageContainer maxWidth="7xl" className="space-y-10">
-      <PageHeader
+    <div className="bg-[#F4F7FB]">
+      <EditorialPageBanner
+        eyebrow={locale === 'sw' ? 'Miradi na Programu' : 'Programmes & Initiatives'}
         title={t.nav.ourWork}
         description={t.sections.programmesSub}
+        imageSrc={GENERATED_MEDIA.teacherDev}
       />
 
-      <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 sm:p-6">
+      <PageContainer maxWidth="7xl" className="space-y-10">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
         <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
           {locale === 'sw'
             ? 'Badala ya kutekeleza miradi iliyotengwa, kazi yetu inaunganisha maeneo manne yanayotegemeana: kuwajengea walimu ujuzi wa vitendo wa kidijitali na AI, kuimarisha usimamizi wa shule kupitia Mwalimu Hub, kukuza ubunifu wa pamoja kati ya walimu na wanafunzi, na kujenga ushirikiano wa kweli na wadau wa elimu.'
@@ -121,6 +125,7 @@ export function OurWorkPage() {
           ))}
         </div>
       )}
-    </PageContainer>
+      </PageContainer>
+    </div>
   );
 }

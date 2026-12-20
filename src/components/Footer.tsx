@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Mail } from 'lucide-react';
+import { ExternalLink, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { OFFICIAL_EMAILS } from '../lib/ecosystem.ts';
+import { DEFAULT_MWALIMU_HUB_TOOL_URL } from '../lib/supabase/config.ts';
 import { trackEvent } from '../lib/analytics.ts';
 import { NewsletterForm } from './NewsletterForm.tsx';
 import { BrandMark } from './BrandMark.tsx';
@@ -19,6 +20,8 @@ export function Footer({ settings }: FooterProps) {
   const infoEmail = OFFICIAL_EMAILS.info;
   const supportEmail = OFFICIAL_EMAILS.support;
   const locationText = pickText(settings.locationEn || '', settings.locationSw || '');
+  const toolUrl = settings.externalPlatformUrl?.trim() || DEFAULT_MWALIMU_HUB_TOOL_URL;
+  const openToolInNewTab = settings.externalPlatformOpenNewTab !== false;
 
   return (
     <footer className="bg-[#102B55] text-white border-t border-[#173A72]">
@@ -52,7 +55,7 @@ export function Footer({ settings }: FooterProps) {
               </li>
               <li>
                 <Link to={localizedPath('/platform')} className="hover:text-white hover:underline">
-                  {t.nav.platform}
+                  {locale === 'sw' ? 'Kuhusu Mwalimu Hub' : 'About Mwalimu Hub'}
                 </Link>
               </li>
               <li>
@@ -64,6 +67,18 @@ export function Footer({ settings }: FooterProps) {
                 <Link to={localizedPath('/teachers-with-ideas')} className="hover:text-white hover:underline">
                   {t.nav.teachersWithIdeas}
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={toolUrl}
+                  target={openToolInNewTab ? '_blank' : '_self'}
+                  rel={openToolInNewTab ? 'noopener noreferrer' : undefined}
+                  onClick={() => trackEvent('mwalimu_hub_platform_click', { source: 'footer' })}
+                  className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-white hover:underline font-medium"
+                >
+                  <span>{locale === 'sw' ? 'Fungua Mwalimu Hub Tool' : 'Mwalimu Hub Tool'}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
               </li>
             </ul>
           </div>

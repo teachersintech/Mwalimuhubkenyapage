@@ -61,26 +61,28 @@ export function LeadershipPage() {
         title={t.nav.leadership}
         description={
           locale === 'sw'
-            ? 'Kutana na watu wanaoongoza mipango ya walimu, ubunifu wa bidhaa, ushirikiano wa taasisi, na uendeshaji wa teknolojia ya elimu kote nchini Kenya—kwa lengo la kuhakikisha teknolojia inawahudumia waelimishaji na wanafunzi kwa uhalisia.'
-            : 'Meet the people guiding our educator programmes, product direction, institutional partnerships, and everyday education technology work across Kenya—committed to keeping every tool and initiative grounded in real classroom needs.'
+            ? 'Kutana na waanzilishi wa Hart Technologies Kenya wanaoongoza maendeleo ya teknolojia, utekelezaji, uendeshaji na uratibu wa miradi ya Mwalimu Hub na Teachers in Tech.'
+            : 'Meet the founding team of Hart Technologies Kenya bringing complementary focus across technology development, implementation, operations, and delivery coordination for Mwalimu Hub and Teachers in Tech.'
         }
       />
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <SkeletonCard heightClass="h-80" />
-          <SkeletonCard heightClass="h-80" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <SkeletonCard heightClass="h-80" />
           <SkeletonCard heightClass="h-80" />
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          className={`grid grid-cols-1 gap-6 ${
+            members.length <= 2 ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'
+          }`}
+        >
           {members.map((member) => (
             <article
               key={member.id}
-              className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col"
+              className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col"
             >
-              <div className="aspect-[4/3] bg-gradient-to-br from-[#102B55] to-[#173A72] flex items-center justify-center border-b border-slate-200">
+              <div className="aspect-[16/10] bg-gradient-to-br from-[#102B55] to-[#173A72] flex items-center justify-center border-b border-slate-200">
                 {member.photoUrl ? (
                   <SafeImage
                     src={member.photoUrl}
@@ -90,19 +92,19 @@ export function LeadershipPage() {
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="w-16 h-16 rounded-full bg-white/15 border border-white/25 flex items-center justify-center font-display text-xl font-bold text-white tracking-wide"
+                    className="w-20 h-20 rounded-full bg-white/15 border border-white/25 flex items-center justify-center font-display text-2xl font-bold text-white tracking-wide"
                   >
                     {getInitials(member.name)}
                   </span>
                 )}
               </div>
-              <div className="p-5 space-y-2 flex-1">
+              <div className="p-6 space-y-2 flex-1">
                 <p className="text-xs text-[#2563EB] font-semibold">
                   {pickText(member.roleEn, member.roleSw)}
                 </p>
-                <h2 className="font-display text-lg font-bold text-[#102B55]">{member.name}</h2>
+                <h2 className="font-display text-xl font-bold text-[#102B55]">{member.name}</h2>
                 {(member.bioEn || member.bioSw) && (
-                  <p className="text-sm text-[#64748B] leading-relaxed">
+                  <p className="text-sm text-[#475569] leading-relaxed">
                     {pickText(member.bioEn || '', member.bioSw || '')}
                   </p>
                 )}

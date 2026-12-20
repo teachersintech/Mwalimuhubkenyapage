@@ -4,8 +4,9 @@ import { ExternalLink } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
 import { fetchVerifiedPartners } from '../lib/public-data.ts';
+import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
-import { PageHeader } from '../components/sections/PageHeader.tsx';
+import { EditorialPageBanner } from '../components/sections/EditorialPageBanner.tsx';
 import { PageContainer, SkeletonCard } from '../components/ui/index.ts';
 import type { PartnerRecord } from '../types/database.ts';
 
@@ -29,8 +30,15 @@ export function PartnersPage() {
   }, []);
 
   return (
-    <PageContainer maxWidth="6xl" className="space-y-10">
-      <PageHeader title={t.nav.partners} description={t.sections.partnersSub} />
+    <div className="bg-[#F4F7FB]">
+      <EditorialPageBanner
+        eyebrow={locale === 'sw' ? 'Ushirikiano wa Uwazi' : 'Verified Collaborations'}
+        title={t.nav.partners}
+        description={t.sections.partnersSub}
+        imageSrc={GENERATED_MEDIA.youthPresentation}
+      />
+
+      <PageContainer maxWidth="6xl" className="space-y-10">
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-2.5">
@@ -119,6 +127,7 @@ export function PartnersPage() {
           </Link>
         </div>
       )}
-    </PageContainer>
+      </PageContainer>
+    </div>
   );
 }

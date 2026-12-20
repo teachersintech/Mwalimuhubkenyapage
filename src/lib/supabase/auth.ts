@@ -12,7 +12,15 @@ import {
   updateProfile,
   type User as FirebaseUser,
 } from 'firebase/auth';
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import {
+  deleteField,
+  doc,
+  getDoc,
+  runTransaction,
+  serverTimestamp,
+  Timestamp,
+  updateDoc,
+} from 'firebase/firestore';
 import { auth, db, googleAuthProvider } from '../firebase.ts';
 import { handleFirestoreError, OperationType } from '../firestore-errors.ts';
 import type { Locale } from '../../types/database.ts';
@@ -247,11 +255,41 @@ export function formatAuthErrorMessage(rawMessage: string, locale: Locale = 'en'
   return msg || (isSw ? 'Imeshindwa kukamilisha uthibitishaji.' : 'Unable to complete authentication.');
 }
 
-export async function syncFirebaseUserDocuments(
+const USER_PUBLIC_KEYS = [
+  'uid',
+  'displayName',
+  'role',
+  'preferredLanguage',
+  'newsletterSubscribed',
+  'createdAt',
+  'updatedAt',
+] as const;
+
+const inFlightUserSync = new Map<string, Promise<void>>();
+
+function isValidUserPublicData(data: Record<string, unknown>, expectedUid: string): boolean {
+  const keys = Object.keys(data);
+  if (keys.length !== USER_PUBLIC_KEYS.length) return false;
+  if (!USER_PUBLIC_KEYS.every((k) => k in data)) return false;
+  return (
+    data.uid === expectedUid &&
+    typeof data.displayName === 'string' &&
+    data.displayName.length >= 1 &&
+    data.displayName.length <= 120 &&
+    (data.role === 'member' || data.role === 'admin') &&
+    (data.preferredLanguage === 'en' || data.preferredLanguage === 'sw') &&
+    typeof data.newsletterSubscribed === 'boolean' &&
+    data.createdAt instanceof Timestamp &&
+    data.updatedAt instanceof Timestamp
+  );
+}
+
+async function runSyncFirebaseUserDocuments(
   fbUser: FirebaseUser,
   hints?: {
     fullName?: string;
     phone?: string;
+    clearPhone?: boolean;
     preferredLanguage?: Locale;
     newsletterSubscribed?: boolean;
   },
@@ -262,88 +300,131 @@ export async function syncFirebaseUserDocuments(
 
   const uid = fbUser.uid;
   const email = fbUser.email.trim().toLowerCase();
+  if (!isValidEmailAddress(email)) {
+    return;
+  }
   const isOwnerAdmin = isCmsOwnerEmail(email) && fbUser.emailVerified;
   const desiredRole: AppRole = isOwnerAdmin ? 'admin' : 'member';
 
   const rawName = (hints?.fullName ?? fbUser.displayName ?? email.split('@')[0] ?? 'Member').trim();
   const safeName = (rawName.length >= 2 ? rawName : `${rawName} Member`).slice(0, 140);
+  const safeDisplayName = safeName.slice(0, 120);
   const safePhone = (hints?.phone ?? '').trim().slice(0, 32);
   const safeLang: Locale = hints?.preferredLanguage === 'sw' ? 'sw' : 'en';
 
   const userRef = doc(db, 'users', uid);
-  let userExists = false;
-  let existingRole: AppRole | null = null;
-  let existingLang: Locale = safeLang;
-  let existingNewsletter = Boolean(hints?.newsletterSubscribed);
-
   try {
-    const userSnap = await getDoc(userRef);
-    if (userSnap.exists()) {
-      userExists = true;
+    await runTransaction(db, async (tx) => {
+      const userSnap = await tx.get(userRef);
+      if (!userSnap.exists()) {
+        tx.set(userRef, {
+          uid,
+          displayName: safeDisplayName,
+          role: desiredRole,
+          preferredLanguage: safeLang,
+          newsletterSubscribed: Boolean(hints?.newsletterSubscribed),
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        return;
+      }
+
       const d = userSnap.data() as Record<string, unknown>;
-      existingRole = d.role === 'admin' ? 'admin' : 'member';
-      existingLang = d.preferredLanguage === 'sw' ? 'sw' : 'en';
-      existingNewsletter = Boolean(d.newsletterSubscribed);
-    }
-  } catch (err) {
-    handleFirestoreError(err, OperationType.GET, `users/${uid}`);
-  }
+      const existingRole: AppRole = d.role === 'admin' ? 'admin' : 'member';
+      const existingDisplayName =
+        typeof d.displayName === 'string' && d.displayName.trim()
+          ? d.displayName.trim().slice(0, 120)
+          : safeDisplayName;
+      const existingLang: Locale = d.preferredLanguage === 'sw' ? 'sw' : 'en';
+      const existingNewsletter = Boolean(d.newsletterSubscribed);
 
-  try {
-    if (!userExists) {
-      await setDoc(userRef, {
-        uid,
-        displayName: safeName.slice(0, 120),
-        role: desiredRole,
-        preferredLanguage: safeLang,
-        newsletterSubscribed: Boolean(hints?.newsletterSubscribed),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    } else if (isOwnerAdmin && existingRole !== 'admin') {
-      await updateDoc(userRef, {
-        role: 'admin',
-        updatedAt: serverTimestamp(),
-      });
-    } else if (hints?.fullName || hints?.preferredLanguage !== undefined || hints?.newsletterSubscribed !== undefined) {
-      await updateDoc(userRef, {
-        displayName: safeName.slice(0, 120),
-        preferredLanguage: hints.preferredLanguage ?? existingLang,
-        newsletterSubscribed:
-          hints.newsletterSubscribed !== undefined ? Boolean(hints.newsletterSubscribed) : existingNewsletter,
-        updatedAt: serverTimestamp(),
-      });
-    }
+      const nextDisplayName = hints?.fullName ? safeDisplayName : existingDisplayName;
+      const nextLang: Locale =
+        hints?.preferredLanguage !== undefined ? hints.preferredLanguage : existingLang;
+      const nextNewsletter =
+        hints?.newsletterSubscribed !== undefined
+          ? Boolean(hints.newsletterSubscribed)
+          : existingNewsletter;
+      const nextRole: AppRole = isOwnerAdmin ? 'admin' : existingRole;
+
+      if (!isValidUserPublicData(d, uid)) {
+        // Canonicalize legacy/incomplete documents while preserving an existing Timestamp createdAt.
+        if (isOwnerAdmin && d.createdAt instanceof Timestamp) {
+          tx.set(userRef, {
+            uid,
+            displayName: nextDisplayName,
+            role: nextRole,
+            preferredLanguage: nextLang,
+            newsletterSubscribed: nextNewsletter,
+            createdAt: d.createdAt,
+            updatedAt: serverTimestamp(),
+          });
+        }
+        return;
+      }
+
+      const updates: Record<string, unknown> = {};
+      if (isOwnerAdmin && existingRole !== 'admin') {
+        updates.role = 'admin';
+      }
+      if (hints?.fullName && nextDisplayName !== existingDisplayName) {
+        updates.displayName = nextDisplayName;
+      }
+      if (hints?.preferredLanguage !== undefined && nextLang !== existingLang) {
+        updates.preferredLanguage = nextLang;
+      }
+      if (hints?.newsletterSubscribed !== undefined && nextNewsletter !== existingNewsletter) {
+        updates.newsletterSubscribed = nextNewsletter;
+      }
+
+      if (Object.keys(updates).length > 0) {
+        updates.updatedAt = serverTimestamp();
+        tx.update(userRef, updates);
+      }
+    });
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, `users/${uid}`);
   }
 
   const privateRef = doc(db, 'users', uid, 'private', 'info');
   try {
-    const privSnap = await getDoc(privateRef);
-    if (!privSnap.exists()) {
-      const privPayload: Record<string, unknown> = {
-        uid,
-        fullName: safeName,
-        email,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      };
-      if (safePhone) {
-        privPayload.phone = safePhone;
+    await runTransaction(db, async (tx) => {
+      const privSnap = await tx.get(privateRef);
+      if (!privSnap.exists()) {
+        const privPayload: Record<string, unknown> = {
+          uid,
+          fullName: safeName,
+          email,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        };
+        if (safePhone) {
+          privPayload.phone = safePhone;
+        }
+        tx.set(privateRef, privPayload);
+        return;
       }
-      await setDoc(privateRef, privPayload);
-    } else if (hints?.fullName || hints?.phone !== undefined) {
-      const updates: Record<string, unknown> = {
-        fullName: safeName,
-        email,
-        updatedAt: serverTimestamp(),
-      };
-      if (safePhone) {
+
+      const p = privSnap.data() as Record<string, unknown>;
+      const updates: Record<string, unknown> = {};
+
+      if (hints?.fullName && p.fullName !== safeName) {
+        updates.fullName = safeName;
+      }
+      if (p.email !== email) {
+        updates.email = email;
+      }
+      if (hints?.clearPhone && 'phone' in p) {
+        updates.phone = deleteField();
+      } else if (safePhone && p.phone !== safePhone) {
         updates.phone = safePhone;
       }
-      await updateDoc(privateRef, updates);
-    }
+
+      if (Object.keys(updates).length > 0) {
+        updates.updatedAt = serverTimestamp();
+        tx.update(privateRef, updates);
+      }
+    });
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, `users/${uid}/private/info`);
   }
@@ -351,17 +432,48 @@ export async function syncFirebaseUserDocuments(
   if (isOwnerAdmin) {
     const adminRef = doc(db, 'admins', uid);
     try {
-      const adminSnap = await getDoc(adminRef);
-      if (!adminSnap.exists()) {
-        await setDoc(adminRef, {
-          uid,
-          email,
-          role: 'admin',
-          createdAt: serverTimestamp(),
-        });
-      }
+      await runTransaction(db, async (tx) => {
+        const adminSnap = await tx.get(adminRef);
+        if (!adminSnap.exists()) {
+          tx.set(adminRef, {
+            uid,
+            email,
+            role: 'admin',
+            createdAt: serverTimestamp(),
+          });
+        }
+      });
     } catch {
       // /admins record creation is strictly guarded by isAdmin()
+    }
+  }
+}
+
+export async function syncFirebaseUserDocuments(
+  fbUser: FirebaseUser,
+  hints?: {
+    fullName?: string;
+    phone?: string;
+    clearPhone?: boolean;
+    preferredLanguage?: Locale;
+    newsletterSubscribed?: boolean;
+  },
+): Promise<void> {
+  if (!fbUser.emailVerified || !fbUser.email) {
+    return;
+  }
+  const uid = fbUser.uid;
+  const previous = inFlightUserSync.get(uid) ?? Promise.resolve();
+  const current = previous
+    .catch(() => {})
+    .then(() => runSyncFirebaseUserDocuments(fbUser, hints));
+
+  inFlightUserSync.set(uid, current);
+  try {
+    await current;
+  } finally {
+    if (inFlightUserSync.get(uid) === current) {
+      inFlightUserSync.delete(uid);
     }
   }
 }
@@ -639,28 +751,14 @@ export async function updateOwnSupabaseProfile(
 
   await updateProfile(currentFb, { displayName: cleanName }).catch(() => {});
 
-  if (currentFb.emailVerified) {
+  if (currentFb.emailVerified && currentFb.uid === userId) {
     await syncFirebaseUserDocuments(currentFb, {
       fullName: cleanName,
       phone: cleanPhone,
+      clearPhone: !cleanPhone,
       preferredLanguage: updates.preferredLanguage,
       newsletterSubscribed: updates.newsletterSubscribed,
     });
-  }
-
-  // Ensure /users/{uid}/private/info phone clears if emptied
-  const privRef = doc(db, 'users', userId, 'private', 'info');
-  try {
-    const snap = await getDoc(privRef);
-    if (snap.exists()) {
-      await updateDoc(privRef, {
-        fullName: cleanName,
-        phone: cleanPhone,
-        updatedAt: serverTimestamp(),
-      });
-    }
-  } catch (err) {
-    handleFirestoreError(err, OperationType.UPDATE, `users/${userId}/private/info`);
   }
 }
 

@@ -25,6 +25,9 @@ const OurWorkPage = lazy(() =>
 const PlatformPage = lazy(() =>
   import('./pages/PlatformPage.tsx').then((m) => ({ default: m.PlatformPage })),
 );
+const MwalimuHubProductPage = lazy(() =>
+  import('./pages/MwalimuHubProductPage.tsx').then((m) => ({ default: m.MwalimuHubProductPage })),
+);
 const TeachersInTechPage = lazy(() =>
   import('./pages/TeachersInTechPage.tsx').then((m) => ({ default: m.TeachersInTechPage })),
 );
@@ -132,6 +135,7 @@ function AppRoutes() {
       <Route path="leadership" element={<LeadershipPage />} />
       <Route path="our-work" element={<OurWorkPage />} />
       <Route path="platform" element={<PlatformPage settings={settings} />} />
+      <Route path="products/mwalimu-hub" element={<MwalimuHubProductPage settings={settings} />} />
       <Route path="teachers-in-tech" element={<TeachersInTechPage />} />
       <Route path="teachers-with-ideas" element={<TeachersWithIdeasPage />} />
       <Route path="learning" element={<LearningPage />} />
@@ -190,6 +194,10 @@ function AppRoutes() {
           <Route path="/leadership" element={<LegacyPathRedirect subPath="/leadership" />} />
           <Route path="/our-work" element={<LegacyPathRedirect subPath="/our-work" />} />
           <Route path="/platform" element={<LegacyPathRedirect subPath="/platform" />} />
+          <Route
+            path="/products/mwalimu-hub"
+            element={<LegacyPathRedirect subPath="/products/mwalimu-hub" />}
+          />
           <Route path="/teachers-in-tech" element={<LegacyPathRedirect subPath="/teachers-in-tech" />} />
           <Route path="/teachers-with-ideas" element={<LegacyPathRedirect subPath="/teachers-with-ideas" />} />
           <Route path="/learning" element={<LegacyPathRedirect subPath="/learning" />} />

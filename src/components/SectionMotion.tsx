@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUp, ArrowUpRight, LayoutGrid, X } from 'lucide-react';
+import { useNetworkProfile } from '../hooks/useNetworkProfile.ts';
 
 export function RevealBlock({
   children,
@@ -11,7 +12,7 @@ export function RevealBlock({
   className?: string;
   delay?: number;
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const { shouldReduceMotion } = useNetworkProfile();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
@@ -19,10 +20,10 @@ export function RevealBlock({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.32, delay: Math.min(delay, 0.16), ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -31,36 +32,53 @@ export function RevealBlock({
 }
 
 /**
- * Scroll-linked vertical parallax container inspired by editorial showcase choreography.
- * Uses GPU-only transforms (y & scale) for effortless, lag-free scrolling.
+ * Scroll-linked vertical parallax container for desktop fast-network viewers.
+ * Falls back to a static framed container on mobile, Save-Data, or reduced motion.
  */
-export function ParallaxFrame({
+function DesktopParallaxInner({
   children,
   className = '',
-  offset = 36,
+  offset = 24,
 }: {
   children: React.ReactNode;
   className?: string;
   offset?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
   const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.06, 1.01, 1.05]);
 
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div
-        style={shouldReduceMotion ? undefined : { y, scale }}
-        className="w-full h-full will-change-transform"
-      >
+      <motion.div style={{ y }} className="w-full h-full">
         {children}
       </motion.div>
     </div>
+  );
+}
+
+export function ParallaxFrame({
+  children,
+  className = '',
+  offset = 24,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  offset?: number;
+}) {
+  const { shouldReduceMotion, isLargeScreen } = useNetworkProfile();
+
+  if (shouldReduceMotion || !isLargeScreen) {
+    return <div className={`overflow-hidden ${className}`}>{children}</div>;
+  }
+
+  return (
+    <DesktopParallaxInner className={className} offset={offset}>
+      {children}
+    </DesktopParallaxInner>
   );
 }
 
@@ -72,8 +90,8 @@ export interface ChapterItem {
 }
 
 /**
- * Windows Media Player / Semantic Zoom inspired bookmarks navigator.
- * Zooms out cleanly so readers can pick a section letter/index and jump straight there.
+ * Semantic Zoom inspired bookmarks navigator.
+ * Uses light transitions and skips backdrop blur on slow connections.
  */
 export function BookmarkZoomOverlay({
   open,
@@ -91,7 +109,7 @@ export function BookmarkZoomOverlay({
   locale?: 'en' | 'sw';
 }) {
   const isSw = locale === 'sw';
-  const shouldReduceMotion = useReducedMotion();
+  const { isLowBandwidth, shouldReduceMotion } = useNetworkProfile();
 
   useEffect(() => {
     if (!open) return;
@@ -105,7 +123,6 @@ export function BookmarkZoomOverlay({
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const key = e.key.toUpperCase();
-      // Support jumping via number keys (1-9) or section letter
       const numIdx = Number(key);
       if (/^[1-9]$/.test(key) && numIdx >= 1 && numIdx <= chapters.length) {
         e.preventDefault();
@@ -139,16 +156,18 @@ export function BookmarkZoomOverlay({
           aria-label={isSw ? 'Alamisho za ukurasa' : 'Page bookmarks'}
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0.08 : 0.18, ease: [0.22, 1, 0.36, 1] }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#07152B]/94 backdrop-blur-md flex flex-col overflow-y-auto no-scrollbar"
+          className={`fixed inset-0 z-50 bg-[#07152B]/96 flex flex-col overflow-y-auto no-scrollbar ${
+            isLowBandwidth ? '' : 'backdrop-blur-sm'
+          }`}
         >
           <motion.div
-            initial={shouldReduceMotion ? false : { scale: 1.07, opacity: 0, y: 12 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0, y: -8 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: shouldReduceMotion ? 0.08 : 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 my-auto space-y-8 sm:space-y-10"
           >
@@ -184,20 +203,13 @@ export function BookmarkZoomOverlay({
                 const letter = (ch.letter || ch.label.charAt(0)).toUpperCase();
                 const num = String(idx + 1).padStart(2, '0');
                 return (
-                  <motion.button
+                  <button
                     key={ch.id}
                     type="button"
-                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{
-                      duration: 0.28,
-                      delay: shouldReduceMotion ? 0 : idx * 0.03,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
                     onClick={() => onSelect(ch.id)}
-                    className={`group text-left p-5 sm:p-6 rounded-2xl transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[145px] sm:min-h-[175px] focus-visible:outline-2 focus-visible:outline-cyan-300 ${
+                    className={`group text-left p-5 sm:p-6 rounded-2xl transition-colors duration-150 cursor-pointer flex flex-col justify-between min-h-[145px] sm:min-h-[175px] focus-visible:outline-2 focus-visible:outline-cyan-300 ${
                       isActive
-                        ? 'bg-[#06B6D4] text-[#07152B] shadow-xl shadow-cyan-500/20'
+                        ? 'bg-[#06B6D4] text-[#07152B]'
                         : 'bg-white/[0.06] hover:bg-white/[0.14] text-white'
                     }`}
                   >
@@ -244,7 +256,7 @@ export function BookmarkZoomOverlay({
                         </p>
                       )}
                     </div>
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>

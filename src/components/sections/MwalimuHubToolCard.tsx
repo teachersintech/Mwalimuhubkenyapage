@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ClipboardList, ExternalLink, Settings } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { isAdminRole } from '../../lib/supabase/auth.ts';
+import { DEFAULT_MWALIMU_HUB_TOOL_URL } from '../../lib/supabase/config.ts';
 import { useLanguage } from '../../i18n/LanguageContext.tsx';
 import { trackEvent } from '../../lib/analytics.ts';
 import type { SiteSettingsPublic } from '../../types/database.ts';
@@ -15,7 +16,7 @@ export function MwalimuHubToolCard({ settings }: MwalimuHubToolCardProps) {
   const { roles } = useAuth();
   const isAdmin = isAdminRole(roles);
   const isSw = locale === 'sw';
-  const toolUrl = settings.externalPlatformUrl?.trim();
+  const toolUrl = settings.externalPlatformUrl?.trim() || DEFAULT_MWALIMU_HUB_TOOL_URL;
   const openNewTab = settings.externalPlatformOpenNewTab !== false;
 
   const features = isSw

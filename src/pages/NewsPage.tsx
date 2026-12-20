@@ -3,8 +3,9 @@ import { Search } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
 import { fetchPublishedArticles } from '../lib/public-data.ts';
+import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { ArticleCard } from '../components/cards/ArticleCard.tsx';
-import { PageHeader } from '../components/sections/PageHeader.tsx';
+import { EditorialPageBanner } from '../components/sections/EditorialPageBanner.tsx';
 import { EmptyState } from '../components/sections/EmptyState.tsx';
 import { PageContainer, SkeletonCard } from '../components/ui/index.ts';
 import type { ArticleRecord } from '../types/database.ts';
@@ -43,10 +44,16 @@ export function NewsPage() {
   }, [articles, category, search]);
 
   return (
-    <PageContainer maxWidth="6xl" className="space-y-10">
-      <PageHeader title={t.nav.news} description={t.sections.newsSub} />
+    <div className="bg-[#F4F7FB]">
+      <EditorialPageBanner
+        eyebrow={locale === 'sw' ? 'Habari na Uchambuzi' : 'News & Insights'}
+        title={t.nav.news}
+        description={t.sections.newsSub}
+        imageSrc={GENERATED_MEDIA.documentStudio}
+      />
 
-      <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 sm:p-6">
+      <PageContainer maxWidth="6xl" className="space-y-10">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
         <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
           {locale === 'sw'
             ? 'Tumia vichujio vilivyo hapa chini kuchagua matangazo rasmi, uchambuzi wa elimu na AI, taarifa za matukio, au habari za jumuiya. Kila makala imeandikwa ili kuwapa walimu, wakuu wa shule, na wazazi uelewa ulio wazi na wa vitendo.'
@@ -107,6 +114,7 @@ export function NewsPage() {
           ))}
         </div>
       )}
-    </PageContainer>
+      </PageContainer>
+    </div>
   );
 }

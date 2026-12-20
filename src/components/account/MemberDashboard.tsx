@@ -32,6 +32,7 @@ import {
   updateOwnSupabaseProfile,
   updateSupabasePassword,
 } from '../../lib/supabase/auth.ts';
+import { DEFAULT_MWALIMU_HUB_TOOL_URL } from '../../lib/supabase/config.ts';
 import {
   cancelOwnPendingRegistration,
   createPrivateSignedUrl,
@@ -91,7 +92,7 @@ export function MemberDashboard({
   const isSw = locale === 'sw';
   const effectiveEmail = user?.email ?? fallbackUser?.email ?? '';
   const effectiveDisplayName = profile?.fullName || fallbackUser?.displayName || effectiveEmail;
-  const toolUrl = settings?.externalPlatformUrl?.trim();
+  const toolUrl = settings?.externalPlatformUrl?.trim() || DEFAULT_MWALIMU_HUB_TOOL_URL;
   const toolNewTab = settings?.externalPlatformOpenNewTab !== false;
 
   const safeInitial = VALID_SECTIONS.has(initialSection) ? initialSection : 'overview';

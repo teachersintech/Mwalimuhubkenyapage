@@ -4,8 +4,10 @@ import { ArrowRight, Calendar, List, Search } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
 import { fetchPublishedEvents } from '../lib/public-data.ts';
+import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { EventCard } from '../components/cards/EventCard.tsx';
-import { PageHeader } from '../components/sections/PageHeader.tsx';
+import { EditorialPageBanner } from '../components/sections/EditorialPageBanner.tsx';
+import { VideoFeatureCard } from '../components/VideoFeatureCard.tsx';
 import { EmptyState } from '../components/sections/EmptyState.tsx';
 import { PageContainer, SkeletonCard } from '../components/ui/index.ts';
 import type { EventRecord } from '../types/database.ts';
@@ -79,23 +81,45 @@ export function EventsPage() {
     setQueryText('');
   };
 
-  return (
-    <PageContainer maxWidth="7xl" className="space-y-8">
-      <PageHeader title={t.nav.events} description={t.sections.eventsSub} />
+  const featuredVideoEvent = useMemo(
+    () => events.find((e) => Boolean(e.videoUrl?.trim())),
+    [events],
+  );
 
-      <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+  return (
+    <div className="bg-[#F4F7FB]">
+      <EditorialPageBanner
+        eyebrow={locale === 'sw' ? 'Makongamano na Warsha' : 'Workshops & Convenings'}
+        title={t.nav.events}
+        description={t.sections.eventsSub}
+        imageSrc={GENERATED_MEDIA.summitNairobi}
+      >
+        <Link
+          to={localizedPath('/contact')}
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold rounded-lg transition-colors min-h-[44px]"
+        >
+          <span>{locale === 'sw' ? 'Uliza kuhusu ushiriki wa shule' : 'Ask about school group attendance'}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </EditorialPageBanner>
+
+      <PageContainer maxWidth="7xl" className="space-y-8">
+      {featuredVideoEvent && featuredVideoEvent.videoUrl && (
+        <VideoFeatureCard
+          posterSrc={featuredVideoEvent.imageUrl || GENERATED_MEDIA.summitNairobi}
+          posterAlt={pickText(featuredVideoEvent.titleEn, featuredVideoEvent.titleSw)}
+          title={pickText(featuredVideoEvent.titleEn, featuredVideoEvent.titleSw)}
+          caption={pickText(featuredVideoEvent.descriptionEn, featuredVideoEvent.descriptionSw)}
+          videoUrl={featuredVideoEvent.videoUrl}
+        />
+      )}
+
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
           {locale === 'sw'
             ? 'Kila tukio linaeleza wazi ikiwa ni la ana kwa ana, mtandaoni, au mseto, pamoja na tarehe, mahali, na mwongozo wa usajili. Baada ya kuhifadhi tiketi kupitia akaunti yako, unapata uthibitisho wa kidijitali na msimbo wa QR kwa ajili ya kuingia kwa urahisi.'
             : 'Every listing clearly shows whether a session is in-person, virtual, or hybrid, along with its schedule, venue, and registration details. When you book through your member account, your ticket is saved with a QR pass for smooth check-in on the day.'}
         </p>
-        <Link
-          to={localizedPath('/contact')}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline whitespace-nowrap shrink-0"
-        >
-          <span>{locale === 'sw' ? 'Uliza kuhusu ushiriki wa shule' : 'Ask about school group attendance'}</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
       </div>
 
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -252,6 +276,7 @@ export function EventsPage() {
           ))}
         </div>
       )}
-    </PageContainer>
+      </PageContainer>
+    </div>
   );
 }

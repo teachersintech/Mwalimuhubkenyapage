@@ -27,6 +27,7 @@ import {
   fetchPublishedEvents,
 } from '../lib/public-data.ts';
 import { GENERATED_MEDIA } from '../data/previewContent.ts';
+import { SHARP_MINDS_DEPARTMENTS } from '../data/sharpMindsCatalogue.ts';
 import { buildTeachersWithIdeasMailto, OFFICIAL_EMAILS } from '../lib/ecosystem.ts';
 import { trackEvent } from '../lib/analytics.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
@@ -98,41 +99,56 @@ export function HomePage({ settings }: HomePageProps) {
           icon: Building2,
           name: 'Hart Technologies',
           role: 'Kampuni Mama ya Teknolojia',
-          desc: 'Kampuni mama ya teknolojia iliyounda Mwalimu Hub na kuanzisha mpango wa Teachers in Tech. Inabuni mifumo ya kidijitali inayojibu changamoto halisi za shule na jamii za elimu.',
-          to: '/about',
+          desc: 'Inabuni mifumo ya kidijitali na kuongoza Mwalimu Hub na Teachers in Tech.',
+          to: '/about#who-powers-us',
           cta: 'Kuhusu Hart Technologies',
+          image: GENERATED_MEDIA.codingWorkshop,
+          imageAlt: 'Wasanidi programu na walimu wakishirikiana katika warsha ya teknolojia',
+          objectPos: 'object-center',
         },
         {
           icon: Laptop,
           name: 'Mwalimu Hub',
           role: 'Bidhaa Kuu ya Shule',
-          desc: 'Mfumo wa kidijitali wa usimamizi wa shule na kujifunza ulioundwa kwa shule za Kenya—ukirahisisha rekodi za wanafunzi, tathmini za CBC/CBE, kadi za ripoti, ratiba na uendeshaji wa kila siku.',
-          to: '/platform',
+          desc: 'Usimamizi wa wanafunzi, alama za CBC/CBE, kadi za ripoti na ratiba za shule.',
+          to: '/products/mwalimu-hub',
           cta: 'Chunguza Mwalimu Hub',
+          image: GENERATED_MEDIA.academicPlatform,
+          imageAlt: 'Mazingira ya kidijitali ya usimamizi wa shule ya Mwalimu Hub',
+          objectPos: 'object-center',
         },
         {
           icon: Cpu,
           name: 'Teachers in Tech',
           role: 'Mpango wa Maendeleo ya Walimu',
-          desc: 'Mpango wa vitendo unaowawezesha walimu kwa ujuzi wa kidijitali, uelewa wa AI na mbinu za kisasa za ufundishaji—ukiendeshwa kwa ushirikiano wa Hart Technologies na Sentima Limited.',
+          desc: 'Ujuzi wa kidijitali na uelewa wa AI kwa walimu—na Hart Technologies na Sentima.',
           to: '/teachers-in-tech',
           cta: 'Jiunge na Mpango',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          imageAlt: 'Mwalimu wa Kenya akifundisha misingi ya AI darasani',
+          objectPos: 'object-top',
         },
         {
           icon: BookOpen,
           name: 'Sharp Minds Skills & Learning',
           role: 'Huduma ya Mafunzo ya Mtandaoni',
-          desc: 'Jukwaa la kujifunza mtandaoni linalounganisha wanafunzi na waelimishaji waliothibitishwa katika Kiingereza, mawasiliano, uandishi wa kitaaluma, ujuzi wa kidijitali na AI.',
+          desc: 'Kiingereza, uandishi, ujuzi wa kidijitali na AI mtandaoni kupitia Google Meet.',
           to: '/learning',
           cta: 'Gundua Kozi',
+          image: GENERATED_MEDIA.sharpMindsOnline,
+          imageAlt: 'Mwanafunzi akihudhuria kipindi cha mtandaoni cha Sharp Minds',
+          objectPos: 'object-top',
         },
         {
           icon: Handshake,
           name: 'Sentima Limited',
           role: 'Mshirika wa Teachers in Tech',
-          desc: 'Mshirika wa kimkakati anayesaidia kukuza na kuimarisha mpango wa Teachers in Tech. Ili kudumisha uwazi, Sentima Limited ni mshirika wa mpango huu na haimiliki jukwaa la Mwalimu Hub.',
+          desc: 'Mshirika wa mpango wa Teachers in Tech; haimiliki jukwaa la Mwalimu Hub.',
           to: '/partners',
           cta: 'Tazama Ushirikiano',
+          image: GENERATED_MEDIA.summitNairobi,
+          imageAlt: 'Kongamano la ushirikiano wa elimu jijini Nairobi',
+          objectPos: 'object-center',
         },
       ]
     : [
@@ -140,41 +156,56 @@ export function HomePage({ settings }: HomePageProps) {
           icon: Building2,
           name: 'Hart Technologies',
           role: 'Parent Technology Company',
-          desc: 'The parent technology company behind Mwalimu Hub and founding organisation of Teachers in Tech. It builds practical digital platforms rooted in the everyday realities of Kenyan schools.',
-          to: '/about',
+          desc: 'Parent company behind Mwalimu Hub, building practical software for Kenyan schools.',
+          to: '/about#who-powers-us',
           cta: 'About Hart Technologies',
+          image: GENERATED_MEDIA.codingWorkshop,
+          imageAlt: 'Kenyan technologists collaborating in a digital workshop',
+          objectPos: 'object-center',
         },
         {
           icon: Laptop,
           name: 'Mwalimu Hub',
           role: 'Flagship School Platform',
-          desc: 'A digital school management and learning platform designed around Kenyan schools, teachers, learners, and administrators—uniting CBC/CBE assessments, report cards, merit lists, and school operations.',
-          to: '/platform',
+          desc: 'Learner records, CBC/CBE marks, report cards, merit lists, and school operations.',
+          to: '/products/mwalimu-hub',
           cta: 'Explore Mwalimu Hub',
+          image: GENERATED_MEDIA.academicPlatform,
+          imageAlt: 'Mwalimu Hub digital school management preview',
+          objectPos: 'object-center',
         },
         {
           icon: Cpu,
           name: 'Teachers in Tech',
           role: 'Teacher PD Programme',
-          desc: 'An education technology and professional development programme powered by Hart Technologies and Sentima Limited, equipping educators with practical digital fluency and responsible AI literacy.',
+          desc: 'Practical digital skills and AI literacy powered with Sentima Limited.',
           to: '/teachers-in-tech',
           cta: 'Explore Programme',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          imageAlt: 'Kenyan educator introducing AI concepts in class',
+          objectPos: 'object-top',
         },
         {
           icon: BookOpen,
           name: 'Sharp Minds Skills & Learning',
           role: 'Online-First Learning',
-          desc: 'An online-first learning service delivered by verified educators, covering English communication, academic and professional writing, digital skills, AI literacy, and career pathways.',
+          desc: 'English, writing, digital skills, and AI coaching delivered via Google Meet.',
           to: '/learning',
           cta: 'Discover Courses',
+          image: GENERATED_MEDIA.sharpMindsOnline,
+          imageAlt: 'Kenyan student in an online Sharp Minds tutoring session',
+          objectPos: 'object-top',
         },
         {
           icon: Handshake,
           name: 'Sentima Limited',
           role: 'Programme Partner',
-          desc: 'A strategic partner working alongside Hart Technologies to grow the Teachers in Tech programme. For clarity, Sentima Limited is a programme partner and does not own Mwalimu Hub.',
+          desc: 'Strategic partner for Teachers in Tech. Does not own Mwalimu Hub.',
           to: '/partners',
           cta: 'View Partnership',
+          image: GENERATED_MEDIA.summitNairobi,
+          imageAlt: 'Kenyan education partners convening in Nairobi',
+          objectPos: 'object-center',
         },
       ];
 
@@ -183,86 +214,126 @@ export function HomePage({ settings }: HomePageProps) {
         {
           icon: Bot,
           label: 'Roboti',
-          desc: 'Vifaa na mifumo ya otomatiki inayotatua changamoto za shuleni au katika jamii.',
+          desc: 'Mifumo ya otomatiki kwa changamoto za shule na jamii.',
+          image: GENERATED_MEDIA.teachersRobotics,
+          objectPos: 'object-top',
         },
         {
           icon: Code2,
           label: 'Programu & Apps',
-          desc: 'Zana za simu au wavuti zinazorahisisha kujifunza, tathmini au mawasiliano ya shule.',
+          desc: 'Zana za simu au wavuti za kurahisisha kujifunza.',
+          image: GENERATED_MEDIA.codingWorkshop,
+          objectPos: 'object-center',
         },
         {
           icon: Sparkles,
           label: 'Akili Bandia (AI)',
-          desc: 'Ufumbuzi wa AI unaowajibika kusaidia walimu, wanafunzi na ujifunzaji jumuishi.',
+          desc: 'Suluhu za AI zinazowajibika kusaidia darasa na mwalimu.',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          objectPos: 'object-top',
         },
         {
           icon: BookOpenCheck,
           label: 'Rasilimali za Kidijitali',
-          desc: 'Masomo shirikishi, miongozo na nyenzo za kujifunzia zinazoendana na mtaala.',
+          desc: 'Masomo shirikishi na miongozo inayoendana na mtaala.',
+          image: GENERATED_MEDIA.grade9EnglishStudy,
+          objectPos: 'object-top',
         },
         {
           icon: Accessibility,
           label: 'Teknolojia Saidizi',
-          desc: 'Ubunifu unaowawezesha wanafunzi wenye mahitaji maalum kujifunza bila vikwazo.',
+          desc: 'Zana jumuishi kwa wanafunzi wenye mahitaji maalum.',
+          image: GENERATED_MEDIA.parentTeacherMeeting,
+          objectPos: 'object-top',
         },
         {
           icon: FlaskConical,
           label: 'Sayansi & Uhandisi',
-          desc: 'Miradi ya vitendo inayounganisha nadharia ya darasani na suluhu za maisha halisi.',
+          desc: 'Miradi ya vitendo inayounganisha nadharia na maisha halisi.',
+          image: GENERATED_MEDIA.schoolScienceLab,
+          objectPos: 'object-center',
         },
         {
           icon: Gamepad2,
           label: 'Michezo ya Kielimu',
-          desc: 'Michezo bunifu inayoongeza udadisi, ushiriki wa wanafunzi na uelewa wa masomo.',
+          desc: 'Michezo bunifu inayoongeza udadisi na ushiriki.',
+          image: GENERATED_MEDIA.digitalEd,
+          objectPos: 'object-center',
         },
         {
           icon: Lightbulb,
           label: 'Ufundishaji Bunifu',
-          desc: 'Mbinu mpya za darasani zinazochanganya uzoefu wa mwalimu na teknolojia rahisi.',
+          desc: 'Mbinu mpya zinazochanganya ualimu na teknolojia rahisi.',
+          image: GENERATED_MEDIA.teacherDev,
+          objectPos: 'object-top',
         },
       ]
     : [
         {
           icon: Bot,
           label: 'Robotics',
-          desc: 'Automation prototypes and practical builds addressing everyday school or community needs.',
+          desc: 'Automation builds solving everyday school or community needs.',
+          image: GENERATED_MEDIA.teachersRobotics,
+          objectPos: 'object-top',
         },
         {
           icon: Code2,
           label: 'Software & Apps',
-          desc: 'Mobile or web applications that simplify revision, classroom tracking, or school workflows.',
+          desc: 'Web or mobile tools for revision and school workflows.',
+          image: GENERATED_MEDIA.codingWorkshop,
+          objectPos: 'object-center',
         },
         {
           icon: Sparkles,
           label: 'Artificial Intelligence',
-          desc: 'Responsible AI-supported ideas that strengthen lesson support, feedback, and inclusion.',
+          desc: 'Responsible AI supporting lessons, feedback, and inclusion.',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          objectPos: 'object-top',
         },
         {
           icon: BookOpenCheck,
           label: 'Digital Learning Resources',
-          desc: 'Interactive lessons, visual guides, and curriculum-aligned classroom resources.',
+          desc: 'Interactive lessons and curriculum-aligned study guides.',
+          image: GENERATED_MEDIA.grade9EnglishStudy,
+          objectPos: 'object-top',
         },
         {
           icon: Accessibility,
           label: 'Assistive Technology',
-          desc: 'Inclusive tools thoughtfully built for learners with diverse accessibility needs.',
+          desc: 'Inclusive tools built for diverse accessibility needs.',
+          image: GENERATED_MEDIA.parentTeacherMeeting,
+          objectPos: 'object-top',
         },
         {
           icon: FlaskConical,
           label: 'Science & Engineering',
-          desc: 'Hands-on prototypes connecting classroom concepts with real-world problem solving.',
+          desc: 'Hands-on prototypes turning theory into real solutions.',
+          image: GENERATED_MEDIA.schoolScienceLab,
+          objectPos: 'object-center',
         },
         {
           icon: Gamepad2,
           label: 'Educational Games',
-          desc: 'Playful learning experiences that spark curiosity, collaboration, and retention.',
+          desc: 'Playful experiences sparking curiosity and retention.',
+          image: GENERATED_MEDIA.digitalEd,
+          objectPos: 'object-center',
         },
         {
           icon: Lightbulb,
           label: 'Innovative Teaching',
-          desc: 'Creative teaching methods that pair strong pedagogy with accessible classroom tech.',
+          desc: 'Creative methods pairing pedagogy with accessible tech.',
+          image: GENERATED_MEDIA.teacherDev,
+          objectPos: 'object-top',
         },
       ];
+
+  const sharpMindsDeptMedia: Record<string, { image: string; objectPos: string }> = {
+    'academic-learning': { image: GENERATED_MEDIA.grade9EnglishStudy, objectPos: 'object-top' },
+    'language-communication': { image: GENERATED_MEDIA.youthPresentation, objectPos: 'object-top' },
+    'digital-ai-skills': { image: GENERATED_MEDIA.aiClassroomIntro, objectPos: 'object-top' },
+    'document-studio': { image: GENERATED_MEDIA.documentStudio, objectPos: 'object-center' },
+    'educator-development': { image: GENERATED_MEDIA.teacherDev, objectPos: 'object-top' },
+  };
 
   const chapters = isSw
     ? [
@@ -447,27 +518,36 @@ export function HomePage({ settings }: HomePageProps) {
                 <RevealBlock key={entity.name} className="h-full">
                   <Link
                     to={localizedPath(entity.to)}
-                    className="group h-full bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#2563EB] rounded-2xl p-6 flex flex-col gap-3 transition-all"
+                    className="group h-full bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#2563EB] rounded-2xl overflow-hidden flex flex-col transition-all"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    <div className="aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-200/70">
+                      <SafeImage
+                        src={entity.image}
+                        alt={entity.imageAlt}
+                        className={`w-full h-full object-cover ${entity.objectPos} transition-transform duration-300 group-hover:scale-[1.03]`}
+                      />
                     </div>
-                    <div className="space-y-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                        {entity.role}
-                      </p>
-                      <h3 className="font-display text-lg font-bold text-[#102B55] group-hover:text-[#2563EB] transition-colors">
+                    <div className="p-5 flex-1 flex flex-col gap-2.5">
+                      <div className="flex items-center gap-2 text-[#2563EB]">
+                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] truncate">
+                          {entity.role}
+                        </p>
+                      </div>
+                      <h3 className="font-display text-lg font-bold text-[#102B55] group-hover:text-[#2563EB] transition-colors leading-snug">
                         {entity.name}
                       </h3>
+                      <p className="text-sm text-[#475569] leading-relaxed flex-1 line-clamp-2">
+                        {entity.desc}
+                      </p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] pt-1">
+                        <span>{entity.cta}</span>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </span>
                     </div>
-                    <p className="text-sm text-[#475569] leading-relaxed flex-1">{entity.desc}</p>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] pt-1">
-                      <span>{entity.cta}</span>
-                      <ArrowRight
-                        className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
                   </Link>
                 </RevealBlock>
               );
@@ -632,23 +712,30 @@ export function HomePage({ settings }: HomePageProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {ideaTracks.map((track) => {
               const Icon = track.icon;
               return (
                 <div
                   key={track.label}
-                  className="bg-white border border-slate-200 rounded-xl p-5 space-y-2"
+                  className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-display text-sm font-bold text-[#102B55]">{track.label}</h3>
+                  <div className="aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
+                    <SafeImage
+                      src={track.image}
+                      alt={track.label}
+                      className={`w-full h-full object-cover ${track.objectPos} transition-transform duration-300 group-hover:scale-[1.03]`}
+                    />
                   </div>
-                  <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
-                    {track.desc}
-                  </p>
+                  <div className="p-4 space-y-1.5">
+                    <div className="flex items-center gap-2">
+                      <Icon className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                      <h3 className="font-display text-sm font-bold text-[#102B55]">{track.label}</h3>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed line-clamp-2">
+                      {track.desc}
+                    </p>
+                  </div>
                 </div>
               );
             })}
@@ -703,65 +790,52 @@ export function HomePage({ settings }: HomePageProps) {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {(isSw
-                ? [
-                    {
-                      title: 'Kiingereza na Mawasiliano',
-                      desc: 'Jenga ujasiri katika kuzungumza, kusikiliza na kuwasilisha mawazo yako kwa uwazi darasani au kazini.',
-                    },
-                    {
-                      title: 'Uandishi wa Kitaaluma na Kitaalamu',
-                      desc: 'Jifunze kupanga hoja, kuandika ripoti zilizo wazi, insha bora na mawasiliano rasmi ya kitaalamu.',
-                    },
-                    {
-                      title: 'Ujuzi wa Kidijitali na Uelewa wa AI',
-                      desc: 'Tumia zana za kidijitali na akili bandia kwa vitendo, tija na uwajibikaji katika masomo au kazi.',
-                    },
-                    {
-                      title: 'Kiingereza cha Kazi na Uhamiaji',
-                      desc: 'Maandalizi ya lugha na mawasiliano ya mahali pa kazi kwa fursa za kitaaluma za ndani na kimataifa.',
-                    },
-                  ]
-                : [
-                    {
-                      title: 'English & Communication Skills',
-                      desc: 'Build confident speaking, listening, and clear presentation habits for classrooms, interviews, and daily life.',
-                    },
-                    {
-                      title: 'Academic & Professional Writing',
-                      desc: 'Learn how to structure essays, write concise reports, and communicate ideas clearly in professional settings.',
-                    },
-                    {
-                      title: 'Digital Skills & AI Literacy',
-                      desc: 'Develop practical fluency with everyday digital tools and responsible AI workflows for study and teaching.',
-                    },
-                    {
-                      title: 'Career & Migration-Related English',
-                      desc: 'Targeted communication practice designed for career transitions, global teams, and migration pathways.',
-                    },
-                  ]
-              ).map((area) => (
-                <div
-                  key={area.title}
-                  className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-2">
-                    <h3 className="font-display text-base font-bold text-[#102B55]">{area.title}</h3>
-                    <p className="text-sm text-[#475569] leading-relaxed">{area.desc}</p>
-                  </div>
-                  <a
-                    href={`mailto:${OFFICIAL_EMAILS.info}?subject=${encodeURIComponent(`Course Enquiry: ${area.title}`)}`}
-                    onClick={() =>
-                      trackEvent('course_enquiry', { source: 'home_focus_card', area: area.title })
-                    }
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+              {SHARP_MINDS_DEPARTMENTS.map((dept) => {
+                const media = sharpMindsDeptMedia[dept.id] ?? {
+                  image: GENERATED_MEDIA.sharpMindsOnline,
+                  objectPos: 'object-center',
+                };
+                return (
+                  <Link
+                    key={dept.id}
+                    to={localizedPath('/learning')}
+                    className="group bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#2563EB] rounded-2xl overflow-hidden flex flex-col transition-colors"
                   >
-                    <span>{isSw ? 'Uliza Upatikanaji' : 'Enquire for Availability'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              ))}
+                    <div className="aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-200/70">
+                      <SafeImage
+                        src={media.image}
+                        alt={isSw ? dept.titleSw : dept.titleEn}
+                        className={`w-full h-full object-cover ${media.objectPos} transition-transform duration-300 group-hover:scale-[1.03]`}
+                      />
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <p className="font-mono text-[11px] font-bold text-[#2563EB]">
+                          {dept.code} · {dept.items.length}{' '}
+                          {dept.isServiceStudio
+                            ? isSw
+                              ? 'huduma'
+                              : 'services'
+                            : isSw
+                              ? 'programu'
+                              : 'programmes'}
+                        </p>
+                        <h3 className="font-display text-base font-bold text-[#102B55] group-hover:text-[#2563EB] transition-colors leading-snug">
+                          {isSw ? dept.titleSw : dept.titleEn}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed line-clamp-2">
+                          {isSw ? dept.descriptionSw : dept.descriptionEn}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                        <span>{isSw ? 'Chunguza' : 'Explore'}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           )}
         </div>

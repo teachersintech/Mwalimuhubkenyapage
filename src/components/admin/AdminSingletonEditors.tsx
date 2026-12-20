@@ -9,6 +9,7 @@ import {
   type CmsStatusValue,
 } from '../../lib/supabase/admin-cms.ts';
 import { DEFAULT_SITE_SETTINGS } from '../../data/previewContent.ts';
+import { DEFAULT_MWALIMU_HUB_TOOL_URL } from '../../lib/supabase/config.ts';
 import {
   BilingualField,
   ConfirmDialog,
@@ -330,7 +331,7 @@ export function SiteSettingsEditor({ onFeedback }: { onFeedback: (f: FeedbackSta
   const [supportEn, setSupportEn] = useState(DEFAULT_SITE_SETTINGS.supportMessageEn ?? '');
   const [supportSw, setSupportSw] = useState(DEFAULT_SITE_SETTINGS.supportMessageSw ?? '');
   const [logoUrl, setLogoUrl] = useState('');
-  const [platformUrl, setPlatformUrl] = useState('');
+  const [platformUrl, setPlatformUrl] = useState(DEFAULT_MWALIMU_HUB_TOOL_URL);
   const [platformOpenNewTab, setPlatformOpenNewTab] = useState(true);
   const [contactEmail, setContactEmail] = useState('');
   const [contactPhone, setContactPhone] = useState('');
@@ -351,7 +352,7 @@ export function SiteSettingsEditor({ onFeedback }: { onFeedback: (f: FeedbackSta
         setSupportEn(row.support_message_en ?? '');
         setSupportSw(row.support_message_sw ?? '');
         setLogoUrl(row.logo_url ?? '');
-        setPlatformUrl(row.external_platform_url ?? '');
+        setPlatformUrl(row.external_platform_url || DEFAULT_MWALIMU_HUB_TOOL_URL);
         setPlatformOpenNewTab(row.external_platform_open_new_tab !== false);
         setContactEmail(row.contact_email ?? '');
         setContactPhone(row.contact_phone ?? '');
@@ -467,7 +468,7 @@ export function SiteSettingsEditor({ onFeedback }: { onFeedback: (f: FeedbackSta
           <input
             id="settings-platform-url"
             type="url"
-            placeholder="https://your-mwalimu-hub-tool-url/login"
+            placeholder={DEFAULT_MWALIMU_HUB_TOOL_URL}
             value={platformUrl}
             onChange={(e) => setPlatformUrl(e.target.value)}
             className="w-full min-h-[42px] px-3 text-sm bg-white border border-slate-300 rounded-lg"

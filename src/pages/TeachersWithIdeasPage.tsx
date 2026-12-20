@@ -19,7 +19,7 @@ import { buildTeachersWithIdeasMailto, OFFICIAL_EMAILS } from '../lib/ecosystem.
 import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
 import { ParallaxFrame, RevealBlock } from '../components/SectionMotion.tsx';
-import { PageHeader } from '../components/sections/PageHeader.tsx';
+import { EditorialPageBanner } from '../components/sections/EditorialPageBanner.tsx';
 import { PageContainer } from '../components/ui/index.ts';
 
 export function TeachersWithIdeasPage() {
@@ -31,7 +31,7 @@ export function TeachersWithIdeasPage() {
     t.meta.teachersWithIdeasTitle,
     t.meta.teachersWithIdeasDesc,
     undefined,
-    { ogImage: GENERATED_MEDIA.digitalEd },
+    { ogImage: GENERATED_MEDIA.teachersRobotics },
   );
 
   const tracks = isSw
@@ -39,100 +39,116 @@ export function TeachersWithIdeasPage() {
         {
           icon: Bot,
           title: 'Roboti na Otomatiki',
-          detail:
-            'Timu zinaweza kubuni mifumo midogo ya roboti au otomatiki inayotatua changamoto za shuleni au nyumbani—kama vile usimamizi wa maji, mwanga, usafi au ulinzi wa mazingira.',
+          detail: 'Mifumo ya roboti na otomatiki kwa changamoto za shuleni au jamii.',
+          image: GENERATED_MEDIA.teachersRobotics,
+          objectPos: 'object-top',
         },
         {
           icon: Code2,
           title: 'Programu na Apps',
-          detail:
-            'Zana za simu au wavuti zinazorahisisha kujifunza, mazoezi ya marudio, mawasiliano ya walimu na wazazi, au usimamizi mwepesi wa shughuli za darasa.',
+          detail: 'Zana za simu au wavuti za kurahisisha kujifunza na utawala.',
+          image: GENERATED_MEDIA.codingWorkshop,
+          objectPos: 'object-center',
         },
         {
           icon: Sparkles,
           title: 'Akili Bandia (AI)',
-          detail:
-            'Ufumbuzi wa AI unaozingatia maadili na usalama ili kusaidia walimu kuelezea dhana ngumu, kutoa mazoezi yanayolingana na mwanafunzi, au kuimarisha ujifunzaji jumuishi.',
+          detail: 'Suluhu za AI zenye maadili zinazomsaidia mwalimu na mwanafunzi.',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          objectPos: 'object-top',
         },
         {
           icon: BookOpenCheck,
           title: 'Rasilimali za Kujifunzia za Kidijitali',
-          detail:
-            'Maudhui shirikishi, masomo ya picha, miongozo na nyenzo za kujifunzia zilizoundwa kulingana na mtaala na hali halisi ya wanafunzi wa Kenya.',
+          detail: 'Masomo shirikishi na miongozo inayoendana na mtaala wa Kenya.',
+          image: GENERATED_MEDIA.grade9EnglishStudy,
+          objectPos: 'object-top',
         },
         {
           icon: Accessibility,
           title: 'Teknolojia Saidizi',
-          detail:
-            'Ubunifu wenye huruma unaosaidia wanafunzi wenye mahitaji maalum ya kuona, kusikia, kujifunza au kutembea kushiriki kikamilifu darasani.',
+          detail: 'Ubunifu jumuishi kwa wanafunzi wenye mahitaji maalum darasani.',
+          image: GENERATED_MEDIA.parentTeacherMeeting,
+          objectPos: 'object-top',
         },
         {
           icon: FlaskConical,
           title: 'Sayansi na Uhandisi',
-          detail:
-            'Miradi ya vitendo inayovuka mipaka ya vitabu na kuunganisha dhana za sayansi, hisabati na uhandisi na suluhu zinazoweza kujaribiwa katika maisha halisi.',
+          detail: 'Miradi ya vitendo inayounganisha nadharia na suluhu halisi.',
+          image: GENERATED_MEDIA.schoolScienceLab,
+          objectPos: 'object-center',
         },
         {
           icon: Gamepad2,
           title: 'Michezo ya Kielimu',
-          detail:
-            'Michezo ya kidijitali au mseto inayogeza masomo magumu kuwa uzoefu wenye mvuto, ushirikiano, udadisi na kumbukumbu imara.',
+          detail: 'Michezo bunifu inayoongeza udadisi, ushiriki na uelewa.',
+          image: GENERATED_MEDIA.digitalEd,
+          objectPos: 'object-center',
         },
         {
           icon: Lightbulb,
           title: 'Mbinu Bunifu za Ufundishaji',
-          detail:
-            'Mbinu mpya za ufundishaji zinazochanganya uzoefu wa mwalimu na teknolojia nyepesi kufanya kila somo liwe hai na jumuishi zaidi.',
+          detail: 'Mbinu mpya zinazochanganya uzoefu wa mwalimu na teknolojia nyepesi.',
+          image: GENERATED_MEDIA.teacherDev,
+          objectPos: 'object-top',
         },
       ]
     : [
         {
           icon: Bot,
           title: 'Robotics',
-          detail:
-            'Practical robotics and automation prototypes responding to real school or community challenges—from water conservation and smart lighting to simple lab aids.',
+          detail: 'Practical robotics and automation builds for school or community needs.',
+          image: GENERATED_MEDIA.teachersRobotics,
+          objectPos: 'object-top',
         },
         {
           icon: Code2,
           title: 'Software & Apps',
-          detail:
-            'Thoughtful web or mobile applications built to support revision, reading practice, formative feedback, attendance awareness, or everyday school workflows.',
+          detail: 'Web or mobile tools for revision, feedback, or school workflows.',
+          image: GENERATED_MEDIA.codingWorkshop,
+          objectPos: 'object-center',
         },
         {
           icon: Sparkles,
           title: 'Artificial Intelligence',
-          detail:
-            'Responsible AI-supported ideas that help explain difficult topics, personalise practice for diverse learners, and keep teachers firmly in charge of learning.',
+          detail: 'Responsible AI ideas that support lessons while keeping teachers central.',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          objectPos: 'object-top',
         },
         {
           icon: BookOpenCheck,
           title: 'Digital Learning Resources',
-          detail:
-            'Interactive lessons, visual study guides, simulations, and curriculum-aligned classroom resources crafted directly for Kenyan learners.',
+          detail: 'Interactive lessons, visual guides, and curriculum-aligned classroom tools.',
+          image: GENERATED_MEDIA.grade9EnglishStudy,
+          objectPos: 'object-top',
         },
         {
           icon: Accessibility,
           title: 'Assistive Technology',
-          detail:
-            'Human-centred innovations making classrooms more accessible and welcoming for learners with visual, hearing, mobility, or learning differences.',
+          detail: 'Human-centred tools supporting learners with diverse accessibility needs.',
+          image: GENERATED_MEDIA.parentTeacherMeeting,
+          objectPos: 'object-top',
         },
         {
           icon: FlaskConical,
           title: 'Science & Engineering',
-          detail:
-            'Hands-on prototypes that bridge classroom theory in science, maths, and engineering with practical problem-solving you can test and demonstrate.',
+          detail: 'Hands-on prototypes connecting science and maths with real-world tests.',
+          image: GENERATED_MEDIA.schoolScienceLab,
+          objectPos: 'object-center',
         },
         {
           icon: Gamepad2,
           title: 'Educational Games',
-          detail:
-            'Playful learning experiences that spark curiosity, reinforce core concepts, and turn peer collaboration into deeper understanding.',
+          detail: 'Playful experiences that turn collaboration into deeper understanding.',
+          image: GENERATED_MEDIA.digitalEd,
+          objectPos: 'object-center',
         },
         {
           icon: Lightbulb,
           title: 'Innovative Teaching Solutions',
-          detail:
-            'Original pedagogical approaches combining thoughtful teaching practice with accessible technology—proving innovation does not require expensive equipment.',
+          detail: 'Original teaching methods pairing strong pedagogy with accessible tech.',
+          image: GENERATED_MEDIA.teacherDev,
+          objectPos: 'object-top',
         },
       ];
 
@@ -187,35 +203,35 @@ export function TeachersWithIdeasPage() {
   };
 
   return (
-    <PageContainer maxWidth="6xl" className="space-y-12 lg:space-y-16">
-      <div className="space-y-5">
-        <PageHeader
-          eyebrow={isSw ? 'Maonesho ya Ubunifu wa Elimu' : 'Education Innovation Exhibition'}
-          title={isSw ? 'Teachers with Ideas' : 'Teachers with Ideas'}
-          description={
-            isSw
-              ? 'Kila siku darasani, walimu na wanafunzi hubuni njia bora zaidi za kuelewa dunia. Teachers with Ideas ni jukwaa la maonesho ya ubunifu linalowapa walimu washauri na wanafunzi wabunifu ("Kids with Ideas") nafasi ya kugeuza mawazo hayo kuwa suluhu halisi za kielimu na kiteknolojia.'
-              : 'Every day in classrooms, teachers and learners imagine better ways to understand the world. Teachers with Ideas is a collaborative innovation exhibition designed to turn those everyday insights into practical education and technology solutions—pairing experienced teacher mentors with student innovators ("Kids with Ideas").'
-          }
-        />
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={mailtoHref}
-            onClick={handleInterestClick}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#102B55] text-white text-sm font-semibold rounded-lg hover:bg-[#173A72] transition-colors min-h-[46px]"
-          >
-            <Mail className="w-4 h-4" aria-hidden="true" />
-            <span>{isSw ? 'Ninavutiwa — Tuma Barua Pepe' : "I'm Interested"}</span>
-          </a>
-          <Link
-            to={localizedPath('/teachers-in-tech')}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-slate-300 text-[#102B55] text-sm font-semibold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition-colors min-h-[46px]"
-          >
-            <span>{t.nav.teachersInTech}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+    <div className="bg-[#F4F7FB]">
+      <EditorialPageBanner
+        eyebrow={isSw ? 'Maonesho ya Ubunifu wa Elimu' : 'Education Innovation Exhibition'}
+        title={isSw ? 'Teachers with Ideas' : 'Teachers with Ideas'}
+        description={
+          isSw
+            ? 'Kila siku darasani, walimu na wanafunzi hubuni njia bora zaidi za kuelewa dunia. Teachers with Ideas ni jukwaa la maonesho ya ubunifu linalowapa walimu washauri na wanafunzi wabunifu ("Kids with Ideas") nafasi ya kugeuza mawazo hayo kuwa suluhu halisi za kielimu na kiteknolojia.'
+            : 'Every day in classrooms, teachers and learners imagine better ways to understand the world. Teachers with Ideas is a collaborative innovation exhibition designed to turn those everyday insights into practical education and technology solutions—pairing experienced teacher mentors with student innovators ("Kids with Ideas").'
+        }
+        imageSrc={GENERATED_MEDIA.teachersRobotics}
+      >
+        <a
+          href={mailtoHref}
+          onClick={handleInterestClick}
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#D4A017] text-[#07152B] text-sm font-bold rounded-lg hover:bg-amber-400 transition-colors min-h-[46px]"
+        >
+          <Mail className="w-4 h-4" aria-hidden="true" />
+          <span>{isSw ? 'Ninavutiwa — Tuma Barua Pepe' : "I'm Interested"}</span>
+        </a>
+        <Link
+          to={localizedPath('/teachers-in-tech')}
+          className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold rounded-lg transition-colors min-h-[46px]"
+        >
+          <span>{t.nav.teachersInTech}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </EditorialPageBanner>
+
+      <PageContainer maxWidth="6xl" className="space-y-12 lg:space-y-16">
 
       {/* Why This Matters */}
       <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -270,13 +286,13 @@ export function TeachersWithIdeasPage() {
             className="aspect-[16/10] rounded-2xl border border-slate-200 shadow-lg bg-slate-100"
           >
             <SafeImage
-              src={GENERATED_MEDIA.digitalEd}
+              src={GENERATED_MEDIA.youthPresentation}
               alt={
                 isSw
-                  ? 'Ushirikiano wa walimu na wanafunzi katika miradi ya ubunifu wa teknolojia'
-                  : 'Educators and learners working together on digital innovation concepts'
+                  ? 'Mwanafunzi akiwasilisha wazo lake la ubunifu mbele ya kikundi'
+                  : 'Young Kenyan innovator presenting an idea clearly to an attentive seminar group'
               }
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           </ParallaxFrame>
         </div>
@@ -331,13 +347,26 @@ export function TeachersWithIdeasPage() {
             return (
               <div
                 key={track.title}
-                className="bg-white border border-slate-200 rounded-xl p-5 space-y-3"
+                className="group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
-                  <Icon className="w-4 h-4" aria-hidden="true" />
+                <div className="aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
+                  <SafeImage
+                    src={track.image}
+                    alt={track.title}
+                    className={`w-full h-full object-cover ${track.objectPos} transition-transform duration-300 group-hover:scale-[1.03]`}
+                  />
                 </div>
-                <h3 className="font-display text-base font-bold text-[#102B55]">{track.title}</h3>
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{track.detail}</p>
+                <div className="p-5 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Icon className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                    <h3 className="font-display text-base font-bold text-[#102B55] leading-snug">
+                      {track.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-2">
+                    {track.detail}
+                  </p>
+                </div>
               </div>
             );
           })}
@@ -390,6 +419,7 @@ export function TeachersWithIdeasPage() {
           <span>{isSw ? 'Ninavutiwa' : "I'm Interested"}</span>
         </a>
       </section>
-    </PageContainer>
+      </PageContainer>
+    </div>
   );
 }

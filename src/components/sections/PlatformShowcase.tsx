@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink, Settings } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { isAdminRole } from '../../lib/supabase/auth.ts';
+import { DEFAULT_MWALIMU_HUB_TOOL_URL } from '../../lib/supabase/config.ts';
 import { useLanguage } from '../../i18n/LanguageContext.tsx';
 import { GENERATED_MEDIA } from '../../data/previewContent.ts';
 import { trackEvent } from '../../lib/analytics.ts';
@@ -21,7 +22,7 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const isAdmin = isAdminRole(roles);
-  const externalUrl = settings.externalPlatformUrl?.trim();
+  const externalUrl = settings.externalPlatformUrl?.trim() || DEFAULT_MWALIMU_HUB_TOOL_URL;
   const openNewTab = settings.externalPlatformOpenNewTab !== false;
   const isNavy = variant === 'navy';
 
@@ -67,30 +68,43 @@ export function PlatformShowcase({ settings, variant = 'navy' }: PlatformShowcas
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {externalUrl ? (
-                <a
-                  href={externalUrl}
-                  target={openNewTab ? '_blank' : '_self'}
-                  rel={openNewTab ? 'noopener noreferrer' : undefined}
-                  onClick={() => trackEvent('mwalimu_hub_platform_click', { source: 'platform_showcase' })}
-                  className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-lg transition-all hover:-translate-y-0.5 min-h-[46px] ${
-                    isNavy
-                      ? 'bg-[#06B6D4] text-[#0A1B36] hover:bg-cyan-300'
-                      : 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
-                  }`}
-                >
-                  <span>{t.sections.platformCta}</span>
-                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                </a>
+                <>
+                  <a
+                    href={externalUrl}
+                    target={openNewTab ? '_blank' : '_self'}
+                    rel={openNewTab ? 'noopener noreferrer' : undefined}
+                    onClick={() => trackEvent('mwalimu_hub_platform_click', { source: 'platform_showcase' })}
+                    className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-lg transition-all hover:-translate-y-0.5 min-h-[46px] ${
+                      isNavy
+                        ? 'bg-[#06B6D4] text-[#0A1B36] hover:bg-cyan-300'
+                        : 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
+                    }`}
+                  >
+                    <span>{t.sections.platformCta}</span>
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <Link
+                    to={localizedPath('/products/mwalimu-hub')}
+                    className={`inline-flex items-center gap-1.5 px-5 py-3 text-sm font-semibold rounded-lg border min-h-[46px] transition-colors ${
+                      isNavy
+                        ? 'border-white/25 text-white hover:bg-white/10'
+                        : 'border-slate-300 text-[#102B55] hover:bg-[#F4F7FB]'
+                    }`}
+                  >
+                    <span>{locale === 'sw' ? 'Maelezo ya Bidhaa' : 'View Product Details'}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </>
               ) : (
                 <Link
-                  to={localizedPath('/platform')}
+                  to={localizedPath('/products/mwalimu-hub')}
                   className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-lg transition-all hover:-translate-y-0.5 min-h-[46px] ${
                     isNavy
                       ? 'bg-[#06B6D4] text-[#0A1B36] hover:bg-cyan-300'
                       : 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
                   }`}
                 >
-                  <span>{locale === 'sw' ? 'Gundua Mwalimu Hub Tool' : 'Explore Mwalimu Hub Tool'}</span>
+                  <span>{locale === 'sw' ? 'Gundua Mwalimu Hub' : 'Explore Mwalimu Hub'}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               )}

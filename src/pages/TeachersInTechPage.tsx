@@ -16,7 +16,8 @@ import { trackEvent } from '../lib/analytics.ts';
 import { GENERATED_MEDIA } from '../data/previewContent.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
 import { ParallaxFrame, RevealBlock } from '../components/SectionMotion.tsx';
-import { PageHeader } from '../components/sections/PageHeader.tsx';
+import { EditorialPageBanner } from '../components/sections/EditorialPageBanner.tsx';
+import { PhotoStoryReel } from '../components/VideoFeatureCard.tsx';
 import { PageContainer } from '../components/ui/index.ts';
 
 export function TeachersInTechPage() {
@@ -101,98 +102,122 @@ export function TeachersInTechPage() {
         {
           icon: Compass,
           title: 'Kwa Nini Walimu Wanahitaji Ujuzi wa Teknolojia',
-          body: 'Wanafunzi wa leo wanakua katika ulimwengu wa kidijitali. Walimu wenye ujuzi wa vitendo wanaweza kuandaa masomo yanayovutia zaidi, kupunguza mzigo wa kazi za kurudia, na kuwaongoza wanafunzi kutumia teknolojia kwa busara.',
+          body: 'Andaa masomo ya kuvutia zaidi na waongoze wanafunzi kutumia teknolojia kwa busara.',
+          image: GENERATED_MEDIA.heroEducators,
+          objectPos: 'object-top',
         },
         {
           icon: Sparkles,
           title: 'Jinsi AI Inavyoweza Kusaidia Ufundishaji',
-          body: 'Akili bandia haipo kuchukua nafasi ya mwalimu—ipo kama msaidizi. Tunachunguza njia za uwajibikaji za kutumia AI kupanga masomo, kutoa mazoezi tofauti kwa wanafunzi, na kuimarisha tathmini huku mwalimu akibaki mwamuzi mkuu.',
+          body: 'Tumia AI kwa uwajibikaji kupanga masomo na kutoa mazoezi tofauti darasani.',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          objectPos: 'object-top',
         },
         {
           icon: ShieldCheck,
           title: 'Ujuzi wa Kidijitali na Matumizi Salama',
-          body: 'Kila zana ya kidijitali inapaswa kutumika kwa usalama. Tunajadili faragha ya data ya wanafunzi, uraia wa kidijitali, na jinsi ya kuchagua zana zinazoendana na mazingira halisi ya shule za Kenya.',
+          body: 'Linda faragha ya wanafunzi na chagua zana zinazoendana na shule za Kenya.',
+          image: GENERATED_MEDIA.schoolAdminDesk,
+          objectPos: 'object-top',
         },
         {
           icon: Cpu,
           title: 'Mafunzo ya Vitendo kwa Walimu',
-          body: 'Warsha zetu zinajikita kwenye mazoezi ya moja kwa moja unayoweza kuyatumia darasani kesho—kuanzia uandaaji wa maudhui ya kidijitali hadi ushirikishaji wa wanafunzi katika majadiliano.',
+          body: 'Mazoezi ya moja kwa moja unayoweza kuyatumia darasani kesho.',
+          image: GENERATED_MEDIA.codingWorkshop,
+          objectPos: 'object-center',
         },
         {
           icon: BookOpen,
           title: 'Rasilimali na Maendeleo Endelevu',
-          body: 'Ujuzi hukua kupitia ushirikiano. Tunatoa ufikiaji wa miongozo, makala za kielimu, na majukwaa ya rika yanayowasaidia walimu kuendelea kujifunza pamoja hata baada ya warsha kumalizika.',
+          body: 'Miongozo, makala na majukwaa ya rika yanayoendelea baada ya warsha.',
+          image: GENERATED_MEDIA.documentStudio,
+          objectPos: 'object-center',
         },
         {
           icon: Lightbulb,
           title: 'Shughuli za Ubunifu',
-          body: 'Kupitia miradi kama Teachers with Ideas, walimu wanapata fursa ya kuwashauri wanafunzi na kuonesha jinsi teknolojia inavyoweza kutatua changamoto halisi za shule.',
+          body: 'Kupitia Teachers with Ideas, walimu wanawashauri wanafunzi kutatua changamoto halisi.',
+          image: GENERATED_MEDIA.teachersRobotics,
+          objectPos: 'object-top',
         },
       ]
     : [
         {
           icon: Compass,
           title: 'Why Teachers Need Technology Skills',
-          body: 'Learners are growing up in a digital world. Practical digital fluency empowers educators to design engaging lessons, reduce repetitive administrative friction, and model thoughtful technology use every day.',
+          body: 'Design engaging lessons, cut routine friction, and model thoughtful digital habits.',
+          image: GENERATED_MEDIA.heroEducators,
+          objectPos: 'object-top',
         },
         {
           icon: Sparkles,
           title: 'How AI Can Support Teaching & Learning',
-          body: 'AI works best as a supportive assistant, never a replacement for human teaching. We explore grounded, ethical ways to use AI for lesson planning, differentiated practice, and formative feedback—keeping educator judgement at the centre.',
+          body: 'Ethical AI for lesson planning, differentiated practice, and formative feedback.',
+          image: GENERATED_MEDIA.aiClassroomIntro,
+          objectPos: 'object-top',
         },
         {
           icon: ShieldCheck,
           title: 'Digital Literacy & Classroom Integration',
-          body: 'Effective tech adoption starts with safety and context. Sessions cover learner data protection, digital citizenship, and choosing simple tools that genuinely fit real Kenyan school environments.',
+          body: 'Protect learner data and pick practical tools built for Kenyan schools.',
+          image: GENERATED_MEDIA.schoolAdminDesk,
+          objectPos: 'object-top',
         },
         {
           icon: Cpu,
           title: 'Practical Teacher Training',
-          body: 'Rather than long theory lectures, workshops focus on hands-on exercises educators can apply in class right away—building confidence through practical experimentation and peer collaboration.',
+          body: 'Hands-on exercises educators can take straight into class the next day.',
+          image: GENERATED_MEDIA.codingWorkshop,
+          objectPos: 'object-center',
         },
         {
           icon: BookOpen,
           title: 'Resources & Ongoing Growth',
-          body: 'Real professional growth continues after a workshop ends. Members can explore shared guides, articles, and insights that support steady, practical learning throughout the school year.',
+          body: 'Shared guides, articles, and peer learning that continue all school year.',
+          image: GENERATED_MEDIA.documentStudio,
+          objectPos: 'object-center',
         },
         {
           icon: Lightbulb,
           title: 'Innovation Activities',
-          body: 'Through initiatives such as Teachers with Ideas, educators step forward as mentors—guiding learners to design practical solutions to real classroom and community challenges.',
+          body: 'Mentor student teams through Teachers with Ideas to solve real problems.',
+          image: GENERATED_MEDIA.teachersRobotics,
+          objectPos: 'object-top',
         },
       ];
 
   return (
-    <PageContainer maxWidth="6xl" className="space-y-12 lg:space-y-16">
-      <div className="space-y-5">
-        <PageHeader
-          eyebrow={isSw ? 'Mpango wa Elimu na Teknolojia' : 'Education Technology & PD Programme'}
-          title={isSw ? 'Teachers in Tech' : 'Teachers in Tech'}
-          description={
-            isSw
-              ? 'Teknolojia inapounganishwa na mwalimu aliyefundishwa vizuri, darasa zima linanufaika. Teachers in Tech ni mpango wa vitendo unaowawezesha walimu kwa ujuzi wa kidijitali, uelewa wa AI, matumizi salama ya teknolojia na mbinu za kisasa za ufundishaji—ukiendeshwa na Hart Technologies na Sentima Limited.'
-              : 'When technology is paired with confident, well-supported educators, entire classrooms benefit. Teachers in Tech is a practical education technology and professional development programme equipping teachers with digital fluency, responsible AI literacy, and modern teaching approaches—powered by Hart Technologies and Sentima Limited.'
+    <div className="bg-[#F4F7FB]">
+      <EditorialPageBanner
+        eyebrow={isSw ? 'Mpango wa Elimu na Teknolojia' : 'Education Technology & PD Programme'}
+        title={isSw ? 'Teachers in Tech' : 'Teachers in Tech'}
+        description={
+          isSw
+            ? 'Teknolojia inapounganishwa na mwalimu aliyefundishwa vizuri, darasa zima linanufaika. Teachers in Tech ni mpango wa vitendo unaowawezesha walimu kwa ujuzi wa kidijitali, uelewa wa AI, matumizi salama ya teknolojia na mbinu za kisasa za ufundishaji—ukiendeshwa na Hart Technologies na Sentima Limited.'
+            : 'When technology is paired with confident, well-supported educators, entire classrooms benefit. Teachers in Tech is a practical education technology and professional development programme equipping teachers with digital fluency, responsible AI literacy, and modern teaching approaches—powered by Hart Technologies and Sentima Limited.'
+        }
+        imageSrc={GENERATED_MEDIA.codingWorkshop}
+      >
+        <Link
+          to={localizedPath('/account?mode=signup')}
+          onClick={() =>
+            trackEvent('teachers_in_tech_register', { source: 'teachers_in_tech_hero' })
           }
-        />
-        <div className="flex flex-wrap items-center gap-3">
-          <Link
-            to={localizedPath('/account?mode=signup')}
-            onClick={() =>
-              trackEvent('teachers_in_tech_register', { source: 'teachers_in_tech_hero' })
-            }
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#102B55] text-white text-sm font-semibold rounded-lg hover:bg-[#173A72] transition-colors min-h-[46px]"
-          >
-            <span>{isSw ? 'Jiunge na Mpango' : 'Join the Programme'}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-          <Link
-            to={localizedPath('/teachers-with-ideas')}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-slate-300 text-[#102B55] text-sm font-semibold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition-colors min-h-[46px]"
-          >
-            <span>{t.nav.teachersWithIdeas}</span>
-          </Link>
-        </div>
-      </div>
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#06B6D4] text-[#07152B] text-sm font-bold rounded-lg hover:bg-cyan-300 transition-colors min-h-[46px]"
+        >
+          <span>{isSw ? 'Jiunge na Mpango' : 'Join the Programme'}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+        <Link
+          to={localizedPath('/teachers-with-ideas')}
+          className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold rounded-lg transition-colors min-h-[46px]"
+        >
+          <span>{t.nav.teachersWithIdeas}</span>
+        </Link>
+      </EditorialPageBanner>
+
+      <PageContainer maxWidth="6xl" className="space-y-12 lg:space-y-16">
 
       <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div className="lg:col-span-6 space-y-4">
@@ -260,17 +285,111 @@ export function TeachersInTechPage() {
             return (
               <div
                 key={item.title}
-                className="bg-white border border-slate-200 rounded-xl p-6 space-y-3"
+                className="group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
-                  <Icon className="w-5 h-5" aria-hidden="true" />
+                <div className="aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
+                  <SafeImage
+                    src={item.image}
+                    alt={item.title}
+                    className={`w-full h-full object-cover ${item.objectPos} transition-transform duration-300 group-hover:scale-[1.03]`}
+                  />
                 </div>
-                <h3 className="font-display text-lg font-bold text-[#102B55]">{item.title}</h3>
-                <p className="text-sm text-[#475569] leading-relaxed">{item.body}</p>
+                <div className="p-5 space-y-2">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#102B55] leading-snug">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-[#475569] leading-relaxed line-clamp-2">{item.body}</p>
+                </div>
               </div>
             );
           })}
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <PhotoStoryReel
+          locale={locale}
+          eyebrow={isSw ? 'Kutoka Warsha na Madarasani' : 'Scenes from Practice'}
+          heading={
+            isSw
+              ? 'Jinsi walimu wanavyojifunza na kushirikiana'
+              : 'Educators building practical digital confidence together'
+          }
+          frames={
+            isSw
+              ? [
+                  {
+                    id: 'tit-workshop',
+                    src: GENERATED_MEDIA.codingWorkshop,
+                    alt: 'Walimu wakishiriki katika warsha ya AI na ujuzi wa kidijitali',
+                    chapter: '01 · Warsha ya Vitendo',
+                    title: 'Zana za AI Darasani',
+                    caption: 'Vikundi vidogo vya walimu vikijaribu zana nyepesi za kidijitali na AI kwa pamoja.',
+                  },
+                  {
+                    id: 'tit-dev',
+                    src: GENERATED_MEDIA.teacherDev,
+                    alt: 'Mafunzo ya maendeleo ya kitaaluma ya walimu',
+                    chapter: '02 · Ushauri wa Rika',
+                    title: 'Maendeleo Endelevu',
+                    caption: 'Walimu wakibadilishana uzoefu wa uandaaji wa masomo na tathmini ya CBC.',
+                  },
+                  {
+                    id: 'tit-robotics',
+                    src: GENERATED_MEDIA.teachersRobotics,
+                    alt: 'Mwalimu akiwaongoza wanafunzi katika mradi wa roboti',
+                    chapter: '03 · Ushauri wa Wanafunzi',
+                    title: 'Teachers with Ideas',
+                    caption: 'Walimu wakiongoza timu za wanafunzi kujaribu mifano halisi ya sayansi na teknolojia.',
+                  },
+                  {
+                    id: 'tit-summit',
+                    src: GENERATED_MEDIA.summitNairobi,
+                    alt: 'Kongamano la waelimishaji na ubunifu Kenya',
+                    chapter: '04 · Majukwaa ya Pamoja',
+                    title: 'Makongamano ya Elimu',
+                    caption: 'Kuunganisha shule na viongozi wa elimu kushiriki mafanikio na mbinu bora.',
+                  },
+                ]
+              : [
+                  {
+                    id: 'tit-workshop',
+                    src: GENERATED_MEDIA.codingWorkshop,
+                    alt: 'Kenyan teachers collaborating in a practical AI and digital literacy workshop',
+                    chapter: '01 · Hands-On Workshops',
+                    title: 'Classroom AI & Digital Tools',
+                    caption: 'Small educator groups practising accessible digital workflows and responsible AI together.',
+                  },
+                  {
+                    id: 'tit-dev',
+                    src: GENERATED_MEDIA.teacherDev,
+                    alt: 'Educators collaborating during a professional development session',
+                    chapter: '02 · Peer Coaching',
+                    title: 'Continuous Teacher Growth',
+                    caption: 'Educators exchanging lesson study ideas, CBC rubrics, and practical teaching notes.',
+                  },
+                  {
+                    id: 'tit-robotics',
+                    src: GENERATED_MEDIA.teachersRobotics,
+                    alt: 'Kenyan teacher mentoring two students building a robotics prototype',
+                    chapter: '03 · Learner Mentorship',
+                    title: 'Teachers with Ideas',
+                    caption: 'Teacher mentors guiding student teams from classroom questions to working prototypes.',
+                  },
+                  {
+                    id: 'tit-summit',
+                    src: GENERATED_MEDIA.summitNairobi,
+                    alt: 'Kenyan education symposium and convening in Nairobi',
+                    chapter: '04 · National Convenings',
+                    title: 'Shared Learning Forums',
+                    caption: 'Bringing schools, educators, and partners together to share grounded lessons from the field.',
+                  },
+                ]
+          }
+        />
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
@@ -333,8 +452,15 @@ export function TeachersInTechPage() {
           >
             <span>{t.nav.events}</span>
           </Link>
+          <Link
+            to={localizedPath('/products/mwalimu-hub')}
+            className="inline-flex items-center gap-2 px-5 py-3 border border-white/25 text-white text-sm font-semibold rounded-lg hover:bg-white/10 transition-colors min-h-[46px]"
+          >
+            <span>{isSw ? 'Bidhaa: Mwalimu Hub' : 'Mwalimu Hub Product'}</span>
+          </Link>
         </div>
       </section>
-    </PageContainer>
+      </PageContainer>
+    </div>
   );
 }

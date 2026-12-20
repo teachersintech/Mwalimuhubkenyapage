@@ -232,7 +232,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       platformSub:
         'A flagship product of Hart Technologies designed around the daily realities of Kenyan schools, teachers, learners, and administrators. From learner records and CBC/CBE assessment marks to report cards, merit lists, timetables, and school communication, Mwalimu Hub brings scattered paperwork into one calm, reliable workspace.',
       platformCta: 'Access Mwalimu Hub Platform',
-      platformUrlNote: 'Opens the separate Mwalimu Hub platform at the URL configured by the administrator.',
+      platformUrlNote: 'Opens the live Mwalimu Hub Tool at mwalimuhubtool.online in a separate tab.',
       eventsHeading: 'Upcoming Events & Workshops',
       eventsSub:
         'Join practical in-person, virtual, and hybrid workshops, forums, and educator convenings across Kenya. Anyone can browse schedules and details freely; member sign-in is only needed when reserving or purchasing event tickets.',
@@ -423,7 +423,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       platformSub:
         'Bidhaa kuu ya Hart Technologies iliyoundwa kwa uhalisia wa kila siku wa shule, walimu, wanafunzi na wasimamizi nchini Kenya—ikileta rekodi za wanafunzi, alama za CBC/CBE, kadi za ripoti, orodha za ubora, ratiba na mawasiliano ya shule katika mfumo mmoja ulio rahisi na wa kuaminika.',
       platformCta: 'Fungua Jukwaa la Mwalimu Hub',
-      platformUrlNote: 'Hufungua jukwaa rasmi la Mwalimu Hub kupitia kiungo kilichowekwa na msimamizi.',
+      platformUrlNote: 'Hufungua Mwalimu Hub Tool halisi kupitia mwalimuhubtool.online kwenye kichupo kipya.',
       eventsHeading: 'Matukio na Warsha Zijazo',
       eventsSub:
         'Shiriki katika warsha za vitendo za ana kwa ana, mtandaoni, na mseto, makongamano na mikutano ya walimu kote Kenya. Kila mtu anaweza kuvinjari ratiba bure; kuingia kunahitajika tu wakati wa kuhifadhi au kununua tiketi.',

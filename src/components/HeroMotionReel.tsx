@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Bookmark } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { GENERATED_MEDIA } from '../data/previewContent.ts';
+import { useNetworkProfile } from '../hooks/useNetworkProfile.ts';
 
 interface HeroSlide {
   id: string;
@@ -47,19 +48,20 @@ export function HeroShowcase({
 }: HeroShowcaseProps) {
   const isSw = locale === 'sw';
   const sectionRef = useRef<HTMLElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const { isLowBandwidth, shouldReduceMotion, isLargeScreen } = useNetworkProfile();
+  const useParallax = !shouldReduceMotion && isLargeScreen;
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mountedIndices, setMountedIndices] = useState<number[]>([0]);
 
-  // Multi-depth scroll parallax inspired by Visit Jordan – Jerash editorial transitions
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
-  const watermarkY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -48]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.12]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const watermarkY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.82], [1, 0.25]);
 
   const slides: HeroSlide[] = useMemo(
     () => [
@@ -109,7 +111,18 @@ export function HeroShowcase({
     [isSw, primaryCaption],
   );
 
-  // Single lightweight interval, zero parent re-renders
+  // Ensure the active slide is mounted; on fast connections preload the next slide only after first paint.
+  useEffect(() => {
+    setMountedIndices((prev) => (prev.includes(activeIndex) ? prev : [...prev, activeIndex]));
+    if (isLowBandwidth) return;
+    const nextIdx = (activeIndex + 1) % slides.length;
+    const timer = window.setTimeout(() => {
+      setMountedIndices((prev) => (prev.includes(nextIdx) ? prev : [...prev, nextIdx]));
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isLowBandwidth, slides.length]);
+
+  // Single lightweight interval, skipped on reduced-motion or low-bandwidth save-data connections
   useEffect(() => {
     if (shouldReduceMotion) return;
     const id = window.setInterval(() => {
@@ -137,35 +150,41 @@ export function HeroShowcase({
       ref={sectionRef}
       className="relative w-full h-[100vh] supports-[height:100dvh]:h-[100dvh] min-h-[560px] flex flex-col overflow-hidden bg-[#07152B]"
     >
-      {/* Pre-mounted, GPU-composited autoplay background layers with scroll parallax */}
+      {/* Only slide 0 loads eagerly; subsequent slides mount progressively to conserve mobile data */}
       <motion.div
         aria-hidden="true"
-        style={shouldReduceMotion ? undefined : { y: bgY, scale: bgScale }}
-        className="absolute inset-0 overflow-hidden pointer-events-none select-none will-change-transform"
+        style={useParallax ? { y: bgY, scale: bgScale } : undefined}
+        className={`absolute inset-0 overflow-hidden pointer-events-none select-none ${
+          useParallax ? 'will-change-transform' : ''
+        }`}
       >
         {slides.map((slide, idx) => {
           const isActive = idx === activeIndex;
+          const isMounted = mountedIndices.includes(idx);
           return (
             <div
               key={slide.id}
               style={{
                 opacity: isActive ? 1 : 0,
-                transition: 'opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1)',
-                willChange: 'opacity',
+                transition: shouldReduceMotion
+                  ? 'opacity 0.25s ease'
+                  : 'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
               className="absolute inset-0"
             >
-              <img
-                src={slide.src}
-                alt=""
-                loading="eager"
-                decoding="async"
-                fetchPriority={idx === 0 ? 'high' : 'low'}
-                referrerPolicy="no-referrer"
-                className={`w-full h-full object-cover object-center ${
-                  shouldReduceMotion ? '' : slide.kbClass
-                }`}
-              />
+              {isMounted && (
+                <img
+                  src={slide.src}
+                  alt=""
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full object-cover object-center ${
+                    shouldReduceMotion || !isActive ? '' : slide.kbClass
+                  }`}
+                />
+              )}
             </div>
           );
         })}
@@ -175,25 +194,25 @@ export function HeroShowcase({
         <div className="absolute inset-0 bg-gradient-to-t from-[#07152B]/95 via-[#07152B]/22 to-[#07152B]/35" />
       </motion.div>
 
-      {/* Oversized editorial chapter watermark drifting at a separate depth layer */}
+      {/* Oversized editorial chapter watermark */}
       <motion.div
         aria-hidden="true"
-        style={shouldReduceMotion ? undefined : { y: watermarkY }}
-        className="hidden md:block absolute right-6 lg:right-14 top-1/2 -translate-y-1/2 z-[2] pointer-events-none select-none will-change-transform"
+        style={useParallax ? { y: watermarkY } : undefined}
+        className="hidden md:block absolute right-6 lg:right-14 top-1/2 -translate-y-1/2 z-[2] pointer-events-none select-none"
       >
         <span
           key={current.id}
-          className="font-serif-accent text-white/[0.08] leading-none tracking-tight block transition-opacity duration-700"
+          className="font-serif-accent text-white/[0.08] leading-none tracking-tight block transition-opacity duration-500"
           style={{ fontSize: 'clamp(8rem, 18vw, 16rem)' }}
         >
           {current.watermark}
         </span>
       </motion.div>
 
-      {/* Foreground Hero Copy (flexible middle area that never pushes the loader out of view) */}
+      {/* Foreground Hero Copy */}
       <motion.div
-        style={shouldReduceMotion ? undefined : { y: copyY, opacity: copyOpacity }}
-        className="relative z-10 flex-1 min-h-0 flex items-center max-w-[1620px] w-full mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-16 pt-20 sm:pt-24 pb-4 sm:pb-6 will-change-transform"
+        style={useParallax ? { y: copyY, opacity: copyOpacity } : undefined}
+        className="relative z-10 flex-1 min-h-0 flex items-center max-w-[1620px] w-full mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-16 pt-20 sm:pt-24 pb-4 sm:pb-6"
       >
         <div className="max-w-3xl space-y-4 sm:space-y-5 lg:space-y-6">
           <p className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-cyan-300">

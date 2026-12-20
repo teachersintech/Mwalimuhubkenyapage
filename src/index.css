@@ -161,3 +161,26 @@
   animation: scrollCueDrift 2.2s ease-in-out infinite;
   will-change: transform;
 }
+
+html.low-bandwidth .hero-kb-a,
+html.low-bandwidth .hero-kb-b,
+html.low-bandwidth .scroll-cue-drift {
+  animation: none !important;
+  will-change: auto !important;
+  transform: none !important;
+}
+
+html.low-bandwidth .hero-progress-bar {
+  animation: none !important;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kb-a,
+  .hero-kb-b,
+  .scroll-cue-drift,
+  .hero-progress-bar {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}

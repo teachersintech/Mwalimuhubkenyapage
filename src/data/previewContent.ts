@@ -18,6 +18,18 @@ export const GENERATED_MEDIA = {
   digitalEd: `${import.meta.env.BASE_URL}src/assets/images/programme_digital_ed_1797014071866.jpg`,
   academicPlatform: `${import.meta.env.BASE_URL}src/assets/images/platform_academic_preview_1797014071016.jpg`,
   summitNairobi: `${import.meta.env.BASE_URL}src/assets/images/event_summit_nairobi_1797014072064.jpg`,
+  sharpMindsOnline: `${import.meta.env.BASE_URL}src/assets/images/sharp_minds_online_learning_1797707131904.jpg`,
+  documentStudio: `${import.meta.env.BASE_URL}src/assets/images/document_studio_workspace_1797707133055.jpg`,
+  teachersRobotics: `${import.meta.env.BASE_URL}src/assets/images/teachers_with_ideas_robotics_1797707132977.jpg`,
+  schoolAdminDesk: `${import.meta.env.BASE_URL}src/assets/images/kenya_school_admin_desk_1797707132800.jpg`,
+  codingWorkshop: `${import.meta.env.BASE_URL}src/assets/images/kenya_coding_workshop_1797707133194.jpg`,
+  youthPresentation: `${import.meta.env.BASE_URL}src/assets/images/kenya_youth_presentation_1797707133752.jpg`,
+  aiClassroomIntro: `${import.meta.env.BASE_URL}src/assets/images/kenya_ai_classroom_intro_1797707254231.jpg`,
+  grade9EnglishStudy: `${import.meta.env.BASE_URL}src/assets/images/kenya_grade9_english_study_1797707253843.jpg`,
+  reportCardsAssessment: `${import.meta.env.BASE_URL}src/assets/images/kenya_report_cards_assessment_1797707254979.jpg`,
+  schoolScienceLab: `${import.meta.env.BASE_URL}src/assets/images/kenya_school_science_lab_1797707256606.jpg`,
+  schoolTimetable: `${import.meta.env.BASE_URL}src/assets/images/kenya_school_timetable_planning_1797707255042.jpg`,
+  parentTeacherMeeting: `${import.meta.env.BASE_URL}src/assets/images/kenya_parent_teacher_meeting_1797707256157.jpg`,
 } as const;
 
 export const DEFAULT_SITE_SETTINGS: SiteSettingsPublic = {
@@ -39,6 +51,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsPublic = {
     'Mfumo thabiti wa elimu nchini Kenya ambapo kila mwalimu na kiongozi wa shule anawezeshwa kuongoza ubunifu wa kisasa wa kujifunza kwa ujasiri.',
   logoUrl: '/assets/mwalimu-hub-logo-horizontal.png',
   externalPlatformUrl: getMwalimuHubToolUrl(),
+  externalPlatformOpenNewTab: true,
   contactEmail: 'info@mwalimuhubafrica.org',
   supportEmail: 'supportcentre@mwalimuhubafrica.org',
   contactPhone: '+254 711 482 900',
@@ -454,54 +467,28 @@ export const PREVIEW_RESOURCES: ResourceRecord[] = [
 
 export const PREVIEW_TEAM_SLOTS: TeamMemberRecord[] = [
   {
-    id: 'team-executive-director',
-    name: 'Dr. Wanjiku Njoroge',
-    roleEn: 'Executive Director & Ecosystem Lead',
-    roleSw: 'Mkurugenzi Mtendaji na Kiongozi wa Mfumo',
+    id: 'founder-heskey-hamstring-wafula',
+    name: 'Heskey Hamstring Wafula',
+    roleEn: 'Co-Founder · Hart Technologies Kenya',
+    roleSw: 'Mwanzilishi Mwenza · Hart Technologies Kenya',
     bioEn:
-      'Education strategist with over 14 years leading teacher professional development, curriculum transition initiatives, and institutional partnerships across East Africa.',
+      'Co-founder at Hart Technologies Kenya focusing on technology development, product direction, and practical digital solutions—including Mwalimu Hub and the Teachers in Tech initiative.',
     bioSw:
-      'Mtaalamu wa mikakati ya elimu mwenye uzoefu wa zaidi ya miaka 14 akiongoza maendeleo ya walimu, mitaala, na ushirikiano wa taasisi Afrika Mashariki.',
+      'Mwanzilishi mwenza wa Hart Technologies Kenya anayejikita katika maendeleo ya teknolojia, mwelekeo wa bidhaa, na suluhu za kidijitali za vitendo—ikiwemo Mwalimu Hub na mpango wa Teachers in Tech.',
     sortOrder: 1,
     status: 'published',
     isPlaceholder: false,
   },
   {
-    id: 'team-programmes-director',
-    name: 'Benson Ochieng',
-    roleEn: 'Director of Programmes & County Networks',
-    roleSw: 'Mkurugenzi wa Mipango na Mitandao ya Kaunti',
+    id: 'founder-regan-munambo',
+    name: 'Regan Munambo',
+    roleEn: 'Co-Founder · Hart Technologies Kenya',
+    roleSw: 'Mwanzilishi Mwenza · Hart Technologies Kenya',
     bioEn:
-      'Former senior STEM educator coordinating regional teacher mentorship circles, facilitator training workshops, and institutional exchange across Kenyan counties.',
+      'Co-founder at Hart Technologies Kenya focusing on implementation, operations, and delivery coordination across technology initiatives, school onboarding, and partnerships.',
     bioSw:
-      'Mwalimu mwandamizi wa zamani wa STEM anayeratibu makundi ya ushauri wa walimu katika kaunti na warsha za mafunzo kote Kenya.',
+      'Mwanzilishi mwenza wa Hart Technologies Kenya anayejikita katika utekelezaji, uendeshaji, na uratibu wa miradi ya teknolojia, ukaribisho wa shule, na ushirikiano.',
     sortOrder: 2,
-    status: 'published',
-    isPlaceholder: false,
-  },
-  {
-    id: 'team-technology-lead',
-    name: 'Amina Hassan',
-    roleEn: 'Head of Educational Technology & Platforms',
-    roleSw: 'Mkuu wa Teknolojia ya Elimu na Mifumo',
-    bioEn:
-      'Software architect focused on low-bandwidth web platforms, school academic management tooling, and secure member ticketing infrastructure.',
-    bioSw:
-      'Msanifu wa mifumo ya kidijitali anayejikita katika mifumo nyepesi inayookoa data, zana za usimamizi wa shule, na tiketi salama.',
-    sortOrder: 3,
-    status: 'published',
-    isPlaceholder: false,
-  },
-  {
-    id: 'team-partnerships-lead',
-    name: 'David Kiprop',
-    roleEn: 'Institutional Partnerships & Events Coordinator',
-    roleSw: 'Mratibu wa Ushirikiano wa Taasisi na Matukio',
-    bioEn:
-      'Manages verified collaborations with teacher training colleges, school associations, and county education stakeholders for national and regional symposia.',
-    bioSw:
-      'Anasimamia ushirikiano na vyuo vya ualimu, vyama vya shule, na wadau wa elimu wa kaunti katika kuandaa makongamano.',
-    sortOrder: 4,
     status: 'published',
     isPlaceholder: false,
   },

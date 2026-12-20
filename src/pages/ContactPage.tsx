@@ -1,33 +1,43 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { usePageSeo } from '../lib/seo.ts';
 import { OFFICIAL_EMAILS } from '../lib/ecosystem.ts';
 import { trackEvent } from '../lib/analytics.ts';
+import { GENERATED_MEDIA } from '../data/previewContent.ts';
+import { EditorialPageBanner } from '../components/sections/EditorialPageBanner.tsx';
 import { ContactForm } from '../components/ContactForm.tsx';
 import type { SiteSettingsPublic } from '../types/database.ts';
 
 export function ContactPage({ settings }: { settings: SiteSettingsPublic }) {
-  const { locale, t, pickText } = useLanguage();
+  const { locale, t, localizedPath, pickText } = useLanguage();
   const isSw = locale === 'sw';
   usePageSeo(t.meta.contactTitle, t.sections.contactSub);
 
   return (
-    <div className="py-12 lg:py-16">
+    <div className="bg-[#F4F7FB]">
+      <EditorialPageBanner
+        eyebrow={isSw ? 'Wasiliana Nasi' : 'Get in Touch'}
+        title={t.nav.contact}
+        description={
+          isSw
+            ? 'Iwe wewe ni mwalimu anayetafuta mafunzo, mkuu wa shule anayetaka kuchunguza Mwalimu Hub, mwanafunzi anayeuliza kuhusu kozi za Sharp Minds, au mshirika anayependa kushirikiana—tungependa kusikia kutoka kwako.'
+            : 'Whether you are an educator exploring Teachers in Tech, a school leader curious about Mwalimu Hub, a learner asking about Sharp Minds courses, or an organisation exploring a partnership, our team is ready to connect.'
+        }
+        imageSrc={GENERATED_MEDIA.schoolAdminDesk}
+      >
+        <Link
+          to={localizedPath('/products/mwalimu-hub')}
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold rounded-lg transition-colors min-h-[44px]"
+        >
+          <span>{isSw ? 'Gundua ukurasa wa bidhaa ya Mwalimu Hub' : 'Explore the Mwalimu Hub product page'}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </EditorialPageBanner>
+
+      <div className="py-12 lg:py-16">
       <div className="max-w-[1480px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-6">
-          <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-              {isSw ? 'Wasiliana Nasi' : 'Get in Touch'}
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#102B55]">
-              {t.nav.contact}
-            </h1>
-            <p className="text-base text-[#475569] leading-relaxed">
-              {isSw
-                ? 'Iwe wewe ni mwalimu anayetafuta mafunzo, mkuu wa shule anayetaka kuchunguza Mwalimu Hub, mwanafunzi anayeuliza kuhusu kozi za Sharp Minds, au mshirika anayependa kushirikiana—tungependa kusikia kutoka kwako.'
-                : 'Whether you are an educator exploring Teachers in Tech, a school leader curious about Mwalimu Hub, a learner asking about Sharp Minds courses, or an organisation exploring a partnership, our team is ready to connect.'}
-            </p>
-          </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 text-sm">
             <div className="flex items-start gap-3">
@@ -113,6 +123,7 @@ export function ContactPage({ settings }: { settings: SiteSettingsPublic }) {
           </div>
           <ContactForm />
         </div>
+      </div>
       </div>
     </div>
   );

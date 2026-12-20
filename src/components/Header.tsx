@@ -19,6 +19,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { isCmsOwnerEmail } from '../lib/supabase/auth.ts';
+import { DEFAULT_MWALIMU_HUB_TOOL_URL } from '../lib/supabase/config.ts';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 import { trackEvent } from '../lib/analytics.ts';
 import { BrandMark } from './BrandMark.tsx';
@@ -47,7 +48,7 @@ export function Header({ settings }: HeaderProps) {
   const isRouteActive = (target: string) =>
     subPath === target || (target !== '/' && subPath.startsWith(`${target}/`));
 
-  const isAboutActive = ['/about', '/leadership', '/partners', '/our-work'].some(isRouteActive);
+  const isAboutActive = ['/about', '/platform', '/products/mwalimu-hub', '/leadership', '/partners', '/our-work'].some(isRouteActive);
   const isTeachersActive = ['/teachers-in-tech', '/teachers-with-ideas'].some(isRouteActive);
   const isNewsActive = ['/news', '/opportunities', '/resources', '/community'].some(isRouteActive);
 
@@ -55,7 +56,7 @@ export function Header({ settings }: HeaderProps) {
     user ? (isOwnerUser ? '/admin' : '/dashboard') : '/account',
   );
   const accountActive = isRouteActive('/account') || isRouteActive('/dashboard');
-  const toolUrl = settings.externalPlatformUrl?.trim();
+  const toolUrl = settings.externalPlatformUrl?.trim() || DEFAULT_MWALIMU_HUB_TOOL_URL;
   const openToolInNewTab = settings.externalPlatformOpenNewTab !== false;
   const isSw = locale === 'sw';
 
@@ -185,10 +186,11 @@ export function Header({ settings }: HeaderProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute left-0 top-full mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50"
+                  className="absolute left-0 top-full mt-2 w-60 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50"
                 >
                   {[
                     { to: '/about', label: t.nav.about },
+                    { to: '/platform', label: isSw ? 'Kuhusu Mwalimu Hub' : 'About Mwalimu Hub' },
                     { to: '/leadership', label: t.nav.leadership },
                     { to: '/partners', label: t.nav.partners },
                     { to: '/our-work', label: t.nav.ourWork },
@@ -213,14 +215,6 @@ export function Header({ settings }: HeaderProps) {
               )}
             </AnimatePresence>
           </div>
-
-          <Link
-            to={localizedPath('/platform')}
-            aria-current={isRouteActive('/platform') ? 'page' : undefined}
-            className={navLinkClass(isRouteActive('/platform'))}
-          >
-            {t.nav.products}
-          </Link>
 
           {/* Teachers in Tech dropdown */}
           <div className="relative">
@@ -634,9 +628,9 @@ export function Header({ settings }: HeaderProps) {
               {[
                 { label: t.nav.home, to: '/' },
                 { label: t.nav.about, to: '/about' },
+                { label: isSw ? 'Kuhusu Mwalimu Hub' : 'About Mwalimu Hub', to: '/platform' },
                 { label: t.nav.leadership, to: '/leadership' },
                 { label: t.nav.partners, to: '/partners' },
-                { label: `${t.nav.products} (${t.nav.platform})`, to: '/platform' },
                 { label: t.nav.teachersInTech, to: '/teachers-in-tech' },
                 { label: t.nav.teachersWithIdeas, to: '/teachers-with-ideas' },
                 { label: t.nav.learning, to: '/learning' },

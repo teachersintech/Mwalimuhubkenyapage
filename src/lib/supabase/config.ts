@@ -50,8 +50,10 @@ export function getSupabaseRuntimeConfig(): SupabaseRuntimeConfig {
   };
 }
 
+export const DEFAULT_MWALIMU_HUB_TOOL_URL = 'https://www.mwalimuhubtool.online/';
+
 export function getMwalimuHubToolUrl(): string {
   const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
   const raw = (env.VITE_MWALIMU_HUB_TOOL_URL ?? '').trim().replace(/^["']|["']$/g, '');
-  return isValidHttpUrl(raw) ? raw : '';
+  return isValidHttpUrl(raw) ? raw : DEFAULT_MWALIMU_HUB_TOOL_URL;
 }
